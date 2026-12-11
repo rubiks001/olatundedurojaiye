@@ -1,0 +1,44 @@
+---
+title: Sentry
+summary: IR remote gate lock with a microcontroller and a servo latch.
+lede: Sentry is a gate lock that opens with an ordinary IR remote. It started as SentryLock and is now the first product to carry the “by Rubiks” name.
+tags: [hardware]
+labels: [Hardware, Product]
+published: false
+pendingNote: Write-up in January
+order: 4
+icon: hardware
+image: /images/rubiks-3d-hardware.jpg
+imageAlt: 3D render of a purple Sentry by Rubiks device on a white desk, next to a phone showing a “Gate locked” screen.
+glance:
+  - { label: Stack, value: "[CHECK: Arduino or ESP32], IR receiver, servo" }
+  - { label: Product, value: "Sentry by Rubiks (formerly SentryLock / ProxiGate)" }
+  - { label: When, value: "[ADD: year]" }
+  - { label: Links, value: "[ADD: GitHub, demo video]" }
+seoTitle: Sentry by Rubiks · IR gate lock
+seoDescription: A gate lock that opens with an ordinary IR remote.
+---
+
+## The problem
+
+Keys get lost and smart locks are costly. I wanted a simple lock anyone could open with a remote they already own.
+
+## My role
+
+Solo build: circuit design, code, the latch mechanism and testing.
+
+## How it works
+
+An IR receiver reads the remote's code. If it matches a stored code, the microcontroller turns a servo that moves the latch. <Fill>auto-relock time, status LED or buzzer, if used</Fill>
+
+## What broke first
+
+<Fill>the real issue, e.g. other remotes in the room triggering it</Fill> The fix: <Fill>the fix, e.g. matching the full code, not just the button</Fill>.
+
+## The result
+
+A working lock that opens in <Fill>seconds</Fill> from up to <Fill>metres</Fill> away.
+
+## What I'd do next
+
+Add a phone app over Wi-Fi, a log of every unlock, and an RFID card as a backup.

@@ -1,0 +1,28 @@
+---
+name: Seatwise
+category: Seat monitoring
+promise: AI that counts working and broken seats in lecture halls.
+status: In development
+icon: seat
+caseStudy: seatwise
+order: 3
+specs:
+  - { label: Camera, value: "ESP32-CAM node" }
+  - { label: Hub, value: "Raspberry Pi 4" }
+  - { label: Model, value: "YOLO (Ultralytics)" }
+  - { label: Privacy, value: "No face recognition; images deleted after processing" }
+seoTitle: Seatwise by Rubiks · Seat monitoring
+seoDescription: Camera-based AI that surveys lecture-hall seats for repair and capacity.
+---
+
+## What it does
+
+Seatwise counts how many lecture-hall seats are working, broken or taken, so the university knows what needs repair without anyone walking the halls.
+
+## How it works
+
+One ESP32-CAM node takes photos from set positions. A YOLO model on a Raspberry Pi 4 hub sorts each seat as good or damaged. An admin approves results before they update UniSchedule.
+
+## What's next
+
+Fixed cameras for real-time counts, and a dashboard of seats needing repair for each faculty.

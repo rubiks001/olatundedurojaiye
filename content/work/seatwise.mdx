@@ -1,0 +1,44 @@
+---
+title: Seatwise
+summary: Camera-based AI that surveys seat condition in lecture halls. Final year project.
+homeSummary: A camera and AI that count working and broken seats in lecture halls.
+lede: Still in progress. Seatwise uses a camera and AI to count how many lecture-hall seats are working, broken or taken, so the university knows what needs repair without anyone walking the halls.
+tags: [ai, hardware, research]
+labels: [AI, Hardware]
+badge: In progress
+published: true
+featured: 2
+order: 2
+icon: ai
+glance:
+  - { label: Stack, value: "ESP32-CAM, Raspberry Pi 4, YOLO (Ultralytics), Python" }
+  - { label: Type, value: "Final year project, UNILAG EEE" }
+  - { label: Status, value: "In progress, 2026–2027" }
+  - { label: Links, value: "[ADD: repo, if public]" }
+seoTitle: Seatwise · Rubiks
+seoDescription: Camera-based AI that surveys lecture-hall seats for repair and capacity.
+---
+
+## The problem
+
+Nobody knows exactly how many seats in each lecture hall are broken. Surveys are done by hand, take days and go out of date. Timetables can then put a large class in a hall that does not really have enough usable seats.
+
+## My role
+
+This is my final year project in Electrical and Electronics Engineering at UNILAG. I designed the system and I am building the hardware, the AI model and the link to UniSchedule.
+
+## How it works
+
+One ESP32-CAM node is moved between set positions in a hall and takes photos. A YOLO model on a Raspberry Pi 4 hub sorts each seat as good or damaged and detects people. Results go to an admin for approval before they update UniSchedule.
+
+## Privacy by design
+
+No face recognition. Images are deleted after processing, in line with the Nigeria Data Protection Act 2023.
+
+## Where it is now
+
+No results yet. Design complete. Collecting and labelling seat photos, then training the model. <Fill>latest milestone and date</Fill>
+
+## What I'd do next
+
+Fixed cameras for real-time counts, and a dashboard of seats needing repair for each faculty.

@@ -1,0 +1,44 @@
+---
+title: Digital Twin Radar
+summary: Real-time room mapping with an ultrasonic sensor, a servo and MATLAB.
+homeSummary: A real-time room map from one ultrasonic sensor. 1st place at an IEEE IES hackathon.
+lede: I built a radar that maps a room in real time, using one ultrasonic sensor on a servo. It won 1st place at the IEEE IES Industrial System Recovery Hackathon.
+tags: [hardware, research]
+labels: [Hardware, Research]
+badge: 1st place
+published: true
+featured: 1
+order: 1
+icon: hardware
+glance:
+  - { label: Stack, value: "Arduino, servo, ultrasonic sensor, MATLAB" }
+  - { label: Award, value: "1st place, IEEE IES Industrial System Recovery Hackathon" }
+  - { label: When, value: "[ADD: month, year]" }
+  - { label: Links, value: "[ADD: GitHub, demo video]" }
+seoTitle: Digital Twin Radar · Rubiks
+seoDescription: A real-time room map from one ultrasonic sensor. 1st place, IEEE IES hackathon.
+---
+
+## The problem
+
+Industrial systems need a live picture of their surroundings, but proper scanning hardware is expensive. The hackathon asked teams to help a system recover. I wanted to show a useful digital twin could be built from parts that cost very little.
+
+## My role
+
+I designed and built the hardware, wrote the Arduino code and built the MATLAB visualisation. <Fill>teammates and their roles, if any</Fill>
+
+## How it works
+
+A servo sweeps an ultrasonic sensor across the room. At each angle the Arduino measures the distance and sends it to MATLAB, which draws a live map like a radar screen. The map updates on every sweep, so you can watch objects move.
+
+## What broke first
+
+<Fill>the real issue, e.g. noisy readings at the edges of the sweep</Fill> I fixed it by <Fill>the fix, e.g. averaging three readings per angle</Fill>.
+
+## The result
+
+A working digital twin in <Fill>build time</Fill>, and 1st place. Range: <Fill>cm</Fill>. Full sweep: <Fill>seconds</Fill>.
+
+## What I'd do next
+
+Add a second sensor type to cover the ultrasonic blind spots, and stream the map to a web dashboard.
