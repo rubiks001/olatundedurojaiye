@@ -13,16 +13,18 @@ export const metadata: Metadata = {
 };
 
 const skills = [
-  { area: "Hardware", items: ["Arduino", "ESP32", "Raspberry Pi", "Sensors", "Circuit design"] },
-  { area: "Software", items: ["Next.js", "React", "FastAPI", "PostgreSQL", "Docker", "Git"] },
-  { area: "AI", items: ["YOLO / Ultralytics", "Computer vision", "Prompt engineering"] },
-  { area: "Data", items: ["SQL", "Data cleaning", "MATLAB"] },
-  { area: "Brand", items: ["Brand strategy", "Logo and identity systems", "Colour systems and WCAG contrast", "Typography", "Brand guidelines", "3D renders in Blender", "Logo animation"] },
-  { area: "Also", items: ["QA testing", "Technical writing"] },
+  { area: "Hardware", items: ["Arduino", "ESP32", "Raspberry Pi", "Sensors and motors", "Circuit design", "MATLAB / Simulink"] },
+  { area: "Languages", items: ["Python", "SQL", "C", "C++", "Java", "JavaScript", "Go", "MATLAB"] },
+  { area: "Software", items: ["Next.js", "React", "FastAPI", "SQLAlchemy", "REST APIs", "JWT auth", "Keycloak / OIDC", "Docker", "Linux", "AWS EC2", "Git"] },
+  { area: "AI", items: ["YOLO / Ultralytics", "Computer vision", "TensorFlow", "scikit-learn", "NumPy", "Pandas", "Prompt engineering", "AI response evaluation"] },
+  { area: "Data", items: ["PostgreSQL", "Data cleaning and validation", "Alembic migrations", "Excel and PDF extraction (openpyxl, pdfplumber)"] },
+  { area: "Brand", items: ["Brand strategy", "Logo and identity systems", "Colour systems and WCAG contrast", "Typography", "Brand guidelines", "3D renders in Blender", "Logo animation", "Product demo videos"] },
+  { area: "Product & docs", items: ["PRDs", "Content documents", "Requirements and feature specs", "Technical writing", "Auth and architecture docs", "Mermaid diagrams"] },
+  { area: "Also", items: ["QA testing", "Agile / Scrum"] },
 ];
 
 /** Put the head-and-shoulders photo at public/images/olatunde-portrait.jpg and set this to true. */
-const HAS_PORTRAIT = false;
+const HAS_PORTRAIT = true;
 
 export default function AboutPage() {
   return (
@@ -46,9 +48,13 @@ export default function AboutPage() {
             <p>People call me Rubiks because I solve puzzle cubes fast: 2×2 up to 5×5. The name stuck because it is also how I work. I take something scrambled, find the pattern and put it in order.</p>
             <p>There&apos;s a second meaning too. A Rubik&apos;s cube is a beautiful mess, and so is most real engineering. My projects start chaotic and end up working.</p>
             <p>I build across hardware, software and AI: sensors and microcontrollers, full-stack web apps, and computer vision. I care most about research that turns into something people can use.</p>
+            <p>Right now I&apos;m a part-time developer at UNILAG&apos;s Centre for Information Technology and Systems (CITS), where I helped build UniSchedule during SIWES, and I review AI training work on Mercor. My final-year project uses YOLO to survey lecture-hall seats.</p>
             <p>
               I also design brands. I&apos;ve built five identity systems, including this one, from the first idea to the guidelines and files a team ships with.{" "}
               <Link href="/brand" className="font-semibold text-link hover:underline">See the brand work</Link>.
+            </p>
+            <p>
+              And I write the documents that products get built from: product requirements documents (PRDs), content documents, feature specs and technical docs. This site started that way, as a PRD and a content document I wrote before any code.
             </p>
           </div>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">

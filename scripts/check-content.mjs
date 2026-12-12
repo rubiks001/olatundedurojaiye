@@ -4,13 +4,13 @@ import fs from "node:fs";
 import path from "node:path";
 
 const roots = ["content", "src"];
-const re = /\[(ADD|CHECK)[^\]]*\]|<Fill>[^<]*<\/Fill>/g;
+const re = /\[(ADD|CHECK)[^\]]*\]|<Fill>[^<]*<\/Fill>|<FillBlock>[^<]*<\/FillBlock>/g;
 let count = 0;
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p);
-    else if (/\.(mdx?|tsx?)$/.test(e.name) && !p.endsWith("Fill.tsx") && !p.includes("check-content")) {
+    else if (/\.(mdx?|tsx?)$/.test(e.name) && !p.endsWith("Fill.tsx") && !p.endsWith("fills.ts") && !p.includes("check-content")) {
       fs.readFileSync(p, "utf8").split("\n").forEach((line, i) => {
         for (const m of line.matchAll(re)) {
           count++;

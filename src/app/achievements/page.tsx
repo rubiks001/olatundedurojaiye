@@ -5,19 +5,23 @@ import { container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Achievements · Rubiks",
-  description: "Awards, roles and work that back up everything else on this site: IEEE IES hackathon win, IEEE PES UNILAG, UniSchedule at CITS.",
+  description: "Awards, roles and work that back up everything else on this site: IEEE IES hackathon win, Dean's List, IEEE PES UNILAG, UniSchedule at CITS.",
   alternates: { canonical: "/achievements" },
 };
 
 const rows = [
-  { type: "Award", what: "1st place, IEEE IES Industrial System Recovery Hackathon", when: "[ADD: date]" },
-  { type: "Role", what: "Treasurer, IEEE Power & Energy Society (PES), UNILAG", when: "[ADD: start year]" },
+  { type: "Award", what: "1st place, IEEE IES Industrial System Recovery Hackathon, IEEE UNILAG Student Branch Week", when: "Feb 2026" },
+  { type: "Award", what: "Dean's List, University of Lagos", when: "Multiple semesters" },
+  { type: "Award", what: "1st place in Delta State and National Quarterfinalist, Cowbellpedia Mathematics Competition", when: "2019" },
+  { type: "Role", what: "Treasurer, IEEE Power & Energy Society (PES), UNILAG: ran an NGN 280,000 budget for an interview event with the Commissioner for Energy & Minerals", when: "May 2026 – now" },
   {
     type: "Work",
-    what: "SIWES at CITS, UNILAG: built and ran UniSchedule, the university timetable platform, with a team. Used for the 2025/2026 second semester exam timetable and presented to the DVC (Academic and Research).",
-    when: "Apr–Oct 2026",
+    what: "CITS, UNILAG: built UniSchedule with a team on SIWES. Used for the 2025/2026 second semester exam timetable (50,000+ students, 1,000+ staff) and presented to the DVC (Academic and Research). Stayed on as a part-time developer.",
+    when: "Apr 2026 – now",
   },
-  { type: "Work", what: "QA intern at Techafil: tested apps and web applications", when: "2022" },
+  { type: "Work", what: "Mercor: Dawn Reviewer (AI training review), after writing AI training tasks as an Odin Writer", when: "Oct 2026 – now" },
+  { type: "Work", what: "Outlier (Scale AI): AI trainer, writing prompts and rating model responses", when: "May – Jul 2026" },
+  { type: "Work", what: "QA tester at Techafil: tested web and mobile apps before release", when: "Jun – Dec 2022" },
   { type: "Event", what: "IEEE Buildfest", when: "[ADD: date, result]" },
   { type: "Event", what: "CBC UNILAG Hackathon (Build With Claude)", when: "[ADD: date, result]" },
   { type: "Member", what: "IEEE UNILAG Student Branch", when: "[ADD: year joined]" },

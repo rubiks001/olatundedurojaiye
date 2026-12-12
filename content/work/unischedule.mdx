@@ -2,7 +2,7 @@
 title: UniSchedule
 summary: University timetable platform used for UNILAG exam timetables. Team project at CITS.
 homeSummary: The timetable platform used to build UNILAG's exam timetables, across 100 departments.
-lede: UniSchedule is the timetable platform a team of SIWES students and I built at CITS, UNILAG. It was used for the 2025/2026 second semester exam timetable.
+lede: UniSchedule is the timetable platform a team of SIWES students and I built at CITS, UNILAG. It was used for the 2025/2026 second semester exam timetable, for more than 50,000 students and 1,000 staff.
 tags: [software]
 labels: [Software, Data]
 badge: Team project
@@ -11,9 +11,9 @@ featured: 3
 order: 3
 icon: software
 glance:
-  - { label: Stack, value: "Next.js, FastAPI, PostgreSQL, Docker" }
+  - { label: Stack, value: "Next.js, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Docker" }
   - { label: Team, value: "SIWES students at CITS [ADD: first names, with permission]" }
-  - { label: When, value: "April to October 2026" }
+  - { label: When, value: "April to October 2026 (SIWES), part-time since November 2026" }
   - { label: Links, value: "[CHECK: ask before linking the repo]" }
 seoTitle: UniSchedule · Rubiks
 seoDescription: The timetable platform used to build UNILAG's exam timetables, across 100 departments. Team project at CITS.
@@ -25,11 +25,11 @@ Faculties sent timetables in different Excel and PDF formats, with clashing cour
 
 ## My role
 
-I surveyed faculties for venues, cleaned course data and loaded schedules with SQL. I also built features across the front and back end, tested the platform and wrote AI prompts.
+I surveyed venues and their capacities, cleaned course data and loaded it into PostgreSQL, and wrote clean-up scripts for misfiled courses. I built a Python script (openpyxl, pdfplumber) that checks the master Excel schedules against the PDF exports, and used it on the timetables of 9+ faculties. I also built the login entry page and JWT routing with httpOnly cookies, onboarded faculty exam officers and tested the platform.
 
 ## How it works
 
-Faculty exam officers log in to see, print and share their timetable and request changes. I worked on the A3 print layout, a level filter and faculty names beside venues.
+Faculty exam officers log in to see, print and share their timetable and request changes. I worked on the A3 PDF export, a level filter, a faculty-first department picker and support for 2-hour exam slots.
 
 ## What broke first
 

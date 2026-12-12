@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { hideFills } from "./fills";
 
 const ROOT = path.join(process.cwd(), "content");
 
@@ -103,9 +104,14 @@ export function slugify(text: string): string {
 
 /** `## Heading` lines in an MDX body, for the sticky side menu */
 export function headings(body: string): { id: string; text: string }[] {
-  return body
-    .split("\n")
-    .filter((l) => /^##\s+/.test(l))
+  const lines = body.split("\n");
+  return lines
+    .filter((l, i) => {
+      if (!/^##\s+/.test(l)) return false;
+      if (!hideFills) return true;
+      const next = lines.slice(i + 1).find((x) => x.trim());
+      return !next?.trim().startsWith("<FillBlock>");
+    })
     .map((l) => {
       const text = l.replace(/^##\s+/, "").trim();
       return { id: slugify(text), text };

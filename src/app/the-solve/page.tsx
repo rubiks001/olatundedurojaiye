@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { Fill } from "@/components/Fill";
+import { hideFills } from "@/lib/fills";
 import { container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -13,9 +14,9 @@ export const metadata: Metadata = {
 const sections = [
   { n: "01", title: "The cube that became a logo.", body: "Why the mark has eleven pieces spiralling into one core." },
   { n: "02", title: "Four weeks to launch.", body: "What I cut to ship on time, and what comes in January." },
-  { n: "03", title: "What broke.", body: <Fill>one honest problem from the build</Fill> },
+  { n: "03", title: "What broke.", body: <Fill>one honest problem from the build</Fill>, pending: true },
   { n: "04", title: "Next month.", body: "The Seatwise model and the first training results." },
-];
+].filter((s) => !(hideFills && s.pending)).map((s, i) => ({ ...s, n: String(i + 1).padStart(2, "0") }));
 
 export default function TheSolvePage() {
   return (

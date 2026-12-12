@@ -158,3 +158,10 @@ a { color: inherit; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Live site: hide rows, lines and sections left empty once fill-ins are removed (src/components/Fill.tsx). */
+dl > div:has([data-empty-fill]),
+p:has(> [data-empty-fill]),
+h2:has(+ [data-fill-block]) {
+  display: none;
+}
