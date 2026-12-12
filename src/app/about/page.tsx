@@ -8,7 +8,7 @@ import { btnPrimary, btnSecondary, container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About · Rubiks",
-  description: "Why people call me Rubiks, what I build, and my CV.",
+  description: "Olatunde David Durojaiye (Rubiks): EEE student at UNILAG building across hardware, software and AI. Experience, skills, education and CV.",
   alternates: { canonical: "/about" },
 };
 

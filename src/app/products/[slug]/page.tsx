@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   const title = p.seoTitle ?? `${p.name} by Rubiks`;
   const description = p.seoDescription ?? p.promise;
-  return { title, description, alternates: { canonical: `/products/${p.slug}` }, openGraph: { title, description } };
+  return { title, description, alternates: { canonical: `/products/${p.slug}` }, openGraph: { title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Rubiks · Olatunde David Durojaiye" }] } };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {

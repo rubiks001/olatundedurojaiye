@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   const title = p.seoTitle ?? `${p.title} · Rubiks`;
   const description = p.seoDescription ?? p.summary;
-  return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description, type: "article" } };
+  return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description, type: "article", images: [p.image ? { url: p.image, alt: p.imageAlt ?? p.title } : { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Rubiks · Olatunde David Durojaiye" }] } };
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {

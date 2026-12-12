@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getBrands, getFeatured } from "@/lib/content";
 import { BrandCard } from "@/components/BrandCard";
@@ -17,6 +18,8 @@ const numbers = [
   { value: "2027", label: "B.Sc. Electrical and Electronics Engineering, UNILAG" },
 ];
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   const featured = getFeatured();
   const brands = getBrands();
@@ -31,6 +34,10 @@ export default function Home() {
     address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "University of Lagos" },
     knowsAbout: ["Hardware", "Embedded systems", "Software engineering", "Computer vision", "AI"],
+    image: `${site.url}/images/olatunde-portrait.jpg`,
+    email: `mailto:${site.email}`,
+    description: "Electrical and Electronics Engineering student at the University of Lagos building across hardware, software and AI.",
+    worksFor: { "@type": "Organization", name: "Centre for Information Technology and Systems (CITS), University of Lagos" },
   };
 
   return (
