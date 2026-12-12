@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/PageHeader";
-import { Value } from "@/components/Fill";
 import { container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   const rows: [string, React.ReactNode][] = [
-    ["Who I am", <>Olatunde David Durojaiye (Rubiks), Lagos, Nigeria. For anything about your data, email <Value text={site.email} />.</>],
+    ["Who I am", <>Olatunde David Durojaiye (Rubiks), Lagos, Nigeria. For anything about your data, email <a href={`mailto:${site.email}`} className="text-link hover:underline">{site.email}</a>.</>],
     ["What I collect", "Your name and email when you subscribe or send a message, and what you write in the message. Visit counts are anonymous and use no cookies."],
     ["Why, and on what basis", "To send The Solve, with your consent. To reply to your message, because you asked me to. Visit counts help me improve the site and identify no one."],
     ["Who else handles it", "Kit sends the newsletter, Resend delivers form messages, Vercel hosts the site and Umami counts visits. Some of these store data outside Nigeria, under their own safeguards."],

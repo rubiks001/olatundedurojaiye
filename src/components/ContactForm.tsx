@@ -7,7 +7,22 @@ const TYPES = ["Job or internship", "Research", "Build project", "Just saying hi
 export function ContactForm({ replyTime, email }: { replyTime: string; email?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState<React.ReactNode>("");
+
+  const emailInstead = (
+    <>
+      Something went wrong on my side. Please email me instead
+      {email ? (
+        <>
+          {" at "}
+          <a href={`mailto:${email}`} className="text-link underline">
+            {email}
+          </a>
+        </>
+      ) : null}
+      .
+    </>
+  );
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,11 +44,11 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
       setMsg(
         res.status === 429
           ? "You've sent a few messages. Please wait a minute."
-          : `Something went wrong on my side. Please email me instead${email ? ` at ${email}` : ""}.`,
+          : emailInstead,
       );
     } catch {
       setState("error");
-      setMsg(`Something went wrong on my side. Please email me instead${email ? ` at ${email}` : ""}.`);
+      setMsg(emailInstead);
     }
   }
 
