@@ -1,5 +1,7 @@
 # Rubiks: portfolio website
 
+Live at **https://rubiks.website** (`www.rubiks.website` redirects there). Also reachable at https://rubiks-website.olat-duro.workers.dev.
+
 Built from the *Rubiks Portfolio Website PRD v1.1*, *Website Content v1.1*, *Brand Guidelines v1.2* and the *Rubiks Asset Kit*.
 
 Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · MDX content · Resend (contact) · Kit (The Solve) · Umami (cookie-free analytics).
@@ -25,9 +27,9 @@ Products live in `content/products/`. Site-wide contacts are in `src/lib/site.ts
 - `npm run check:content` lists every `[ADD: …]` / `[CHECK: …]` fill-in still on the site (they show highlighted in yellow). Launch when it prints none.
 - Get written OK from CITS before publishing UniSchedule. If you don't get it, set `published: false` in `content/work/unischedule.mdx`.
 - About photo: save it as `public/images/olatunde-portrait.jpg`, then set `HAS_PORTRAIT = true` in `src/app/about/page.tsx`.
-- Kit: turn on double opt-in ("incentive email") for the form, and set its confirmation redirect to `https://<domain>/the-solve/confirmed`.
-- Resend: verify the domain, then set `CONTACT_FROM_EMAIL` to an address on it.
-- Set all env vars in Vercel → Settings → Environment Variables. Never commit `.env.local`.
+- Kit: turn on double opt-in ("incentive email") for the form, and set its confirmation redirect to `https://rubiks.website/the-solve/confirmed`.
+- Resend: verify `rubiks.website`, then set `CONTACT_FROM_EMAIL` to an address on it (e.g. `site@rubiks.website`). The domain currently has SPF `-all` and DMARC `p=reject` (no mail allowed), so update both to include Resend when you verify.
+- Set the env vars in Cloudflare (see Deploy below). Never commit `.env.local`.
 - Replace `public/cv/…pdf` with the final CV. The current one is the draft and still has placeholders.
 
 ## Notes
@@ -58,8 +60,20 @@ npm run preview   # build and run it locally in the Workers runtime
 npm run deploy    # build and deploy (needs `npx wrangler login` first)
 ```
 
-With Workers Builds connected to the repo, a push to `main` deploys automatically. Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`.
+Workers Builds is connected to this repo (Worker `rubiks-website`): a push to `main` deploys to production, and other branches get a preview version (preview command `npx opennextjs-cloudflare upload`). Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`.
 
 Variables: the `NEXT_PUBLIC_*` ones are baked in at build time, so set them as **build variables**. `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `KIT_API_KEY` and `KIT_FORM_ID` are read at runtime, so set them as Worker **variables/secrets**.
 
 Nothing that renders at request time can read files with `fs` (Workers have no filesystem); embed them at build time instead, like `scripts/gen-mark.mjs` does for the logo.
+
+### Domains
+
+| Address | What it does |
+|---|---|
+| `rubiks.website` | The site. Custom domain on the `rubiks-website` Worker. |
+| `www.rubiks.website` | Proxied CNAME to `rubiks.website`, plus a 301 Redirect Rule ("Redirect from WWW to root") that keeps the path and query string. |
+| `rubiks-website.olat-duro.workers.dev` | Cloudflare's default address for the Worker. |
+
+- The domain is registered at Hostinger; its nameservers point to Cloudflare (`daniella` / `dean.ns.cloudflare.com`), so DNS is managed in Cloudflare, not Hostinger.
+- **Always Use HTTPS** is on, so `http://` requests are redirected to `https://`.
+

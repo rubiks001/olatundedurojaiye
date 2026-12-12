@@ -8,9 +8,9 @@ export const site = {
   person: "Olatunde David Durojaiye",
   tagline: "Beautiful chaos, engineered.",
   descriptor: "Hardware · Software · AI",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://yourdomain.com",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "[ADD: public email]",
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rubiks.website",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "olat.duro@gmail.com",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "https://www.linkedin.com/in/olatunde-david-durojaiye-bb5985207",
   github: "https://github.com/rubiks001", // [CHECK] handle
   cv: "/cv/rubiks-cv-olatunde-durojaiye.pdf",
   replyTime: "2 working days", // [ADD] confirm
