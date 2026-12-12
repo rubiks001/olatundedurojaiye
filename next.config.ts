@@ -23,7 +23,8 @@ const nextConfig = (phase: string): NextConfig => ({
   // Dev server gets its own folder, so running a build never breaks a running `npm run dev`.
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  // Images are already small JPEGs; Cloudflare Workers has no built-in Next image optimizer.
+  images: { unoptimized: true },
   async headers() {
     return [
       {

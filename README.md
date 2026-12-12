@@ -48,3 +48,18 @@ Products live in `content/products/`. Site-wide contacts are in `src/lib/site.ts
 - Dark theme (F9) is a toggle in the header. Light is the default.
 - The rate limit (5 sends per 10 min per visitor) is in-memory, so it applies per server instance. For a strict global limit, swap `src/lib/rate-limit.ts` to Upstash or Vercel KV.
 - Security headers (CSP, HSTS, X-Frame-Options and others) are in `next.config.ts`.
+
+## Deploy (Cloudflare Workers)
+
+Runs on Cloudflare Workers through the OpenNext adapter (`wrangler.jsonc`, `open-next.config.ts`). Every page is prerendered, so cached pages are served from the deployed assets and no R2 bucket is needed.
+
+```bash
+npm run preview   # build and run it locally in the Workers runtime
+npm run deploy    # build and deploy (needs `npx wrangler login` first)
+```
+
+With Workers Builds connected to the repo, a push to `main` deploys automatically. Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`.
+
+Variables: the `NEXT_PUBLIC_*` ones are baked in at build time, so set them as **build variables**. `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `KIT_API_KEY` and `KIT_FORM_ID` are read at runtime, so set them as Worker **variables/secrets**.
+
+Nothing that renders at request time can read files with `fs` (Workers have no filesystem); embed them at build time instead, like `scripts/gen-mark.mjs` does for the logo.

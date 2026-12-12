@@ -1,16 +1,15 @@
-import fs from "node:fs";
-import path from "node:path";
+import { lockupReversedSvg, lockupStandardSvg } from "@/lib/mark-svg";
 
-function load(file: string) {
-  const svg = fs.readFileSync(path.join(process.cwd(), "public/brand", file), "utf8");
+// Inlined from strings (scripts/gen-mark.mjs) rather than read with fs: Cloudflare Workers has no filesystem.
+function prepare(svg: string) {
   // Use the page's loaded Inter for the wordmark (an <img> can't reach web fonts)
   return svg
     .replace(/font-family="[^"]*"/g, 'font-family="var(--font-inter), Inter, Helvetica, Arial, sans-serif"')
     .replace(/<svg /, '<svg aria-hidden="true" focusable="false" style="height:100%;width:auto;display:block" ');
 }
 
-const standard = load("rubiks-lockup-horizontal-standard.svg");
-const reversed = load("rubiks-lockup-horizontal-reversed.svg");
+const standard = prepare(lockupStandardSvg);
+const reversed = prepare(lockupReversedSvg);
 
 /** Supplied horizontal lockup, inlined. Standard on Paper, reversed on Night. */
 export function Lockup({ className = "h-9", reversedOnly = false }: { className?: string; reversedOnly?: boolean }) {
