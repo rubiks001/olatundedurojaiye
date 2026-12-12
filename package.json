@@ -10,7 +10,8 @@
     "check:content": "node scripts/check-content.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "cv": "node scripts/build-cv.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

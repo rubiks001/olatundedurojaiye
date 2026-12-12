@@ -30,7 +30,7 @@ Products live in `content/products/`. Site-wide contacts are in `src/lib/site.ts
 - Kit: turn on double opt-in ("incentive email") for the form, and set its confirmation redirect to `https://rubiks.website/the-solve/confirmed`.
 - Resend: verify `rubiks.website`, then set `CONTACT_FROM_EMAIL` to an address on it (e.g. `site@rubiks.website`). The domain currently has SPF `-all` and DMARC `p=reject` (no mail allowed), so update both to include Resend when you verify.
 - Set the env vars in Cloudflare (see Deploy below). Never commit `.env.local`.
-- Replace `public/cv/…pdf` with the final CV. The current one is the draft and still has placeholders.
+- The downloadable CV is built from `cv/cv.html`: edit it, then run `npm run cv` (uses Chrome) to regenerate `public/cv/rubiks-cv-olatunde-durojaiye.pdf`. No phone number on it; it's public.
 
 ## Notes
 
