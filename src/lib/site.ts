@@ -39,7 +39,7 @@ export const liveSites: { name: string; note: string; by: string; url?: string; 
   { name: "Project Dock", note: "The home for student projects: every draft checked, reviewed, graded and signed in one place.", by: "SevenNode Labs", url: "https://www.projectdock.live", shot: "project-dock" },
   { name: "Project Dock Learn", note: "Bite-sized courses, quizzes and certificates anyone can check.", by: "SevenNode Labs", url: "https://learn.projectdock.live", shot: "project-dock-learn" },
   { name: "Rubiks", note: "This site: cubes you can push, spin and break.", by: "Personal site", url: "https://rubiks.website", shot: "rubiks" },
-  { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app does it on your phone.", by: "Android app · By Rubiks", cover: "/brand-work/verifirm/p01.jpg", soon: "Coming soon to Google Play" },
+  { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app is coming soon to Google Play.", by: "Web and Android app · By Rubiks", url: "https://verifirm.rubiks.website", shot: "verifirm" },
 ];
 
 export const achievementsStrip = [
