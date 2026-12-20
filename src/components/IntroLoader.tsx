@@ -48,7 +48,8 @@ html[data-intro="reload"] #rb-loader .rbl-text{display:none}
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <div id="rb-loader" role="status" aria-label="Loading Rubiks">
-        <canvas aria-hidden="true" data-cubes={motionCubes()} />
+        {/* rubiks-motion.js sizes the canvas before React hydrates, so its width and height differ by design */}
+        <canvas aria-hidden="true" data-cubes={motionCubes()} suppressHydrationWarning />
         {/* Empty boxes the script measures: where the mark ends up, with the name beside it */}
         <div className="rbl-lockup" aria-hidden="true">
           <div className="rbl-mark" />
