@@ -35,6 +35,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript + introScript }} />
+        {/* Draws the logo in 3D for the loader and the 404 / error pages. Async, so it never blocks the page. */}
+        <script async src="/rubiks-motion.js" />
       </head>
       <body className="antialiased">
         <IntroLoader />

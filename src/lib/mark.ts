@@ -41,33 +41,42 @@ export function getMark(): MarkData {
   return cache;
 }
 
-/* ---------- Motion · Brand Guidelines v1.2 p.16 ----------
- * One approved animation, 6.5 s:
- *   0.0 s Scatter · pieces fly in from the edges
- *   1.4 s Orbit   · they circle the core as it turns
- *   2.8 s Settle  · the pieces lock into the logo
- *   4.5 s Lockup  · name and descriptor fade in
- * Ease out, no bounce. Things move inwards. The small blocks tumble as they fly and orbit,
- * then unwind to 0° as they lock; the logo as a whole never spins or shakes.
- *
- * Variants:
- *   full    first load of a visit: the whole 6.5 s timeline
- *   reload  later loads in the same visit: the Settle beat only (~1.5 s)
- *   broken  404 / error pages: Scatter and Orbit play, but the pieces never lock
- *   solve   404 "Solve it": from scrambled, a last inward orbit, then Settle
+/**
+ * The mark for public/rubiks-motion.js, which draws it in 3D: each cube's screen centre (from the core's
+ * centre), edge length and colours, as [left, right, top] for the light and dark versions.
+ * `behind` / `above` settle the one thing a flat drawing can't say: which cubes sit behind the core, or over its top edge.
+ */
+export function motionCubes(): string {
+  const { standard, reversed, core } = getMark();
+  const fills = (html: string) => Array.from(html.matchAll(/fill="([^"]+)"/g), (m) => m[1]);
+  const coreAt = standard.findIndex((c) => c.core);
+  return JSON.stringify(
+    standard.map((c, i) => {
+      const ys = Array.from(c.html.matchAll(/points="([^"]+)"/g)).flatMap((m) => m[1].trim().split(/\s+/).map((xy) => Number(xy.split(",")[1])));
+      const x = +(c.cx - core.x).toFixed(2), y = +(c.cy - core.y).toFixed(2);
+      return {
+        x,
+        y,
+        s: +((Math.max(...ys) - Math.min(...ys)) / 2).toFixed(2),
+        core: c.core || undefined,
+        behind: i < coreAt && y < -20 ? true : undefined,
+        above: i > coreAt && y < -20 && x < 40 ? true : undefined,
+        line: Number(c.html.match(/stroke-width="([^"]+)"/)?.[1] ?? 1),
+        light: fills(c.html),
+        dark: fills(reversed[i].html),
+      };
+    }),
+  );
+}
+
+/* ---------- Header logo motion (the rest lives in public/rubiks-motion.js) ----------
+ * Ease out, no bounce. Things move inwards. The small blocks tumble as they orbit, then unwind to 0° as they lock.
  */
 
-export const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 const f = (n: number) => n.toFixed(2);
 
-/**
- * Timeline, checked against the approved MP4 (public/media/rubiks-logo-animation.mp4):
- * pieces tumble in from the edges, orbit, and are locked by 2.8 s; from ~3.7 s the mark slides
- * left as "Rubiks" and the descriptor fade in beside it (horizontal lockup), complete by 4.5 s.
- */
-export const FULL = { scatter: 0, orbit: 1.4, settle: 2.8, lockup: 4.5, end: 6.5 };
-
-/** Seeded jitter so the scramble is identical on server, client and every visit. */
+/** Seeded jitter so the motion is identical on server, client and every visit. */
 function jitter(i: number) {
   const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453;
   return x - Math.floor(x);
@@ -75,19 +84,18 @@ function jitter(i: number) {
 
 type Polar = { r: number; a: number };
 type Step = { t: number; at: Polar | "home"; rot?: number; opacity?: number; ease?: "out" | "linear" };
+type Point = { x: number; y: number };
 
-function transformFor(c: Cube, p: Polar | "home", rot = 0, core = getMark().core) {
+function transformFor(c: Cube, p: Polar | "home", rot: number, core: Point) {
   const r = ` rotate(${f(rot)}deg)`;
   if (p === "home") return `translate(0px,0px)${r}`;
   return `translate(${f(core.x + p.r * Math.cos(p.a) - c.cx)}px,${f(core.y + p.r * Math.sin(p.a) - c.cy)}px)${r}`;
 }
 
-/** How far each small block tumbles on its way in (deg). Clockwise, with the orbit; it unwinds to 0 as it locks. */
+/** How far each small block tumbles on its way in (deg). Clockwise, with the orbit. */
 const spin = (i: number) => -(300 + jitter(i + 3) * 240);
-/** Resting tilt of a scrambled block (404 / error). */
-const tilt = (i: number) => (jitter(i + 11) - 0.5) * 80;
 
-function keyframes(name: string, c: Cube, steps: Step[], core = getMark().core) {
+function keyframes(name: string, c: Cube, steps: Step[], core: Point) {
   const body = steps
     .map((s) => {
       const parts = [`transform:${transformFor(c, s.at, s.rot ?? 0, core)}`];
@@ -97,141 +105,6 @@ function keyframes(name: string, c: Cube, steps: Step[], core = getMark().core) 
     })
     .join("");
   return `@keyframes ${name}{${body}}`;
-}
-
-const dist = (c: Cube) => Math.max(c.d, 8);
-
-/** Where a piece sits on the 404 page. */
-export function scrambledPolar(c: Cube, i: number): Polar {
-  return { r: dist(c) * 1.3 + 10 + jitter(i) * 14, a: c.a + (jitter(i + 7) - 0.5) * 2.6 };
-}
-export function scrambled(c: Cube, i: number) {
-  return transformFor(c, scrambledPolar(c, i), tilt(i));
-}
-
-/** Orbit path: circles the core clockwise, closing in as it goes (inwards, like the spiral). */
-function orbit(c: Cube, from: number, to: number, r0: number, r1: number, a0: number, a1: number, rot0: number, rot1: number, n = 5): Step[] {
-  return Array.from({ length: n }, (_, k) => {
-    const p = k / (n - 1);
-    return { t: from + (to - from) * p, at: { r: r0 + (r1 - r0) * p, a: a0 + (a1 - a0) * p }, rot: rot0 + (rot1 - rot0) * p, opacity: 1, ease: k === n - 1 ? "out" : "linear" } as Step;
-  });
-}
-
-/** Edge start: well outside the mark, so pieces enter from the edges of the screen. */
-const edge = (c: Cube): Polar => ({ r: dist(c) + 280, a: c.a - 2.4 });
-const orbitStart = (c: Cube): Polar => ({ r: dist(c) * 1.75 + 16, a: c.a - 1.6 });
-const orbitEnd = (c: Cube): Polar => ({ r: dist(c) * 1.2 + 4, a: c.a - 0.3 });
-
-export type Variant = "full" | "reload" | "broken" | "solve";
-
-/** Piece animation length (s) for each variant. Core and lockup are timed separately. */
-export const PIECE_DURATION: Record<Variant, number> = { full: FULL.settle, reload: 0.9, broken: 2.2, solve: 1.2 };
-
-export function pieceKeyframes(prefix: string, variant: Variant) {
-  const { standard } = getMark();
-  let css = "";
-  standard.forEach((c, i) => {
-    if (c.core) return;
-    let steps: Step[];
-    if (variant === "full") {
-      // Scatter 0 → 1.4 s, orbit 1.4 → ~2.3 s, locked by 2.8 s.
-      const T = FULL.settle;
-      const o = FULL.orbit / T;
-      const os = orbitStart(c), oe = orbitEnd(c);
-      steps = [
-        { t: 0, at: edge(c), rot: spin(i), opacity: 0, ease: "out" },
-        ...orbit(c, o, 0.82, os.r, oe.r, os.a, oe.a, spin(i) * 0.5, spin(i) * 0.12),
-        { t: 1, at: "home", opacity: 1 },
-      ];
-    } else if (variant === "reload") {
-      steps = [
-        { t: 0, at: orbitEnd(c), rot: -120, opacity: 0, ease: "out" },
-        { t: 0.35, at: { r: dist(c) * 0.4, a: c.a - 0.1 }, rot: -25, opacity: 1, ease: "out" },
-        { t: 1, at: "home", opacity: 1 },
-      ];
-    } else if (variant === "broken") {
-      // Fly in, orbit wide, then stop short: the pieces drift into their scrambled spots.
-      const sp = scrambledPolar(c, i);
-      const r0 = dist(c) * 2.1 + 36, r1 = sp.r + 10;
-      steps = [
-        { t: 0, at: edge(c), rot: spin(i), opacity: 0, ease: "out" },
-        ...orbit(c, 0.32, 0.64, r0, r1, sp.a - 2.4, sp.a - 0.5, spin(i) * 0.5, tilt(i) - 40),
-        { t: 1, at: sp, rot: tilt(i), opacity: 1 },
-      ];
-    } else {
-      // Solve: from scrambled, one last inward sweep, then lock in.
-      const sp = scrambledPolar(c, i);
-      steps = [
-        { t: 0, at: sp, rot: tilt(i), opacity: 1, ease: "linear" },
-        { t: 0.45, at: { r: dist(c) * 1.1 + 3, a: c.a - 0.35 }, rot: Math.min(tilt(i), 0) - 90, opacity: 1, ease: "out" },
-        { t: 1, at: "home", opacity: 1 },
-      ];
-    }
-    css += keyframes(`${prefix}${i}`, c, steps);
-  });
-  return css;
-}
-
-/** Outer pieces lead, inner follow (moves inwards). Returns [index, order] pairs. */
-export function pieceOrder(): [number, number][] {
-  return getMark()
-    .standard.map((c, i) => ({ c, i }))
-    .filter(({ c }) => !c.core)
-    .sort((a, b) => b.c.d - a.c.d)
-    .map(({ i }, k) => [i, k]);
-}
-
-/**
- * Animation rules for each piece. `scope` is the CSS selector the rules hang off.
- * Stagger is small (≤ 0.25 s) so the beats stay on the brand timeline.
- */
-export function pieceRules(scope: string, prefix: string, variant: Variant, delay = 0, stagger = 0.02) {
-  const dur = PIECE_DURATION[variant];
-  return pieceOrder()
-    .map(([i, k]) => `${scope} .rb-piece[data-i="${i}"]{animation:${prefix}${i} ${dur}s ${f(delay + k * stagger)}s both}`)
-    .join("");
-}
-
-/**
- * Broken pages keep the small blocks flying: after the fly-in they circle the core for as
- * long as the page is open, tumbling as they go, and never lock. (Reduced motion: they rest scrambled.)
- */
-function driftKeyframes(prefix: string) {
-  const { standard } = getMark();
-  let css = "";
-  standard.forEach((c, i) => {
-    if (c.core) return;
-    const sp = scrambledPolar(c, i);
-    const n = 12;
-    const steps: Step[] = Array.from({ length: n + 1 }, (_, k) => {
-      const p = k / n;
-      // Radius breathes a little so the paths don't look like rails.
-      const r = sp.r + Math.sin(p * Math.PI * 2 * 2 + i) * 4 - Math.sin(i) * 4;
-      return { t: p, at: { r: k === 0 || k === n ? sp.r : r, a: sp.a + p * Math.PI * 2 }, rot: tilt(i) + p * 360 };
-    });
-    css += keyframes(`${prefix}${i}`, c, steps);
-  });
-  return css;
-}
-
-/** Full CSS for the 404 / error mark: fly in, then keep flying. Solving is done in JS (useSolve). */
-export function brokenMarkCss() {
-  const dur = PIECE_DURATION.broken;
-  const rules = pieceOrder()
-    .map(([i, k]) => {
-      const d = 0.1 + k * 0.02;
-      const period = 12 + jitter(i + 5) * 8;
-      return `.rb-broken .rb-piece[data-i="${i}"]{animation:rbb${i} ${dur}s ${f(d)}s both,rbd${i} ${f(period)}s ${f(d + dur)}s infinite linear}`;
-    })
-    .join("");
-  return (
-    pieceKeyframes("rbb", "broken") +
-    driftKeyframes("rbd") +
-    rules +
-    `.rb-broken svg{pointer-events:none}.rb-broken button{position:relative;z-index:1}` +
-    `.rb-broken .rb-core{animation:rb-core-in .6s ${EASE_OUT} both}` +
-    `@keyframes rb-core-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}`
-  );
 }
 
 /* ---------- Header lockup (supplied horizontal lockup SVG) ---------- */

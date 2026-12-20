@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brokenMarkCss } from "@/lib/mark";
-import { Mark } from "@/components/Mark";
 import { Maze } from "@/components/Maze";
-import { SolveMark } from "@/components/SolveMark";
+import { SolvePanel } from "@/components/CubeScene";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Page not found · Rubiks", robots: { index: false } };
@@ -16,11 +14,8 @@ const popular = [
 ];
 
 export default function NotFound() {
-  const css = brokenMarkCss(); // broken variant: pieces fly in but never lock; "Solve it" finishes the job
-
   return (
     <section className="relative overflow-hidden">
-      <style dangerouslySetInnerHTML={{ __html: css }} />
       <Maze className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" cols={30} rows={18} seed={404} />
       <div className={`${container} relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_1fr]`}>
         <div className="text-center lg:text-left">
@@ -32,9 +27,7 @@ export default function NotFound() {
             <Link href="/work" className={btnSecondary}>See my work</Link>
           </div>
         </div>
-        <SolveMark>
-          <Mark scramble className="h-32 w-44 sm:h-40 sm:w-56" label="The Rubiks logo, scrambled" />
-        </SolveMark>
+        <SolvePanel />
       </div>
       <div className={`${container} relative pb-20`}>
         <h2 className="label text-muted">Or try one of these</h2>
