@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getBrand, getBrands } from "@/lib/content";
 import { Mdx } from "@/components/Mdx";
 import { Gallery } from "@/components/Gallery";
+import { Lockup } from "@/components/Logo";
 import { HeaderLogo } from "@/components/HeaderLogo";
 import { MotionGrid } from "@/components/MotionGrid";
 import { RubiksVariants } from "@/components/RubiksVariants";
@@ -28,7 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${b.name} brand identity and logo design · Rubiks`,
     description: b.summary,
     path: `/brand/${b.slug}`,
-    image: { url: b.cover, width: 1600, height: 1132, alt: `${b.name} brand guidelines cover` },
   });
 }
 
@@ -149,7 +149,7 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
           {brand.slug === "rubiks" && (
             <>
               <h3 className="mb-5 mt-12 text-2xl">On this website</h3>
-              <RubiksVariants cubes={motionCubes()} header={<HeaderLogo className="h-14" />} />
+              <RubiksVariants cubes={motionCubes()} header={<HeaderLogo className="h-14" />} fallback={<Lockup className="h-20" />} />
             </>
           )}
         </section>
@@ -177,11 +177,11 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
 
       <nav aria-label="More brand work" className="border-t border-line">
         <div className={`${container} grid gap-4 py-10 sm:grid-cols-2`}>
-          <Link href={`/brand/${prev.slug}`} className="rounded-2xl border border-line p-6 hover:border-accent">
+          <Link href={`/brand/${prev.slug}`} className="lift rounded-2xl border border-line bg-bg p-6 hover:border-accent">
             <span className="label flex items-center gap-2 text-muted"><ArrowLeft className="h-4 w-4" /> Previous brand</span>
             <span className="mt-2 block text-2xl font-extrabold tracking-tight text-heading">{prev.name}</span>
           </Link>
-          <Link href={`/brand/${next.slug}`} className="rounded-2xl border border-line p-6 text-right hover:border-accent">
+          <Link href={`/brand/${next.slug}`} className="lift rounded-2xl border border-line bg-bg p-6 text-right hover:border-accent">
             <span className="label flex items-center justify-end gap-2 text-muted">Next brand <ArrowRight className="h-4 w-4" /></span>
             <span className="mt-2 block text-2xl font-extrabold tracking-tight text-heading">{next.name}</span>
           </Link>

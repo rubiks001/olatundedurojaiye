@@ -6,7 +6,7 @@ type Scene = { solve(): Promise<void>; scramble(): void; destroy(): void };
 declare global {
   interface Window {
     RubiksMotion?: {
-      clip(opts: { canvas: HTMLCanvasElement; mark: HTMLElement; name: HTMLElement; desc: HTMLElement; full: boolean }): { play(): void; destroy(): void };
+      clip(opts: { canvas: HTMLCanvasElement; mark: HTMLElement; name?: HTMLElement; desc?: HTMLElement; full: boolean }): { play(): void; pause(): void; destroy(): void };
       scene(opts: { canvas: HTMLCanvasElement; anchor: HTMLElement; area: HTMLElement; onCount(placed: number, total: number): void }): Scene;
     };
   }

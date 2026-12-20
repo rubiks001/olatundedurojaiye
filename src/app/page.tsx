@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getBrands, getFeatured } from "@/lib/content";
 import { BrandCard } from "@/components/BrandCard";
 import { achievementsStrip, home, site } from "@/lib/site";
-import Image from "next/image";
 import { Maze } from "@/components/Maze";
 import { ProjectCard } from "@/components/ProjectCard";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
@@ -11,6 +10,9 @@ import { Pieces } from "@/components/Pieces";
 import { ArrowRight, DownloadIcon } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
 import { pageMeta, person, website } from "@/lib/seo";
+import { Lockup } from "@/components/Logo";
+import { HeroCubes } from "@/components/HeroCubes";
+import { LiveSites } from "@/components/LiveSites";
 import { JsonLd } from "@/components/JsonLd";
 
 const numbers = [
@@ -51,16 +53,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="relative aspect-[16/10] w-full">
-            <Image
-              src="/images/rubiks-3d-hero.jpg"
-              alt="3D render of the Rubiks mark: a solid purple cube with eleven smaller cubes spiralling in towards it."
-              fill
-              priority
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="rounded-3xl object-cover"
-            />
-          </div>
+          <HeroCubes fallback={<Lockup className="h-20" />} />
         </div>
         <div className="relative border-y border-line bg-bg/80">
           <ul className={`${container} grid grid-cols-1 gap-x-8 gap-y-3 py-5 sm:grid-cols-2 lg:grid-cols-4`}>
@@ -92,6 +85,15 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Live sites */}
+      <section aria-labelledby="live" className="border-t border-line">
+        <div className={`${container} py-16 sm:py-24`}>
+          <p className="label text-accent-text">Live sites</p>
+          <h2 id="live" className="mt-3 text-4xl sm:text-5xl">Up and running</h2>
+          <LiveSites />
+        </div>
       </section>
 
       {/* Brand identities */}

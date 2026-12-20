@@ -8,7 +8,7 @@ export function BrandCard({ brand, headingLevel = 3, priority = false }: { brand
   return (
     <Link
       href={`/brand/${brand.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg transition-[border-color,box-shadow] duration-300 ease-out hover:border-accent hover:shadow-[0_12px_40px_-16px_rgba(76,29,149,0.35)]"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg lift hover:border-accent"
     >
       <div className="relative aspect-[1600/1131] overflow-hidden bg-panel">
         <Image

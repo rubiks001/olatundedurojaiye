@@ -11,8 +11,8 @@ export const liteScript = `try{var n=navigator,m=n.deviceMemory||8,c=n.hardwareC
 
 /**
  * Runs before first paint: picks the loader variant and ends it.
- * First load of a visit plays the full 6.5 s logo animation; later loads (reloads) play the short
- * Settle variant. It leaves only once the page has fully loaded (window "load") and the animation
+ * First load of a visit plays the full 6.5 s logo animation; later loads (reloads) show the
+ * small cubes circling without a stop. It leaves only once the page has fully loaded (window "load") and the animation
  * has had its time, counted from its first frame (rubiks-motion.js sets __rbIntroStart), then the header
  * logo plays. If the animation hasn't started by then (script blocked or very slow), it leaves at once.
  * Hard caps clear it regardless. Reduced motion skips it.

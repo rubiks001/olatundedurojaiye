@@ -30,7 +30,7 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <Link href="/the-solve" className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-deep">
+          <Link href="/the-solve" className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white lift lift-sm lift-blue hover:bg-deep">
             Get The Solve
           </Link>
         </div>

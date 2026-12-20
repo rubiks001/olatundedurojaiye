@@ -9,7 +9,7 @@ export function Gallery({ items }: { items: Item[] }) {
       {items.map((g) => (
         <li key={g.src} className={g.wide ? "md:col-span-2" : undefined}>
           <figure>
-            <a href={g.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl border border-line bg-panel">
+            <a href={g.src} target="_blank" rel="noopener noreferrer" className="lift block overflow-hidden rounded-2xl border border-line bg-panel">
               <Image
                 src={g.src}
                 alt={g.alt}

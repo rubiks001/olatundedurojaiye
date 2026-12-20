@@ -30,7 +30,7 @@ export default function ProductsPage() {
             const Icon = productIcons[p.icon];
             return (
               <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="group flex h-full flex-col rounded-2xl border border-line p-7 transition-colors hover:border-accent">
+                <Link href={`/products/${p.slug}`} className="group flex h-full flex-col rounded-2xl border border-line bg-bg p-7 lift hover:border-accent">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl bg-panel text-accent-text">
                     <Icon className="h-7 w-7" />
                   </span>

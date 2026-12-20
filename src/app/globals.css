@@ -112,6 +112,61 @@ a { color: inherit; }
 /* Weak devices: no blur behind the sticky header (html[data-lite], src/lib/inline-scripts.ts). */
 [data-lite] header.sticky { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 
+/* Rising into place on scroll (ScrollReveal.tsx) */
+@media screen {
+  [data-reveal="wait"] { opacity: 0; transform: translateY(28px); }
+  [data-reveal="in"] { transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0ms), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0ms) !important; }
+}
+
+/* Hover: cards and buttons come up off the page as solid blocks, like a cube. Pressing pushes them back in. */
+.lift {
+  --side: var(--rb-deep-purple);
+  box-shadow: 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+[data-theme="dark"] .lift { --side: var(--rb-solve-purple); }
+.lift-blue, [data-theme="dark"] .lift-blue { --side: var(--rb-signal-blue); }
+@media (hover: hover) {
+  .lift:hover {
+    transform: translate(-5px, -5px);
+    box-shadow: 1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side), 5px 5px 0 var(--side), 6px 6px 0 var(--side);
+  }
+  .lift-sm:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side), 4px 4px 0 var(--side), 4px 4px 0 var(--side);
+  }
+}
+.lift:active {
+  transform: none;
+  box-shadow: 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side), 0 0 0 var(--side);
+}
+.lift:disabled { transform: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .lift:hover { transform: none; } }
+
+/* Header links: a small cube face pops up under the one you point at. */
+.nav-cube { position: relative; }
+.nav-cube::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 1px;
+  background: var(--accent-text);
+  transform: scale(0) rotate(-90deg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-cube[aria-current="page"]::after { transform: none; }
+@media (hover: hover) { .nav-cube:hover::after { transform: rotate(45deg); } }
+
+/* Changing between light and dark (ThemeToggle.tsx) */
+[data-theming="grow"]::view-transition-old(root),
+[data-theming="grow"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-theming="grow"] * { transition: none !important; }
+[data-theming="colours"] * { transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important; }
+
 /* JetBrains Mono label: caps, +8% tracking */
 .label {
   font-family: var(--font-mono);

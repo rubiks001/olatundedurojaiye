@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   const title = p.seoTitle ?? `${p.name} by Rubiks`;
   const description = p.seoDescription ?? p.promise;
-  return pageMeta({ title, description, path: `/products/${p.slug}`, image: p.image ? { url: p.image, alt: p.imageAlt ?? p.name } : undefined });
+  return pageMeta({ title, description, path: `/products/${p.slug}` });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {

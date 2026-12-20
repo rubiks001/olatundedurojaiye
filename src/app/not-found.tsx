@@ -34,7 +34,7 @@ export default function NotFound() {
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {popular.map((p) => (
             <li key={p.href}>
-              <Link href={p.href} className="block h-full rounded-2xl border border-line bg-bg p-5 transition-colors hover:border-accent">
+              <Link href={p.href} className="block h-full rounded-2xl border border-line bg-bg p-5 lift hover:border-accent">
                 <span className="block font-bold text-heading">{p.label}</span>
                 <span className="mt-1 block text-sm text-muted">{p.note}</span>
               </Link>

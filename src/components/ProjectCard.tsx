@@ -24,9 +24,9 @@ export function ProjectCard({ project, home = false, headingLevel = 3 }: { proje
       </div>
     </>
   );
-  const cls = "group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg transition-[border-color,box-shadow] duration-300 ease-out";
+  const cls = "group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg";
   return project.published ? (
-    <Link href={`/work/${project.slug}`} className={`${cls} hover:border-accent hover:shadow-[0_12px_40px_-16px_rgba(76,29,149,0.35)]`}>
+    <Link href={`/work/${project.slug}`} className={`${cls} lift hover:border-accent`}>
       {body}
     </Link>
   ) : (

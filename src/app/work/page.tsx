@@ -7,6 +7,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { WorkGrid } from "@/components/WorkGrid";
 import { container } from "@/components/ui";
 import { breadcrumbs, collection, pageMeta } from "@/lib/seo";
+import { SiteCard } from "@/components/LiveSites";
+import { liveSites } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
@@ -19,6 +21,8 @@ export default function WorkPage() {
   const brands = getBrands();
   const projects = [
     ...getProjects().map((p) => ({ slug: p.slug, tags: p.tags as string[], card: <ProjectCard key={p.slug} project={p} headingLevel={2} /> })),
+    // UniSchedule already has a case study above, which links to its site.
+    ...liveSites.filter((s) => s.name !== "UniSchedule").map((s) => ({ slug: `site-${s.name}`, tags: ["software"], card: <SiteCard key={s.name} site={s} headingLevel={2} /> })),
     ...brands.map((b) => ({ slug: `brand-${b.slug}`, tags: ["brand"], card: <BrandCard key={b.slug} brand={b} headingLevel={2} /> })),
   ];
   const cards = Object.fromEntries(projects.map((p) => [p.slug, p.card]));

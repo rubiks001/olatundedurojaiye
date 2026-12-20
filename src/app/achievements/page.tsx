@@ -18,7 +18,7 @@ const rows = [
   { type: "Role", what: "Treasurer, IEEE Power & Energy Society (PES), UNILAG: ran an NGN 280,000 budget for an interview event with the Commissioner for Energy & Minerals", when: "May 2026 – now" },
   {
     type: "Work",
-    what: "CITS, UNILAG: built UniSchedule with a team on SIWES. Used for the 2025/2026 second semester exam timetable (50,000+ students, 1,000+ staff) and presented to the DVC (Academic and Research). Stayed on as a part-time developer.",
+    what: "CITS, UNILAG: full-stack, data and QA engineer on UniSchedule. Built the timetable import, the public site and the PDF exports and verification. The platform was used for the 2025/2026 second semester exam timetable (50,000+ students, 1,000+ staff) and presented to the DVC (Academic and Research). Stayed on as a part-time developer.",
     when: "Apr 2026 – now",
   },
   { type: "Work", what: "Mercor: Dawn Reviewer (AI training review), after writing AI training tasks as an Odin Writer", when: "Oct 2026 – now" },

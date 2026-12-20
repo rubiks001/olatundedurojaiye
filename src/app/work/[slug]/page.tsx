@@ -9,6 +9,7 @@ import { Value } from "@/components/Fill";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
 import { abs, breadcrumbs, pageMeta, personRef, websiteRef } from "@/lib/seo";
+import { liveSites } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   const title = p.seoTitle ?? `${p.title} · Rubiks`;
   const description = p.seoDescription ?? p.summary;
-  return pageMeta({ title, description, path: `/work/${p.slug}`, type: "article", image: p.image ? { url: p.image, alt: p.imageAlt ?? p.title } : undefined });
+  return pageMeta({ title, description, path: `/work/${p.slug}`, type: "article" });
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -47,6 +48,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
     keywords: project.labels.join(", "),
   };
 
+  const live = liveSites.find((s) => s.name === project.title && s.url);
+
   return (
     <article>
       <JsonLd graph={[jsonLd, breadcrumbs(["Work", "/work"], [project.title, `/work/${project.slug}`])]} />
@@ -64,6 +67,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </ul>
           <h1 className="mt-5 text-5xl sm:text-6xl">{project.title}</h1>
           <p className="mt-5 max-w-2xl text-lg text-muted sm:text-xl">{project.lede}</p>
+          {live && <a href={live.url} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-7`}>Visit the live site <ArrowRight className="h-5 w-5" /></a>}
         </div>
         <aside aria-label="At a glance" className="self-end rounded-2xl bg-panel p-6">
           <p className="label text-accent-text">At a glance</p>
@@ -114,11 +118,11 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       {all.length > 1 && (
         <nav aria-label="More projects" className="border-t border-line">
           <div className={`${container} grid gap-4 py-10 sm:grid-cols-2`}>
-            <Link href={`/work/${prev.slug}`} className="group rounded-2xl border border-line p-6 hover:border-accent">
+            <Link href={`/work/${prev.slug}`} className="group lift rounded-2xl border border-line bg-bg p-6 hover:border-accent">
               <span className="label flex items-center gap-2 text-muted"><ArrowLeft className="h-4 w-4" /> Previous project</span>
               <span className="mt-2 block text-2xl font-extrabold tracking-tight text-heading">{prev.title}</span>
             </Link>
-            <Link href={`/work/${next.slug}`} className="group rounded-2xl border border-line p-6 text-right hover:border-accent">
+            <Link href={`/work/${next.slug}`} className="group lift rounded-2xl border border-line bg-bg p-6 text-right hover:border-accent">
               <span className="label flex items-center justify-end gap-2 text-muted">Next project <ArrowRight className="h-4 w-4" /></span>
               <span className="mt-2 block text-2xl font-extrabold tracking-tight text-heading">{next.title}</span>
             </Link>

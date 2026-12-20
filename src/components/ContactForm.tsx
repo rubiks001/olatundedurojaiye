@@ -110,7 +110,7 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
           {msg}
         </p>
       )}
-      <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-6 font-semibold text-white transition-colors hover:bg-deep disabled:opacity-70 sm:w-auto">
+      <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-6 font-semibold text-white lift lift-sm lift-blue hover:bg-deep disabled:opacity-70 sm:w-auto">
         {state === "sending" ? "Sending…" : "Send message"}
       </button>
       <p className="text-sm text-muted">

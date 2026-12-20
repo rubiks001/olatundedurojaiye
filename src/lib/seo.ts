@@ -3,8 +3,18 @@ import { site } from "./site";
 
 export const abs = (path: string) => (path === "/" ? `${site.url}/` : `${site.url}${path}`);
 
-type Img = { url: string; alt: string; width?: number; height?: number };
-const defaultImage: Img = { url: "/opengraph-image.png", width: 1200, height: 630, alt: `Rubiks · ${site.person}` };
+/** Pages with their own share picture in public/og (1200 × 630). Any other page gets the general one. */
+const pictured = new Set([
+  "home", "work", "brand", "products", "research", "achievements", "the-solve", "about", "contact", "privacy",
+  "work-digital-twin-radar", "work-seatwise", "work-unischedule", "products-sentry", "products-radar", "products-seatwise",
+  "brand-rubiks", "brand-sevennode-labs", "brand-akoka-life", "brand-project-dock", "brand-verifirm", "brand-success-musiclab", "brand-kanverse",
+]);
+function shareImage(path: string, title: string) {
+  const key = path.slice(1).replaceAll("/", "-") || "home";
+  return pictured.has(key)
+    ? { url: `/og/${key}.jpg`, width: 1200, height: 630, alt: title }
+    : { url: "/opengraph-image.png", width: 1200, height: 630, alt: `Rubiks · ${site.person}` };
+}
 
 /** Cuts on a word, so search results never show half a word. */
 export function clip(text: string, max = 155): string {
@@ -14,9 +24,9 @@ export function clip(text: string, max = 155): string {
 }
 
 /** Title, description, canonical and share tags for one page. */
-export function pageMeta(p: { title: string; description: string; path: string; image?: Img; type?: "website" | "article" | "profile" }): Metadata {
+export function pageMeta(p: { title: string; description: string; path: string; type?: "website" | "article" | "profile" }): Metadata {
   const description = clip(p.description, 160);
-  const images = [p.image ?? defaultImage];
+  const images = [shareImage(p.path, p.title)];
   return {
     title: p.title,
     description,

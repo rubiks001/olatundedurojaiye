@@ -8,7 +8,7 @@ const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
  * public/rubiks-motion.js. It floats over the page on a veil, so the page fills in underneath.
  * introScript picks the variant and ends it:
  *   html[data-intro="full"]    first load of a visit · Scatter 0 → Orbit 1.4 → locked 2.8 → Lockup 4.5 → 6.5 s
- *   html[data-intro="reload"]  every later load (reloads) · Settle only, mark alone, no name
+ *   html[data-intro="reload"]  every later load (reloads) · the small cubes keep circling, the core turns the other way, no name
  *   html[data-intro-out]       fading out (only once the page has fully loaded)
  *   html[data-intro="skip"]    reduced motion, skipped, or finished
  * While it's up, the header logo holds its first frame; it assembles once the loader has gone.

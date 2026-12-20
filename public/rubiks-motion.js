@@ -176,22 +176,34 @@
   }
   var filmDepth = function (t) { return 0.0024 * Math.pow(1 - clamp(t / 2.7, 0, 1), 0.8); };
 
-  /** One frame of the film, s seconds in. els = { mark, name, desc }: where the mark ends up, and the text beside it. */
+  /* ---------- Reload: the small cubes keep circling, the core turns slowly the other way, until it has faded out ---------- */
+  var LAP = 2.6, CORE_LAP = 6; // seconds a turn
+  /** How far round, from the clock, so a second reload carries on where the last one was. */
+  var lap = function (time) { return TAU * ((Date.now() / 1000 / time) % 1); };
+  function circling(c, s) {
+    var o = clamp(s / 0.25, 0, 1);
+    if (reduced()) return { p: c.home, q: NONE, z: 1, o: o };
+    if (c.core) return { p: [0, 0, 0], q: about(UP, -lap(CORE_LAP)), z: 1, o: o };
+    // Far enough out to clear the core's corners as they swing past.
+    var r = Math.max(c.r + 4, CORE * Math.SQRT2 + c.s * 0.87 + 2) + noise(c.i) * 5;
+    return { p: ring(r, c.a + lap(LAP), c.y), q: about(c.axis, lap(LAP) * (c.i % 2 ? 1 : -1)), z: 1, o: o };
+  }
+
+  /** One frame of the loader, s seconds in. `full` is the film, otherwise the circling cubes. els = { mark, name, desc }: where the mark ends up, and the text beside it. */
   function paint(stage, canvas, els, full, s) {
-    var t = full ? s : 1.45 + s * 1.15; // a reload plays only the last of the orbit and the settle
     var b = els.mark.getBoundingClientRect(), c = canvas.getBoundingClientRect();
     // 132.2 × 92 is the mark's artboard; the core's centre is at 56.1, 46 in it.
     var k = Math.min(b.width / 132.2, b.height / 92), x = b.left - c.left + b.width / 2 - 10 * k, y = b.top - c.top + b.height / 2;
     if (full) { // big and centred first, then it slides left and the name fades in beside it
-      var u = inOut((t - 3.6) / 0.85), big = Math.min(1.5, (c.width * 0.8) / (132.2 * k));
+      var u = inOut((s - 3.6) / 0.85), big = Math.min(1.5, (c.width * 0.8) / (132.2 * k));
       x = mix(c.width / 2, x, u);
       y = mix(c.height / 2, y, u);
       k *= mix(big, 1, u);
-      els.name.style.opacity = out((t - 3.95) / 0.45, 2);
-      els.desc.style.opacity = out((t - 4.3) / 0.4, 2);
+      els.name.style.opacity = out((s - 3.95) / 0.45, 2);
+      els.desc.style.opacity = out((s - 4.3) / 0.4, 2);
     }
-    var poses = stage.cubes.map(function (q) { var p = film(q, t); if (!full) p.o = clamp(s / 0.25, 0, 1); return p; });
-    stage.draw(poses, { x: x, y: y, k: k, q: filmDepth(t) });
+    var poses = stage.cubes.map(function (c) { return full ? film(c, s) : circling(c, s); });
+    stage.draw(poses, { x: x, y: y, k: k, q: full ? filmDepth(s) : 0 });
   }
 
   function loader() {
@@ -209,23 +221,24 @@
     requestAnimationFrame(frame);
   }
 
-  /** The loader's animation inside a page, for showing it off. opts: { canvas, mark, name, desc, full }. Draws only while it plays. */
+  /** The loader's animation inside a page, for showing it off. opts: { canvas, mark, name, desc, full }. The film plays once; the circling cubes run until paused. */
   function clip(opts) {
-    var stage = new Stage(opts.canvas), length = opts.full ? 5 : 1.6, at = -1, start = 0, raf = 0;
+    var stage = new Stage(opts.canvas), length = opts.full ? 5 : reduced() ? 1 : Infinity, at = -1, start = 0, raf = 0, held = false;
     function frame(ms) {
       raf = 0;
       if (at < 0) return; // not played yet
       if (!start) start = ms - at * 1000;
       at = Math.min(length, (ms - start) / 1000);
       paint(stage, opts.canvas, opts, opts.full, at);
-      if (at < length) raf = requestAnimationFrame(frame);
+      if (at < length && !held) raf = requestAnimationFrame(frame);
     }
     function redraw() { if (!raf) raf = requestAnimationFrame(frame); }
     var sized = new ResizeObserver(redraw), theme = new MutationObserver(redraw);
     sized.observe(opts.canvas);
     theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     return {
-      play: function () { at = reduced() ? length : 0; start = 0; redraw(); },
+      play: function () { held = false; at = reduced() ? length : 0; start = 0; redraw(); },
+      pause: function () { held = true; cancelAnimationFrame(raf); raf = 0; },
       destroy: function () { cancelAnimationFrame(raf); raf = 1; sized.disconnect(); theme.disconnect(); },
     };
   }
