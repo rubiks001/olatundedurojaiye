@@ -140,8 +140,8 @@ export type Brand = {
   explorationCaption?: string;
   video?: string;
   videoCaption?: string;
-  /** Looping animated SVG, with an optional link to the full motion page */
-  motion?: { src: string; alt: string; caption: string; url?: string };
+  /** Looping animated SVGs of the logo */
+  motion?: { src: string; alt: string; caption: string; wide?: boolean }[];
   body: string;
 };
 
