@@ -5,7 +5,10 @@ import { motionCubes } from "@/lib/mark";
 type Scene = { solve(): Promise<void>; scramble(): void; destroy(): void };
 declare global {
   interface Window {
-    RubiksMotion?: { scene(opts: { canvas: HTMLCanvasElement; anchor: HTMLElement; area: HTMLElement; onCount(placed: number, total: number): void }): Scene };
+    RubiksMotion?: {
+      clip(opts: { canvas: HTMLCanvasElement; mark: HTMLElement; name: HTMLElement; desc: HTMLElement; full: boolean }): { play(): void; destroy(): void };
+      scene(opts: { canvas: HTMLCanvasElement; anchor: HTMLElement; area: HTMLElement; onCount(placed: number, total: number): void }): Scene;
+    };
   }
 }
 
@@ -46,22 +49,23 @@ export function useCubes<T extends HTMLElement>() {
   return { areaRef, sceneProps: { canvas, anchor }, solve, scramble, placed, total, solved: total > 0 && placed === total };
 }
 
-export function CubeScene({ canvas, anchor, className, label }: { canvas: React.Ref<HTMLCanvasElement>; anchor: React.Ref<HTMLDivElement>; className: string; label: string }) {
+/** `exhibit`: shown on an ordinary page. Without it, the page counts as broken and the loader stays away (.rb-broken). */
+export function CubeScene({ canvas, anchor, className, label, exhibit }: { canvas: React.Ref<HTMLCanvasElement>; anchor: React.Ref<HTMLDivElement>; className: string; label: string; exhibit?: boolean }) {
   const cubes = useMemo(() => motionCubes(), []);
   return (
     <>
-      <canvas ref={canvas} data-cubes={cubes} role="img" aria-label={label} className="rb-broken pointer-events-none absolute inset-0 z-[1] h-full w-full" />
+      <canvas ref={canvas} data-cubes={cubes} role="img" aria-label={label} className={`${exhibit ? "" : "rb-broken "}pointer-events-none absolute inset-0 z-[1] h-full w-full`} />
       <div ref={anchor} className={className} aria-hidden="true" />
     </>
   );
 }
 
 /** The 404 panel: drag the cubes into place, or have them solve themselves. */
-export function SolvePanel() {
+export function SolvePanel({ exhibit }: { exhibit?: boolean }) {
   const { areaRef, sceneProps, solve, scramble, placed, total, solved } = useCubes<HTMLDivElement>();
   return (
     <div ref={areaRef} className="relative order-first flex w-full flex-col items-center overflow-hidden rounded-3xl bg-panel px-6 py-14 sm:py-20 lg:order-last">
-      <CubeScene {...sceneProps} className="h-36 w-48 sm:h-44 sm:w-64" label="The Rubiks logo, scrambled" />
+      <CubeScene {...sceneProps} className="h-36 w-48 sm:h-44 sm:w-64" label="The Rubiks logo, scrambled" exhibit={exhibit} />
       <p className="mt-12 text-center text-sm text-muted">{solved ? "Solved. Nice work." : placed ? `${placed} of ${total} in place` : "Drag the cubes home, or spin the big one"}</p>
       <p className="sr-only" aria-live="polite">{solved ? "Solved." : ""}</p>
       <button

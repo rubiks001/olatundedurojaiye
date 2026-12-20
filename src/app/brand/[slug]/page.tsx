@@ -5,7 +5,10 @@ import { notFound } from "next/navigation";
 import { getBrand, getBrands } from "@/lib/content";
 import { Mdx } from "@/components/Mdx";
 import { Gallery } from "@/components/Gallery";
+import { HeaderLogo } from "@/components/HeaderLogo";
 import { MotionGrid } from "@/components/MotionGrid";
+import { RubiksVariants } from "@/components/RubiksVariants";
+import { motionCubes } from "@/lib/mark";
 import { Swatch } from "@/components/Swatch";
 import { Value } from "@/components/Fill";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
@@ -143,6 +146,12 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
             </video>
             <figcaption className="mt-3 text-sm text-muted">{brand.videoCaption}</figcaption>
           </figure>
+          {brand.slug === "rubiks" && (
+            <>
+              <h3 className="mb-5 mt-12 text-2xl">On this website</h3>
+              <RubiksVariants cubes={motionCubes()} header={<HeaderLogo className="h-14" />} />
+            </>
+          )}
         </section>
       )}
 

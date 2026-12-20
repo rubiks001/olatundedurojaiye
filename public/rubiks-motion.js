@@ -7,6 +7,7 @@
  * Light on weak devices: html[data-lite] (set before first paint from the device's own hints, or here when
  * frames keep arriving late) means fewer pixels, no blur and half the frames while nothing is being touched.
  *
+ *   clip    the loader's animation as an exhibit, on the Rubiks brand page
  *   scene   the 404 / error mark: cubes circle the core and can be dragged, the core can be spun, and it can all be solved
  */
 (function () {
@@ -175,33 +176,58 @@
   }
   var filmDepth = function (t) { return 0.0024 * Math.pow(1 - clamp(t / 2.7, 0, 1), 0.8); };
 
+  /** One frame of the film, s seconds in. els = { mark, name, desc }: where the mark ends up, and the text beside it. */
+  function paint(stage, canvas, els, full, s) {
+    var t = full ? s : 1.45 + s * 1.15; // a reload plays only the last of the orbit and the settle
+    var b = els.mark.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    // 132.2 × 92 is the mark's artboard; the core's centre is at 56.1, 46 in it.
+    var k = Math.min(b.width / 132.2, b.height / 92), x = b.left - c.left + b.width / 2 - 10 * k, y = b.top - c.top + b.height / 2;
+    if (full) { // big and centred first, then it slides left and the name fades in beside it
+      var u = inOut((t - 3.6) / 0.85), big = Math.min(1.5, (c.width * 0.8) / (132.2 * k));
+      x = mix(c.width / 2, x, u);
+      y = mix(c.height / 2, y, u);
+      k *= mix(big, 1, u);
+      els.name.style.opacity = out((t - 3.95) / 0.45, 2);
+      els.desc.style.opacity = out((t - 4.3) / 0.4, 2);
+    }
+    var poses = stage.cubes.map(function (q) { var p = film(q, t); if (!full) p.o = clamp(s / 0.25, 0, 1); return p; });
+    stage.draw(poses, { x: x, y: y, k: k, q: filmDepth(t) });
+  }
+
   function loader() {
     var box = document.getElementById("rb-loader"), kind = root.dataset.intro;
     if (!box || (kind !== "full" && kind !== "reload") || document.querySelector(".rb-broken")) return;
-    var canvas = box.querySelector("canvas"), mark = box.querySelector(".rbl-mark"), name = box.querySelector(".rbl-name"), desc = box.querySelector(".rbl-desc");
-    var stage = new Stage(canvas), full = kind === "full", start = 0, pace = watch();
+    var canvas = box.querySelector("canvas"), els = { mark: box.querySelector(".rbl-mark"), name: box.querySelector(".rbl-name"), desc: box.querySelector(".rbl-desc") };
+    var stage = new Stage(canvas), start = 0, pace = watch();
     function frame(now) {
       if (!start) { start = now; window.__rbIntroStart = Date.now(); }
       if (root.dataset.intro !== kind) { canvas.width = canvas.height = 0; return; } // finished or skipped: free its memory
       pace(now);
-      var s = (now - start) / 1000;
-      var t = full ? s : 1.45 + s * 1.15; // a reload plays only the last of the orbit and the settle
-      var b = mark.getBoundingClientRect();
-      // 132.2 × 92 is the mark's artboard; the core's centre is at 56.1, 46 in it.
-      var k = Math.min(b.width / 132.2, b.height / 92), x = b.left + b.width / 2 - 10 * k, y = b.top + b.height / 2;
-      if (full) { // big and centred first, then it slides left and the name fades in beside it
-        var u = inOut((t - 3.6) / 0.85), big = Math.min(1.5, (innerWidth * 0.8) / (132.2 * k));
-        x = mix(innerWidth / 2, x, u);
-        y = mix(innerHeight / 2, y, u);
-        k *= mix(big, 1, u);
-        name.style.opacity = out((t - 3.95) / 0.45, 2);
-        desc.style.opacity = out((t - 4.3) / 0.4, 2);
-      }
-      var poses = stage.cubes.map(function (c) { var p = film(c, t); if (!full) p.o = clamp(s / 0.25, 0, 1); return p; });
-      stage.draw(poses, { x: x, y: y, k: k, q: filmDepth(t) });
+      paint(stage, canvas, els, kind === "full", (now - start) / 1000);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
+  }
+
+  /** The loader's animation inside a page, for showing it off. opts: { canvas, mark, name, desc, full }. Draws only while it plays. */
+  function clip(opts) {
+    var stage = new Stage(opts.canvas), length = opts.full ? 5 : 1.6, at = -1, start = 0, raf = 0;
+    function frame(ms) {
+      raf = 0;
+      if (at < 0) return; // not played yet
+      if (!start) start = ms - at * 1000;
+      at = Math.min(length, (ms - start) / 1000);
+      paint(stage, opts.canvas, opts, opts.full, at);
+      if (at < length) raf = requestAnimationFrame(frame);
+    }
+    function redraw() { if (!raf) raf = requestAnimationFrame(frame); }
+    var sized = new ResizeObserver(redraw), theme = new MutationObserver(redraw);
+    sized.observe(opts.canvas);
+    theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return {
+      play: function () { at = reduced() ? length : 0; start = 0; redraw(); },
+      destroy: function () { cancelAnimationFrame(raf); raf = 1; sized.disconnect(); theme.disconnect(); },
+    };
   }
 
   /* ---------- 404 and error pages: the cubes never lock by themselves ---------- */
@@ -446,7 +472,7 @@
     };
   }
 
-  window.RubiksMotion = { scene: scene };
+  window.RubiksMotion = { scene: scene, clip: clip };
   dispatchEvent(new Event("rubiks-motion"));
 
   // The script can arrive before the loader's markup has been parsed.
