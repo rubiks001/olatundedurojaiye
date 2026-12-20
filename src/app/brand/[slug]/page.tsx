@@ -143,6 +143,22 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
+      {brand.motion && (
+        <section aria-labelledby="motion-loop" className={`${container} pb-14`}>
+          <h2 id="motion-loop" className="label text-accent-text">Motion</h2>
+          <figure className="mt-5">
+            <Image src={brand.motion.src} alt={brand.motion.alt} width={1600} height={853} className="h-auto w-full rounded-2xl border border-line" />
+            <figcaption className="mt-3 text-sm text-muted">{brand.motion.caption}</figcaption>
+          </figure>
+          {brand.motion.url && (
+            <a href={brand.motion.url} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} mt-6`}>
+              See every logo animation
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </section>
+      )}
+
       <section aria-labelledby="applications" className={`${container} pb-16`}>
         <h2 id="applications" className="label text-accent-text">The system in use</h2>
         <div className="mt-5">
