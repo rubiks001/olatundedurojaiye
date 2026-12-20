@@ -67,7 +67,7 @@
     <div class="contact">
       <p><a href="mailto:olat.duro@gmail.com">olat.duro@gmail.com</a></p>
       <p><a href="https://rubiks.website">rubiks.website</a></p>
-      <p><span class="k">LinkedIn: </span><a href="https://www.linkedin.com/in/olatunde-david-durojaiye-bb5985207">olatunde-david-durojaiye</a></p>
+      <p><span class="k">LinkedIn: </span><a href="https://www.linkedin.com/in/olatunde-david-durojaiye-bb5985207">olatunde-david-durojaiye-bb5985207</a></p>
       <p><span class="k">GitHub: </span><a href="https://github.com/rubiks001">github.com/rubiks001</a></p>
       <p>Lagos, Nigeria</p>
     </div>
@@ -104,13 +104,13 @@
 
     <h2>EXPERIENCE</h2>
     <div class="item">
-      <div class="row"><p class="role">Software Developer <span>· CITS, University of Lagos</span></p><p class="when">APR 2026 – NOW</p></div>
+      <div class="row"><p class="role">Software Developer <span>· CITS, UNILAG (SIWES, then part-time)</span></p><p class="when">APR 2026 – NOW</p></div>
       <div class="tags"><span>NEXT.JS</span><span>FASTAPI</span><span>POSTGRESQL</span><span>DOCKER</span></div>
       <ul>
-        <li>SIWES intern (Apr–Oct 2026), then part-time developer. Built UniSchedule with a student team: used for UNILAG's 2025/2026 second-semester exam timetable for 50,000+ students and 1,000+ staff.</li>
-        <li>Wrote a Python checker (openpyxl, pdfplumber) that flags mismatches between the master Excel schedules and the PDF exports; used it on 9+ faculties.</li>
-        <li>Cleaned course data into PostgreSQL, set up 100+ departments, and built JWT login routing, the A3 PDF export and the level filter.</li>
-        <li>Onboarded faculty exam officers; the platform was presented to the DVC (Academic and Research).</li>
+        <li>Full-stack, data and QA engineer on UniSchedule (team of seven), used for UNILAG's 2025/2026 second-semester exams: 50,000+ students, 1,000+ staff.</li>
+        <li>Built the timetable import end to end: reads Excel, Word and PDF files, previews every session, asks about anything it can't match, and can be undone.</li>
+        <li>Designed and built the public site, the Help centre, server-side PDF exports, and signed, stamped timetables anyone can verify.</li>
+        <li>Cleaned course data into PostgreSQL for 100 departments, wrote a Python checker for master schedules used on 9+ faculties, and onboarded exam officers.</li>
       </ul>
     </div>
     <div class="item">
@@ -134,7 +134,12 @@
     <div class="item">
       <div class="row"><p class="role">Seatwise <span>· final year project, AI seat surveys</span></p><p class="when">2026 – 27</p></div>
       <div class="tags"><span>YOLO</span><span>ESP32</span><span>RASPBERRY PI</span></div>
-      <ul><li>ESP32-CAM and Raspberry Pi 4 with a YOLO model that finds damaged and occupied seats and reports to UniSchedule; no face recognition, images deleted after processing (NDPA 2023).</li></ul>
+      <ul><li>YOLO model on ESP32-CAM and Raspberry Pi 4 that finds damaged and occupied seats and reports to UniSchedule. No face recognition; images are deleted after processing.</li></ul>
+    </div>
+    <div class="item">
+      <div class="row"><p class="role">Verifirm <span>· plagiarism and AI-writing checker, web and Android</span></p><p class="when">DEC 2026</p></div>
+      <div class="tags"><span>PYTHON</span><span>FLASK</span><span>FLUTTER</span><span>ONNX</span></div>
+      <ul><li>Shows which lines match other sources and which read as AI-written. The Android app runs the models on the phone; coming soon to Google Play.</li></ul>
     </div>
     <div class="item">
       <div class="row"><p class="role">BookBridge <span>· multi-tenant digital bookshop, auth architecture</span></p></div>
@@ -147,7 +152,7 @@
     </div>
     <div class="item">
       <div class="row"><p class="role">Algorithm Visualizer <span>· open source</span></p><p class="when">2025</p></div>
-      <ul><li>Python and C++ animations of four sorting algorithms with time and space complexity and live iteration counts.</li></ul>
+      <ul><li>Python and C++ animations of four sorting algorithms, with complexity and live counts.</li></ul>
     </div>
 
     <h2>AWARDS</h2>
@@ -165,5 +170,25 @@
     </ul>
   </main>
 </div>
+<script>
+/* Keep the maze clear of the text: drop every line that comes close to something written. */
+(async () => {
+  await document.fonts.ready;
+  const side = document.querySelector(".side"), path = side.querySelector(".maze path"), m = path.getScreenCTM(), gap = 7;
+  const boxes = [...side.querySelectorAll(".mark, p, h3, h4, li, .chips span")].map((e) => {
+    const g = document.createRange(); g.selectNodeContents(e);
+    const b = e.matches(".mark, h3, .chips span") ? e.getBoundingClientRect() : g.getBoundingClientRect();
+    return [b.left - gap, b.top - gap, b.right + gap, b.bottom + gap];
+  });
+  const at = (x, y) => [m.a * x + m.e, m.d * y + m.f];
+  const lines = [...path.getAttribute("d").matchAll(/M(\d+) (\d+)([hv])(\d+)/g)].map(([s, x, y, d, n]) => ({ s, a: [+x, +y], b: d === "h" ? [+x + +n, +y] : [+x, +y + +n] }));
+  let keep = lines.filter(({ a, b }) => { const [x0, y0] = at(...a), [x1, y1] = at(...b); return !boxes.some(([l, t, r, o]) => x1 > l && x0 < r && y1 > t && y0 < o); });
+  const root = new Map(), find = (k) => { while (root.has(k) && root.get(k) !== k) k = root.get(k); return k; };
+  for (const l of keep) { for (const k of [l.a + "", l.b + ""]) if (!root.has(k)) root.set(k, k); root.set(find(l.a + ""), find(l.b + "")); }
+  const size = {}; for (const l of keep) { const k = find(l.a + ""); size[k] = (size[k] || 0) + 1; }
+  keep = keep.filter((l) => size[find(l.a + "")] > 3);
+  path.setAttribute("d", keep.map((l) => l.s).join(""));
+})();
+</script>
 </body>
 </html>

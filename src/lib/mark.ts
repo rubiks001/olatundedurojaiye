@@ -157,6 +157,6 @@ export function headerCss() {
     `.rb-head .rb-core{animation:rbh-core .6s ${EASE_OUT} both}` +
     `.rb-head .rbh-word{animation:rbh-word .6s ${EASE_OUT} ${f(dur - 0.15)}s both}` +
     `@keyframes rbh-core{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}` +
-    `@keyframes rbh-word{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}`;
+    `@keyframes rbh-word{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}`;
   return css;
 }

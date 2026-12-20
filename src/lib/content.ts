@@ -143,6 +143,9 @@ export type Brand = {
   explorationCaption?: string;
   video?: string;
   videoCaption?: string;
+  /** The guidelines as a file to download, and its length and size. */
+  pdf?: string;
+  pdfNote?: string;
   /** Looping animated SVGs of the logo */
   motion?: { src: string; alt: string; caption: string; wide?: boolean }[];
   updated?: string;

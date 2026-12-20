@@ -67,6 +67,12 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
           <h1 className="mt-4 text-5xl sm:text-7xl">{brand.name}</h1>
           <p className="mt-4 text-2xl font-extrabold tracking-tight text-accent-text sm:text-3xl">“{brand.idea}”</p>
           <p className="mt-5 max-w-2xl text-lg text-muted sm:text-xl">{brand.summary}</p>
+          {brand.pdf && (
+            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href={brand.pdf} target="_blank" rel="noopener" className={btnPrimary}>Open the guidelines</a>
+              <span className="text-sm text-muted">{brand.pdfNote}</span>
+            </div>
+          )}
         </div>
         <aside aria-label="At a glance" className="self-end rounded-2xl bg-panel p-6">
           <p className="label text-accent-text">At a glance</p>
