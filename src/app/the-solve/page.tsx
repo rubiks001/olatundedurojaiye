@@ -4,12 +4,14 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { Fill } from "@/components/Fill";
 import { hideFills } from "@/lib/fills";
 import { container } from "@/components/ui";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The Solve · a monthly email from Rubiks",
-  description: "What I built, what broke, and what I learned. Free, monthly.",
-  alternates: { canonical: "/the-solve" },
-};
+  description: "A free monthly email from Olatunde David Durojaiye (Rubiks) about hardware, software and AI: what I built, what broke and what I learned.",
+  path: "/the-solve",
+});
 
 const sections = [
   { n: "01", title: "The cube that became a logo.", body: "Why the mark has eleven pieces spiralling into one core." },
@@ -21,6 +23,7 @@ const sections = [
 export default function TheSolvePage() {
   return (
     <>
+      <JsonLd graph={[breadcrumbs(["The Solve", "/the-solve"])]} />
       <PageHeader
         eyebrow="Newsletter · monthly"
         title="The Solve"

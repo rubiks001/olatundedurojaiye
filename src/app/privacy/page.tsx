@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/PageHeader";
 import { container } from "@/components/ui";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy · Rubiks",
   description: "What this site collects, why, who handles it and your rights under the Nigeria Data Protection Act 2023.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   const rows: [string, React.ReactNode][] = [
@@ -22,6 +24,7 @@ export default function PrivacyPage() {
   ];
   return (
     <>
+      <JsonLd graph={[breadcrumbs(["Privacy", "/privacy"])]} />
       <PageHeader eyebrow="Privacy" title="Privacy policy" intro="Written to cover what the Nigeria Data Protection Act 2023 asks a privacy notice to say." />
       <section className={`${container} py-12 sm:py-16`}>
         <dl className="max-w-3xl divide-y divide-line border-y border-line">

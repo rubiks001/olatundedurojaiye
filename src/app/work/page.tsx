@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getBrands, getProjects, type Tag } from "@/lib/content";
+import { getBrands, getProjects, getPublishedProjects, type Tag } from "@/lib/content";
 import { BrandCard } from "@/components/BrandCard";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectCard } from "@/components/ProjectCard";
 import { WorkGrid } from "@/components/WorkGrid";
 import { container } from "@/components/ui";
+import { breadcrumbs, collection, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Work · Rubiks",
+export const metadata: Metadata = pageMeta({
+  title: "Projects and case studies · Olatunde David Durojaiye",
   description: "Hardware, software, AI and brand identity projects by Olatunde David Durojaiye, with full case studies.",
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   const brands = getBrands();
@@ -29,6 +31,7 @@ export default function WorkPage() {
   );
   return (
     <>
+      <JsonLd graph={[collection("Projects and case studies", "/work", getPublishedProjects().map((p) => ({ name: p.title, path: `/work/${p.slug}` }))), breadcrumbs(["Work", "/work"])]} />
       <PageHeader
         eyebrow="Work"
         title="Everything I've built, in one place"

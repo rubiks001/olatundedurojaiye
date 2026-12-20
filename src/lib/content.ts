@@ -35,6 +35,8 @@ export type Project = {
   imageAlt?: string;
   seoTitle?: string;
   seoDescription?: string;
+  /** Date the page last changed, YYYY-MM-DD, for the sitemap */
+  updated?: string;
   body: string;
 };
 
@@ -52,6 +54,7 @@ export type Product = {
   imageAlt?: string;
   seoTitle?: string;
   seoDescription?: string;
+  updated?: string;
   body: string;
 };
 
@@ -142,6 +145,7 @@ export type Brand = {
   videoCaption?: string;
   /** Looping animated SVGs of the logo */
   motion?: { src: string; alt: string; caption: string; wide?: boolean }[];
+  updated?: string;
   body: string;
 };
 

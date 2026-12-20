@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Value } from "@/components/Fill";
 import { container } from "@/components/ui";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Achievements · Rubiks",
+export const metadata: Metadata = pageMeta({
+  title: "Achievements and awards · Olatunde David Durojaiye",
   description: "Awards, roles and work that back up everything else on this site: IEEE IES hackathon win, Dean's List, IEEE PES UNILAG, UniSchedule at CITS.",
-  alternates: { canonical: "/achievements" },
-};
+  path: "/achievements",
+});
 
 const rows = [
   { type: "Award", what: "1st place, IEEE IES Industrial System Recovery Hackathon, IEEE UNILAG Student Branch Week", when: "Feb 2026" },
@@ -38,6 +40,7 @@ const tone: Record<string, string> = {
 export default function AchievementsPage() {
   return (
     <>
+      <JsonLd graph={[breadcrumbs(["Achievements", "/achievements"])]} />
       <PageHeader eyebrow="Achievements" title="Proof, with dates" intro="Awards, roles and work that back up everything else on this site." />
       <section className={`${container} py-12 sm:py-16`}>
         <table className="w-full border-collapse text-left">

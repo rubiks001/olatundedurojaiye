@@ -3,12 +3,14 @@ import { getBrands } from "@/lib/content";
 import { PageHeader } from "@/components/PageHeader";
 import { BrandCard } from "@/components/BrandCard";
 import { container } from "@/components/ui";
+import { breadcrumbs, collection, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Brand identities · Rubiks",
-  description: "Brand identity systems by Rubiks: logos, colour, type, voice, guidelines and applications for Rubiks, SevenNode Labs, Akoka Life, Project Dock, Verifirm, SUCCESS MUSICLAB and Kanverse.",
-  alternates: { canonical: "/brand" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Brand identity and logo design portfolio · Rubiks",
+  description: "Seven brand identities by Rubiks, with logos, colour, type, guidelines and logo animation. Includes Akoka Life, Project Dock, Verifirm and Kanverse.",
+  path: "/brand",
+});
 
 export default function BrandPage() {
   const brands = getBrands();
@@ -19,6 +21,7 @@ export default function BrandPage() {
   ];
   return (
     <>
+      <JsonLd graph={[collection("Brand identities", "/brand", brands.map((b) => ({ name: `${b.name} brand identity`, path: `/brand/${b.slug}` }))), breadcrumbs(["Brand", "/brand"])]} />
       <PageHeader
         eyebrow="Brand"
         title="Brand identities I've designed"

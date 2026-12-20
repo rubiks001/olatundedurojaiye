@@ -9,6 +9,8 @@ import { Pieces } from "@/components/Pieces";
 import { productIcons, ArrowLeft } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
 import { StatusTag } from "@/components/StatusTag";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   const title = p.seoTitle ?? `${p.name} by Rubiks`;
   const description = p.seoDescription ?? p.promise;
-  return { title, description, alternates: { canonical: `/products/${p.slug}` }, openGraph: { title, description, images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Rubiks · Olatunde David Durojaiye" }] } };
+  return pageMeta({ title, description, path: `/products/${p.slug}`, image: p.image ? { url: p.image, alt: p.imageAlt ?? p.name } : undefined });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,6 +33,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article>
+      <JsonLd graph={[breadcrumbs(["Products", "/products"], [product.name, `/products/${product.slug}`])]} />
       <header className={`${container} grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
         <div>
           <Link href="/products" className="label inline-flex items-center gap-2 text-muted hover:text-heading">

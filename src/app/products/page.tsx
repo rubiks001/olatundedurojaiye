@@ -5,17 +5,20 @@ import { PageHeader } from "@/components/PageHeader";
 import { productIcons, ArrowRight } from "@/components/Icons";
 import { container } from "@/components/ui";
 import { StatusTag } from "@/components/StatusTag";
+import { breadcrumbs, collection, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Products by Rubiks",
-  description: "Builds that grew into products: Sentry, Radar and Seatwise, each signed “by Rubiks”.",
-  alternates: { canonical: "/products" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Products by Rubiks: Sentry, Radar and Seatwise",
+  description: "Three builds that grew into products: an IR gate lock, a live room-mapping radar and AI that surveys lecture-hall seats. Designed and built in Lagos.",
+  path: "/products",
+});
 
 export default function ProductsPage() {
   const products = getProducts();
   return (
     <>
+      <JsonLd graph={[collection("Products by Rubiks", "/products", products.map((b) => ({ name: b.name, path: `/products/${b.slug}` }))), breadcrumbs(["Products", "/products"])]} />
       <PageHeader
         eyebrow="Products"
         title="Products by Rubiks"

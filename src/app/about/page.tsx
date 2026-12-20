@@ -5,12 +5,15 @@ import { site } from "@/lib/site";
 import { PageHeader } from "@/components/PageHeader";
 import { DownloadIcon } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
+import { abs, breadcrumbs, pageMeta, person, websiteRef } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "About · Rubiks",
+export const metadata: Metadata = pageMeta({
+  title: "About Olatunde David Durojaiye (Rubiks) · EEE, UNILAG",
   description: "Olatunde David Durojaiye (Rubiks): EEE student at UNILAG building across hardware, software and AI. Experience, skills, education and CV.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  type: "profile",
+});
 
 const skills = [
   { area: "Hardware", items: ["Arduino", "ESP32", "Raspberry Pi", "Sensors and motors", "Circuit design", "MATLAB / Simulink"] },
@@ -29,6 +32,7 @@ const HAS_PORTRAIT = true;
 export default function AboutPage() {
   return (
     <>
+      <JsonLd graph={[{ "@type": "ProfilePage", url: abs("/about"), isPartOf: websiteRef, mainEntity: person }, breadcrumbs(["About", "/about"])]} />
       <PageHeader eyebrow="About" title="Why people call me Rubiks" />
       <section className={`${container} grid gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1.35fr]`}>
         <div>

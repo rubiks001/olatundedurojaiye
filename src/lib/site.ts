@@ -17,6 +17,12 @@ export const site = {
   location: "Lagos, Nigeria",
 };
 
+/** Search title and description of the home page, and the fallback for any page without its own. */
+export const home = {
+  title: "Olatunde David Durojaiye (Rubiks) · R&D Engineer, Lagos",
+  description: "Olatunde David Durojaiye, known as Rubiks, is an R&D engineer in Lagos building hardware, software, AI and brand identities. See projects and case studies.",
+};
+
 export const nav = [
   { href: "/work", label: "Work" },
   { href: "/brand", label: "Brand" },

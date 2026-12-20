@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBrand, getBrands } from "@/lib/content";
-import { site } from "@/lib/site";
 import { Mdx } from "@/components/Mdx";
 import { Gallery } from "@/components/Gallery";
 import { MotionGrid } from "@/components/MotionGrid";
@@ -11,6 +10,8 @@ import { Swatch } from "@/components/Swatch";
 import { Value } from "@/components/Fill";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
+import { abs, breadcrumbs, pageMeta, personRef, websiteRef } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -20,13 +21,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const b = getBrand((await params).slug);
   if (!b) return {};
-  const title = `${b.name} brand identity · Rubiks`;
-  return {
-    title,
-    description: b.summary.slice(0, 155),
-    alternates: { canonical: `/brand/${b.slug}` },
-    openGraph: { title, description: b.summary.slice(0, 155), images: [{ url: b.cover, width: 1600 }] },
-  };
+  return pageMeta({
+    title: `${b.name} brand identity and logo design · Rubiks`,
+    description: b.summary,
+    path: `/brand/${b.slug}`,
+    image: { url: b.cover, width: 1600, height: 1132, alt: `${b.name} brand guidelines cover` },
+  });
 }
 
 export default async function BrandCase({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,18 +38,20 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
   const prev = all[(i - 1 + all.length) % all.length];
 
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: `${brand.name} brand identity`,
     description: brand.summary,
-    url: `${site.url}/brand/${brand.slug}`,
-    image: `${site.url}${brand.cover}`,
-    creator: { "@type": "Person", name: site.person, alternateName: "Rubiks" },
+    url: abs(`/brand/${brand.slug}`),
+    image: [brand.cover, ...brand.gallery.map((g) => g.src)].map(abs),
+    genre: "Brand identity design",
+    dateModified: brand.updated,
+    isPartOf: websiteRef,
+    creator: personRef,
   };
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd graph={[jsonLd, breadcrumbs(["Brand", "/brand"], [brand.name, `/brand/${brand.slug}`])]} />
       <header className={`${container} grid gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1.6fr_1fr]`}>
         <div>
           <Link href="/brand" className="label inline-flex items-center gap-2 text-muted hover:text-heading">

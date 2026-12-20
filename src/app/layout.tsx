@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { IntroLoader } from "@/components/IntroLoader";
 import { introScript, themeScript } from "@/lib/inline-scripts";
-import { site } from "@/lib/site";
+import { home, site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -13,12 +13,11 @@ const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], 
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Rubiks · Olatunde David Durojaiye, R&D Engineer", template: "%s" },
-  description: "R&D engineer in Lagos building across hardware, software and AI. Projects, research and The Solve newsletter.",
+  title: { default: home.title, template: "%s" },
+  description: home.description,
   applicationName: "Rubiks",
   authors: [{ name: site.person }],
-  openGraph: { type: "website", siteName: "Rubiks", locale: "en_NG" },
-  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   manifest: "/manifest.webmanifest",
 };
 

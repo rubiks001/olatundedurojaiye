@@ -4,12 +4,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { AiIcon, RadarIcon, SoftwareIcon } from "@/components/Icons";
 import { Value } from "@/components/Fill";
 import { container } from "@/components/ui";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Research · Rubiks",
+export const metadata: Metadata = pageMeta({
+  title: "Research: AI vision, digital twins and sensors · Rubiks",
   description: "Notes, reports and experiments by Rubiks: AI vision for seat surveys, low-cost digital twins and open-source proposals.",
-  alternates: { canonical: "/research" },
-};
+  path: "/research",
+});
 
 const items = [
   {
@@ -37,6 +39,7 @@ const items = [
 export default function ResearchPage() {
   return (
     <>
+      <JsonLd graph={[breadcrumbs(["Research", "/research"])]} />
       <PageHeader eyebrow="Research" title="How I think" intro="Notes, reports and experiments. Some are finished, some are still open questions." />
       <section className={`${container} py-12 sm:py-16`}>
         <ul className="grid gap-6 md:grid-cols-3">

@@ -4,12 +4,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { ContactForm } from "@/components/ContactForm";
 import { Value } from "@/components/Fill";
 import { container } from "@/components/ui";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Contact · Rubiks",
-  description: "Roles, research and build projects. I reply within 2 working days.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact Olatunde David Durojaiye (Rubiks)",
+  description: "Contact Olatunde David Durojaiye (Rubiks) in Lagos about roles, research, build projects and brand identity work. I reply within 2 working days.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const links = [
@@ -19,6 +21,7 @@ export default function ContactPage() {
   ];
   return (
     <>
+      <JsonLd graph={[breadcrumbs(["Contact", "/contact"])]} />
       <PageHeader
         eyebrow="Contact"
         title="Let's build something."

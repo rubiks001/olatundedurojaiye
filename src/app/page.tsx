@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getBrands, getFeatured } from "@/lib/content";
 import { BrandCard } from "@/components/BrandCard";
-import { achievementsStrip, site } from "@/lib/site";
+import { achievementsStrip, home, site } from "@/lib/site";
 import Image from "next/image";
 import { Maze } from "@/components/Maze";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -10,6 +10,8 @@ import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { Pieces } from "@/components/Pieces";
 import { ArrowRight, DownloadIcon } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
+import { pageMeta, person, website } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 const numbers = [
   { value: "1st", label: "place, IEEE IES Industrial System Recovery Hackathon" },
@@ -18,31 +20,15 @@ const numbers = [
   { value: "2027", label: "B.Sc. Electrical and Electronics Engineering, UNILAG" },
 ];
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMeta({ ...home, path: "/" });
 
 export default function Home() {
   const featured = getFeatured();
   const brands = getBrands();
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.person,
-    alternateName: "Rubiks",
-    jobTitle: "R&D Engineer",
-    url: site.url,
-    sameAs: [site.github, site.linkedin].filter(Boolean),
-    address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "University of Lagos" },
-    knowsAbout: ["Hardware", "Embedded systems", "Software engineering", "Computer vision", "AI"],
-    image: `${site.url}/images/olatunde-portrait.jpg`,
-    email: `mailto:${site.email}`,
-    description: "Electrical and Electronics Engineering student at the University of Lagos building across hardware, software and AI.",
-    worksFor: { "@type": "Organization", name: "Centre for Information Technology and Systems (CITS), University of Lagos" },
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd graph={[website, person]} />
 
       {/* 01 Hero */}
       <section className="relative overflow-hidden">

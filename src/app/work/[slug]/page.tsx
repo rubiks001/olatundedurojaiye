@@ -8,6 +8,8 @@ import { ProjectCover } from "@/components/ProjectCover";
 import { Value } from "@/components/Fill";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
+import { abs, breadcrumbs, pageMeta, personRef, websiteRef } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
 
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   const title = p.seoTitle ?? `${p.title} · Rubiks`;
   const description = p.seoDescription ?? p.summary;
-  return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description, type: "article", images: [p.image ? { url: p.image, alt: p.imageAlt ?? p.title } : { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Rubiks · Olatunde David Durojaiye" }] } };
+  return pageMeta({ title, description, path: `/work/${p.slug}`, type: "article", image: p.image ? { url: p.image, alt: p.imageAlt ?? p.title } : undefined });
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,18 +36,20 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const toc = headings(project.body);
 
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
     description: project.seoDescription ?? project.summary,
-    url: `${site.url}/work/${project.slug}`,
-    creator: { "@type": "Person", name: site.person, alternateName: "Rubiks" },
+    url: abs(`/work/${project.slug}`),
+    image: abs(project.image ?? "/opengraph-image.png"),
+    dateModified: project.updated,
+    isPartOf: websiteRef,
+    creator: personRef,
     keywords: project.labels.join(", "),
   };
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd graph={[jsonLd, breadcrumbs(["Work", "/work"], [project.title, `/work/${project.slug}`])]} />
       {/* 01 Tags, title, one-line summary · 02 At-a-glance */}
       <header className={`${container} grid gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1.6fr_1fr]`}>
         <div>
