@@ -6,7 +6,7 @@ import { container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Brand identities · Rubiks",
-  description: "Brand identity systems by Rubiks: logos, colour, type, voice, guidelines and applications for Rubiks, SevenNode Labs, Akoka Life, Project Dock and Kanverse.",
+  description: "Brand identity systems by Rubiks: logos, colour, type, voice, guidelines and applications for Rubiks, SevenNode Labs, Akoka Life, Project Dock, Verifirm, SUCCESS MUSICLAB and Kanverse.",
   alternates: { canonical: "/brand" },
 };
 

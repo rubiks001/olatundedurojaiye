@@ -31,5 +31,5 @@ export const achievementsStrip = [
   "1st place · IEEE IES Hackathon",
   "Treasurer · IEEE PES UNILAG",
   "CITS · UniSchedule",
-  "5 brand identities",
+  "7 brand identities",
 ];
