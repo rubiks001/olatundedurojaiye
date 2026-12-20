@@ -53,7 +53,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       {/* 01 Tags, title, one-line summary · 02 At-a-glance */}
       <header className={`${container} grid gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1.6fr_1fr]`}>
         <div>
-          <Link href="/work" className="label inline-flex items-center gap-2 text-muted hover:text-heading">
+          <Link href="/work" className="label inline-flex min-h-11 items-center gap-2 text-muted hover:text-heading">
             <ArrowLeft className="h-4 w-4" /> Back to Work
           </Link>
           <ul className="mt-6 flex flex-wrap gap-2">

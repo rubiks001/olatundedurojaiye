@@ -11,8 +11,9 @@ declare global {
 
 /**
  * The broken logo on the 404 and error pages: its cubes circle the core in 3D and never lock by themselves.
- * Drag them with a mouse or finger and drop them in place, or call `solve`. They can travel anywhere inside
- * the element that gets `areaRef`. Spread `sceneProps` on <CubeScene />.
+ * Drag one home and it locks in; let go anywhere else and it floats back into orbit. The core spins when
+ * dragged. `solve` puts it all together. The cubes can travel anywhere inside the element that gets
+ * `areaRef`. Spread `sceneProps` on <CubeScene />.
  */
 export function useCubes<T extends HTMLElement>() {
   const areaRef = useRef<T>(null);
@@ -61,7 +62,7 @@ export function SolvePanel() {
   return (
     <div ref={areaRef} className="relative order-first flex w-full flex-col items-center overflow-hidden rounded-3xl bg-panel px-6 py-14 sm:py-20 lg:order-last">
       <CubeScene {...sceneProps} className="h-36 w-48 sm:h-44 sm:w-64" label="The Rubiks logo, scrambled" />
-      <p className="mt-12 text-sm text-muted">{solved ? "Solved. Nice work." : placed ? `${placed} of ${total} in place` : "Drag the cubes back into place"}</p>
+      <p className="mt-12 text-center text-sm text-muted">{solved ? "Solved. Nice work." : placed ? `${placed} of ${total} in place` : "Drag the cubes home, or spin the big one"}</p>
       <p className="sr-only" aria-live="polite">{solved ? "Solved." : ""}</p>
       <button
         type="button"

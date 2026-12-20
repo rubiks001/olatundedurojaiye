@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <JsonLd graph={[breadcrumbs(["Products", "/products"], [product.name, `/products/${product.slug}`])]} />
       <header className={`${container} grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
         <div>
-          <Link href="/products" className="label inline-flex items-center gap-2 text-muted hover:text-heading">
+          <Link href="/products" className="label inline-flex min-h-11 items-center gap-2 text-muted hover:text-heading">
             <ArrowLeft className="h-4 w-4" /> All products
           </Link>
           <div className="mt-8 flex items-center gap-4">

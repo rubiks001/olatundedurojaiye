@@ -4,7 +4,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { IntroLoader } from "@/components/IntroLoader";
-import { introScript, themeScript } from "@/lib/inline-scripts";
+import { introScript, liteScript, themeScript } from "@/lib/inline-scripts";
 import { home, site } from "@/lib/site";
 import "./globals.css";
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript + introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + liteScript + introScript }} />
         {/* Draws the logo in 3D for the loader and the 404 / error pages. Async, so it never blocks the page. */}
         <script async src="/rubiks-motion.js" />
       </head>

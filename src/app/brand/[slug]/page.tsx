@@ -54,7 +54,7 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
       <JsonLd graph={[jsonLd, breadcrumbs(["Brand", "/brand"], [brand.name, `/brand/${brand.slug}`])]} />
       <header className={`${container} grid gap-10 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1.6fr_1fr]`}>
         <div>
-          <Link href="/brand" className="label inline-flex items-center gap-2 text-muted hover:text-heading">
+          <Link href="/brand" className="label inline-flex min-h-11 items-center gap-2 text-muted hover:text-heading">
             <ArrowLeft className="h-4 w-4" /> All brand work
           </Link>
           <p className="label mt-6 flex items-center gap-2 text-accent-text">

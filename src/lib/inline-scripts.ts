@@ -4,6 +4,12 @@
 export const themeScript = `try{var t=localStorage.getItem('rb-theme');if(t==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
 
 /**
+ * Marks weak devices (html[data-lite]) before first paint: little memory or few cores, data saver, a slow-refresh
+ * screen, or a device rubiks-motion.js found too slow earlier in this visit. Lite drops blur and draws fewer pixels.
+ */
+export const liteScript = `try{var n=navigator,m=n.deviceMemory||8,c=n.hardwareConcurrency||8;if(m<=2||c<=2||(m<=4&&c<=4)||(n.connection&&n.connection.saveData)||matchMedia('(update: slow)').matches||sessionStorage.getItem('rb-lite'))document.documentElement.dataset.lite=''}catch(e){}`;
+
+/**
  * Runs before first paint: picks the loader variant and ends it.
  * First load of a visit plays the full 6.5 s logo animation; later loads (reloads) play the short
  * Settle variant. It leaves only once the page has fully loaded (window "load") and the animation

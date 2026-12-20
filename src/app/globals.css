@@ -75,7 +75,11 @@ body {
   font-size: 1.0625rem; /* 17px, inside the 16–18px brand range */
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-wrap: break-word;
 }
+
+/* Grid items may shrink below their longest word or link, so one long URL can't widen a phone page. */
+.grid > * { min-width: 0; }
 
 h1, h2, h3, h4 {
   color: var(--heading);
@@ -95,6 +99,18 @@ a { color: inherit; }
   border-radius: 4px;
 }
 }
+
+/* Very narrow screens (fold covers, small phones): headings shrink so long names fit on one line. */
+@media (max-width: 359px) {
+  h1 { font-size: clamp(1.9rem, 13vw, 2.9rem) !important; }
+}
+
+/* Very large screens (big monitors, TVs): everything is sized in rem, so scaling the root keeps the layout in proportion. */
+@media (min-width: 2200px) { html { font-size: 125%; } }
+@media (min-width: 3200px) { html { font-size: 175%; } }
+
+/* Weak devices: no blur behind the sticky header (html[data-lite], src/lib/inline-scripts.ts). */
+[data-lite] header.sticky { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 
 /* JetBrains Mono label: caps, +8% tracking */
 .label {

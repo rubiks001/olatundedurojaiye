@@ -31,15 +31,15 @@ export function MobileMenu() {
         Menu
       </button>
       {open && createPortal(
-        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" className="fixed inset-0 z-50 flex flex-col bg-bg px-4 pb-8 pt-4 sm:px-6">
-          <div className="flex items-center justify-between">
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" className="fixed inset-0 z-50 flex flex-col overflow-y-auto overscroll-contain bg-bg px-4 pb-8 pt-4 sm:px-6">
+          <div className="flex shrink-0 items-center justify-between">
             <ThemeToggle />
             <button type="button" onClick={() => setOpen(false)} className="label rounded-xl border border-line px-4 py-3 text-heading" autoFocus>
               Close
             </button>
           </div>
-          <nav aria-label="Main" className="mt-6 flex-1">
-            <ul className="space-y-1">
+          <nav aria-label="Main" className="mt-6 flex-[1_0_auto]">
+            <ul className="space-y-1 landscape:grid landscape:grid-cols-2 landscape:gap-x-4">
               {[...nav, { href: "/contact", label: "Contact" }].map((n) => (
                 <li key={n.href}>
                   <Link
@@ -53,7 +53,7 @@ export function MobileMenu() {
               ))}
             </ul>
           </nav>
-          <Link href="/the-solve" className={btnPrimary}>
+          <Link href="/the-solve" className={`${btnPrimary} mt-4 shrink-0`}>
             Get The Solve
           </Link>
         </div>,

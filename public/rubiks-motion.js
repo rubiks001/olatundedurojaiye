@@ -4,7 +4,10 @@
  * frame is the supplied mark exactly. Plain script, no dependencies: it has to run before React does.
  *
  *   loader  the page-load animation (#rb-loader): "full" on the first visit, "reload" after that
- *   scene   the 404 / error mark: cubes circle the core, can be dragged, and can be solved
+ * Light on weak devices: html[data-lite] (set before first paint from the device's own hints, or here when
+ * frames keep arriving late) means fewer pixels, no blur and half the frames while nothing is being touched.
+ *
+ *   scene   the 404 / error mark: cubes circle the core and can be dragged, the core can be spun, and it can all be solved
  */
 (function () {
   if (window.RubiksMotion) return;
@@ -15,7 +18,26 @@
   var inOut = function (u) { u = clamp(u, 0, 1); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
   var mix = function (a, b, u) { return a + (b - a) * u; };
   var noise = function (i) { var x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+  var lite = function () { return "lite" in root.dataset; };
   var reduced = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
+
+  /** Feed it every frame's time. When half of the last 40 frames were late, it switches this visit to lite. */
+  function watch() {
+    var last = 0, seen = 0, late = 0;
+    return function (ms) {
+      var gap = ms - last;
+      last = ms;
+      if (lite() || gap > 1000 || gap === ms) return; // a long gap is a hidden tab or a pause, not a slow device
+      seen++;
+      if (gap > 26) late++;
+      if (seen < 40) return;
+      if (late >= 20) {
+        root.dataset.lite = "";
+        try { sessionStorage.setItem("rb-lite", "1"); } catch (e) { void e; }
+      }
+      seen = late = 0;
+    };
+  }
 
   /** Screen point (logo units, from the core's centre) at a given X+Y+Z depth → a point in space. */
   function unproject(x, y, depth) {
@@ -43,14 +65,30 @@
     return list;
   }
 
-  /** Turn v by angle g about a unit axis. */
-  function turn(v, n, g) {
-    var c = Math.cos(g), s = Math.sin(g), d = (n[0] * v[0] + n[1] * v[1] + n[2] * v[2]) * (1 - c);
+  /* Turns, as quaternions [x, y, z, w]. */
+  var NONE = [0, 0, 0, 1];
+  var about = function (n, g) { var s = Math.sin(g / 2); return [n[0] * s, n[1] * s, n[2] * s, Math.cos(g / 2)]; };
+  var undo = function (q) { return [-q[0], -q[1], -q[2], q[3]]; };
+  /** Turn b first, then a. */
+  function join(a, b) {
     return [
-      v[0] * c + (n[1] * v[2] - n[2] * v[1]) * s + n[0] * d,
-      v[1] * c + (n[2] * v[0] - n[0] * v[2]) * s + n[1] * d,
-      v[2] * c + (n[0] * v[1] - n[1] * v[0]) * s + n[2] * d,
+      a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+      a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+      a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+      a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
     ];
+  }
+  function turn(v, q) {
+    var x = 2 * (q[1] * v[2] - q[2] * v[1]), y = 2 * (q[2] * v[0] - q[0] * v[2]), z = 2 * (q[0] * v[1] - q[1] * v[0]);
+    return [v[0] + q[3] * x + q[1] * z - q[2] * y, v[1] + q[3] * y + q[2] * x - q[0] * z, v[2] + q[3] * z + q[0] * y - q[1] * x];
+  }
+  var alike = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; };
+  /** Part of the way from turn a to turn b, the short way round. */
+  function between(a, b, u) {
+    var d = alike(a, b), k = d < 0 ? -1 : 1, g = Math.acos(Math.min(1, Math.abs(d))), s = Math.sin(g);
+    var p = s < 1e-4 ? 1 - u : Math.sin((1 - u) * g) / s, w = (s < 1e-4 ? u : Math.sin(u * g) / s) * k;
+    var q = [0, 1, 2, 3].map(function (j) { return a[j] * p + b[j] * w; }), l = Math.hypot(q[0], q[1], q[2], q[3]);
+    return q.map(function (n) { return n / l; });
   }
   var UP = [0, -1, 0]; // turning about this takes the front of the cube to the left, as in the film
   // axis, side, colour index (0 left, 1 right, 2 top), corners
@@ -66,14 +104,16 @@
     var ctx = canvas.getContext("2d"), cubes = load(canvas), w = 0, h = 0, dpr = 1;
     this.cubes = cubes;
     this.fit = function () {
-      var nw = canvas.clientWidth, nh = canvas.clientHeight, nd = Math.min(window.devicePixelRatio || 1, 2);
+      var nw = canvas.clientWidth, nh = canvas.clientHeight, nd = Math.min(window.devicePixelRatio || 1, lite() ? 1.5 : 2);
+      // However big the screen, never push more than this many pixels a frame.
+      nd = Math.min(nd, Math.max(lite() ? 0.75 : 1, Math.sqrt((lite() ? 1.5e6 : 6e6) / (nw * nh || 1))));
       if (nw !== w || nh !== h || nd !== dpr) { w = nw; h = nh; dpr = nd; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
     };
     /**
-     * poses[i] = { p: centre in space, g: tumble angle, n: tumble axis, z: size, o: opacity }
+     * poses[i] = { p: centre in space, q: turn, z: size, o: opacity }
      * view = { x, y: where the core's centre lands (px), k: px per logo unit, q: perspective (0 = the logo's flat camera) }
      */
-    this.draw = function (poses, view) {
+    this.draw = function (poses, view, ghost) {
       this.fit();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -87,18 +127,20 @@
         pose.at = cam(p);
         if (c.core) return;
         // In front if it is past any side of the core that faces us. Exact for solid cubes that don't touch.
-        var v = turn(p, core.n, -core.g), m = turn([1, 1, 1], core.n, -core.g), edge = CORE * core.z;
+        var v = turn(p, undo(core.q)), m = turn([1, 1, 1], undo(core.q)), edge = CORE * core.z;
         var ahead = [0, 1, 2].some(function (k) { return v[k] * (m[k] < 0 ? -1 : 1) > edge; });
+        pose.ahead = ahead;
         (ahead ? front : back).push(c);
       });
       var byDepth = function (a, b) { var p = poses[a.i].p, q = poses[b.i].p; return p[0] + p[1] + p[2] - q[0] - q[1] - q[2]; };
       var order = back.sort(byDepth).concat(cubes.filter(function (c) { return c.core; }), front.sort(byDepth));
-      order.forEach(function (c) {
-        var pose = poses[c.i], half = (c.s / 2) * pose.z;
+      if (ghost) order.push(ghost.c);
+      order.forEach(function (c, n) {
+        var pose = ghost && n === order.length - 1 ? ghost.pose : poses[c.i], half = (c.s / 2) * pose.z;
         if (pose.o <= 0 || half <= 0) return;
         ctx.globalAlpha = pose.o;
         FACES.forEach(function (f) {
-          var pts = f.pts.map(function (v) { var t = turn([v[0] * half, v[1] * half, v[2] * half], pose.n, pose.g); return cam([t[0] + pose.p[0], t[1] + pose.p[1], t[2] + pose.p[2]]); });
+          var pts = f.pts.map(function (v) { var t = turn([v[0] * half, v[1] * half, v[2] * half], pose.q); return cam([t[0] + pose.p[0], t[1] + pose.p[1], t[2] + pose.p[2]]); });
           var area = 0;
           for (var j = 0; j < 4; j++) { var a = pts[j], b = pts[(j + 1) % 4]; area += a[0] * b[1] - b[0] * a[1]; }
           if (area > -0.01) return; // faces away
@@ -123,12 +165,12 @@
   function film(c, t) {
     if (c.core) {
       var left = Math.pow(1 - clamp(t / 2.6, 0, 1), 1.95);
-      return { p: [0, 0, 0], n: UP, g: -2.7 * left, z: mix(0.62, 1, out(t / 0.6)), o: clamp(t / 0.25, 0, 1) };
+      return { p: [0, 0, 0], q: about(UP, -2.7 * left), z: mix(0.62, 1, out(t / 0.6)), o: clamp(t / 0.25, 0, 1) };
     }
     var t0 = 0.1 + c.k * 0.05, t1 = 2.4 + c.k * 0.04, f = Math.pow(1 - clamp((t - t0) / (t1 - t0), 0, 1), 2.1);
     return {
       p: ring(c.r + f * 52 + f * f * f * 170, c.a - f * 4.3, c.y + f * 16),
-      n: c.axis, g: f * 5.5, z: mix(1, 0.8, f), o: clamp((t - t0) / 0.35, 0, 1),
+      q: about(c.axis, f * 5.5), z: mix(1, 0.8, f), o: clamp((t - t0) / 0.35, 0, 1),
     };
   }
   var filmDepth = function (t) { return 0.0024 * Math.pow(1 - clamp(t / 2.7, 0, 1), 0.8); };
@@ -137,10 +179,11 @@
     var box = document.getElementById("rb-loader"), kind = root.dataset.intro;
     if (!box || (kind !== "full" && kind !== "reload") || document.querySelector(".rb-broken")) return;
     var canvas = box.querySelector("canvas"), mark = box.querySelector(".rbl-mark"), name = box.querySelector(".rbl-name"), desc = box.querySelector(".rbl-desc");
-    var stage = new Stage(canvas), full = kind === "full", start = 0;
+    var stage = new Stage(canvas), full = kind === "full", start = 0, pace = watch();
     function frame(now) {
       if (!start) { start = now; window.__rbIntroStart = Date.now(); }
-      if (root.dataset.intro !== kind) return; // finished or skipped
+      if (root.dataset.intro !== kind) { canvas.width = canvas.height = 0; return; } // finished or skipped: free its memory
+      pace(now);
       var s = (now - start) / 1000;
       var t = full ? s : 1.45 + s * 1.15; // a reload plays only the last of the orbit and the settle
       var b = mark.getBoundingClientRect();
@@ -162,84 +205,139 @@
   }
 
   /* ---------- 404 and error pages: the cubes never lock by themselves ---------- */
-  var GRAB = { mouse: 14, other: 26 }, SNAP = 18, HELD = 170;
+  var GRAB = { mouse: 14, other: 26 }, SNAP = 20, HELD = 170, RIGHT = [Math.SQRT1_2, 0, -Math.SQRT1_2];
+  // Opposite faces match, so the bare core looks the same after these half turns.
+  var SAME = [NONE, [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]];
+  var flat = function (p) { return [(p[0] - p[2]) * COS, (p[0] + p[2]) / 2 - p[1]]; };
 
   /** opts: { canvas, anchor, area, onCount(placed, total) } */
   function scene(opts) {
     var canvas = opts.canvas, area = opts.area, stage = new Stage(canvas), still = reduced();
     var small = stage.cubes.filter(function (c) { return !c.core; });
-    var now = 0, raf = 0, dead = false, held = null, view = null, poses = [], coreTurn = still ? -0.45 : -2.2, waiting = [];
+    var now = 0, raf = 0, dead = false, held = null, view = null, poses = [], waiting = [];
+    var core = about(UP, still ? -0.42 : -2.2), spin = [0, 0, 0], pushed = [0, 0, 0]; // the core's turn, its speed, and the pull since the last frame
     var st = {}; // per cube: how it is moving
     small.forEach(function (c) { st[c.i] = { mode: "fly", since: 0, edge: !still }; });
 
-    var placed = function () { return small.filter(function (c) { return st[c.i].mode === "home" || st[c.i].mode === "lock"; }).length; };
+    var fixed = function (c) { var m = st[c.i].mode; return m === "home" || m === "lock"; };
+    var placed = function () { return small.filter(fixed).length; };
     var tell = function () { opts.onCount(placed(), small.length); };
-    var ease = function (c, u, from, to) { return { p: from.p.map(function (v, j) { return mix(v, to.p[j], u); }), n: from.n, g: mix(from.g, to.g, u), z: mix(from.z, to.z, u), o: 1 }; };
-    var atHome = function (c) { return { p: c.home, n: c.axis, g: 0, z: 1, o: 1 }; };
+    /** A cube's own place. It is fixed to the core, so it turns with it. */
+    var place = function (c) { return turn(c.home, core); };
 
     /** A wide, slow ring round the core. Each cube has its own pace and tumble. */
-    function flying(c, s) {
-      var t = now - s.since, f = s.edge ? Math.pow(1 - clamp(t / (1.9 + c.k * 0.05), 0, 1), 2.2) : 0;
-      var pace = 0.34 + noise(c.i + 5) * 0.16;
-      var pose = {
-        p: ring(c.r + 18 + noise(c.i) * 14 + f * 60 + f * f * f * 150, c.a + 0.9 + (noise(c.i + 7) - 0.5) * 1.4 + now * pace - f * 3.6, c.y + (noise(c.i + 3) - 0.6) * 26 + Math.sin(now * 0.7 + c.i) * 4),
-        n: c.axis, g: 0.7 + c.i + now * (0.25 + noise(c.i + 11) * 0.3), z: 1, o: s.edge ? clamp((t - c.k * 0.04) / 0.35, 0, 1) : 1,
+    function ringing(c, f) {
+      return {
+        p: ring(c.r + 18 + noise(c.i) * 14 + f * 60 + f * f * f * 150, c.a + 0.9 + (noise(c.i + 7) - 0.5) * 1.4 + now * (0.34 + noise(c.i + 5) * 0.16) - f * 3.6, c.y + (noise(c.i + 3) - 0.6) * 26 + Math.sin(now * 0.7 + c.i) * 4),
+        q: about(c.axis, 0.7 + c.i + now * (0.25 + noise(c.i + 11) * 0.3)), z: 1, o: 1,
       };
-      return s.edge ? pose : ease(c, out(t / 1.4), { p: c.home, n: c.axis, g: 0, z: 1 }, pose);
     }
     function poseOf(c) {
-      if (c.core) return { p: [0, 0, 0], n: UP, g: coreTurn, z: 1, o: 1 };
-      var s = st[c.i];
-      if (s.mode === "fly") return flying(c, s);
-      if (s.mode === "home") return atHome(c);
-      if (s.mode === "lock") {
-        var u = (now - s.since) / s.time;
-        if (still || u >= 1) { s.mode = "home"; return atHome(c); }
-        var e = out(u), full = Math.round(s.from.g / TAU) * TAU, pose = ease(c, e, s.from, { p: c.home, g: full, z: 1 });
-        if (s.spin) { // it was circling: spiral in, the way it was already going
-          pose.p = ring(mix(s.r, c.r, e), mix(s.a, s.aim, e), mix(s.from.p[1], c.y, e));
+      if (c.core) return { p: [0, 0, 0], q: core, z: 1, o: 1 };
+      var s = st[c.i], t = now - s.since, pose;
+      if (s.mode === "fly") {
+        pose = ringing(c, s.edge ? Math.pow(1 - clamp(t / (1.9 + c.k * 0.05), 0, 1), 2.2) : 0);
+        if (s.edge) pose.o = clamp((t - c.k * 0.04) / 0.35, 0, 1);
+        if (s.gap && t < s.time) { // let go: it carries on from there and drifts back into its ring
+          var u = t / s.time, w = 1 - u * u * (3 - 2 * u), push = t * Math.exp(-2.2 * t) * w;
+          pose.p = pose.p.map(function (v, j) { return v + s.gap[j] * w + s.throw[j] * push; });
+          pose.q = join(pose.q, between(NONE, s.twist, w));
+          pose.z = mix(1, s.z, w);
         }
         return pose;
       }
-      return { p: unproject(s.x, s.y, HELD), n: c.axis, g: s.g, z: s.mode === "held" ? 1.12 : 1, o: 1 };
+      if (s.mode === "held" || s.mode === "parked") return { p: unproject(s.x, s.y, HELD), q: join(about(c.axis, still ? 0 : t * 0.6), s.q), z: s.mode === "held" ? 1.12 : 1, o: 1 };
+      var e = s.mode === "home" || still ? 1 : out(t / s.time);
+      if (s.mode === "lock" && (still || t >= s.time)) s.mode = "home";
+      if (e >= 1) return { p: place(c), q: core, z: 1, o: 1 };
+      // On its way home, worked out as if the core were square, then turned with it.
+      var p = s.circling ? ring(mix(s.r, c.r, e), mix(s.a, s.aim, e), mix(s.p[1], c.y, e)) : s.p.map(function (v, j) { return mix(v, c.home[j], e); });
+      return { p: turn(p, core), q: join(core, between(s.q, NONE, e)), z: mix(s.z, 1, e), o: 1 };
     }
     function lock(c, delay, time) {
-      var s = st[c.i], from = poseOf(c), a = Math.atan2(from.p[2], from.p[0]), spin = s.mode === "fly", aim = c.a;
+      var from = poseOf(c), p = turn(from.p, undo(core)), a = Math.atan2(p[2], p[0]), aim = c.a;
       while (aim < a - 0.2) aim += TAU;
-      st[c.i] = { mode: "lock", since: now + delay, time: still ? 0.001 : time, from: from, spin: spin, r: Math.hypot(from.p[0], from.p[2]), a: a, aim: aim };
+      st[c.i] = { mode: "lock", since: now + delay, time: time, p: p, q: join(undo(core), from.q), z: from.z, circling: st[c.i].mode === "fly", r: Math.hypot(p[0], p[2]), a: a, aim: aim };
+    }
+    /** Back into orbit, starting from wherever it is, with a push. */
+    function release(c, push, time) {
+      var from = poseOf(c), to = ringing(c, 0);
+      st[c.i] = { mode: "fly", since: now, time: still ? 0 : time, throw: push, gap: from.p.map(function (v, j) { return v - to.p[j]; }), twist: join(undo(to.q), from.q), z: from.z };
     }
 
-    var first = 0, last = 0;
+    function turnCore(dt) {
+      var solved = placed() === small.length, i;
+      if (held && held.core) { // follow the pointer, and remember how fast
+        core = nudge(core, pushed);
+        for (i = 0; i < 3; i++) { spin[i] = clamp(mix(spin[i], pushed[i] / Math.max(dt, 0.008), 0.35), -14, 14); pushed[i] = 0; }
+        return;
+      }
+      if (still) { if (solved) core = NONE; return; }
+      core = nudge(core, spin.map(function (v) { return v * dt; }));
+      var speed = Math.hypot(spin[0], spin[1], spin[2]), slow = Math.exp(-dt * (solved && waiting.length ? 8 : 0.9));
+      for (i = 0; i < 3; i++) spin[i] *= slow;
+      // As it slows, it eases to a slightly wrong angle and sways there. It only squares up when solved.
+      var rest = solved ? NONE : about(UP, -0.42 + Math.sin(now * 0.5) * 0.1);
+      if (!placed()) rest = SAME.map(function (h) { return join(rest, h); }).reduce(function (a, b) { return Math.abs(alike(b, core)) > Math.abs(alike(a, core)) ? b : a; });
+      core = between(core, rest, (1 - Math.exp(-dt * 3)) * clamp(1.15 - speed / 1.6, 0, 1));
+      if (solved && speed < 0.02 && Math.abs(alike(core, NONE)) > 0.9999995) core = NONE;
+    }
+    /** v = [unused, pull to the right, pull down], in radians. */
+    function nudge(q, v) { return join(about(RIGHT, v[2]), join(about([0, 1, 0], v[1]), q)); }
+
+    var first = 0, last = 0, drawn = 0, shown = true, pace = watch();
+    /** Nothing would change on screen: solved and square, or reduced motion with nothing in hand. */
+    function resting() {
+      if (held || waiting.length) return false;
+      return still || (core === NONE && small.every(function (q) { return st[q.i].mode === "home"; }));
+    }
+    function wake() { if (!raf && !dead) { last = -1; raf = requestAnimationFrame(frame); } }
     function frame(ms) {
+      raf = 0;
       if (dead) return;
       if (!first) first = ms;
-      var t = (ms - first) / 1000, dt = Math.min(t - last, 0.1);
+      if (last < 0) { first += Math.max(0, ms - drawn - 16); last = (drawn - first) / 1000; } // carry on from where it paused
+      else pace(ms);
+      // 60 a second is plenty on fast screens. Lite devices get 30 while the cubes only circle.
+      var busy = held || waiting.length || Math.abs(spin[1]) + Math.abs(spin[2]) > 0.5;
+      if (drawn && ms - drawn < (lite() && !busy ? 30 : 10)) { raf = requestAnimationFrame(frame); return; }
+      var t = (ms - first) / 1000, dt = clamp(t - last, 0, 0.1);
       last = t;
+      drawn = ms;
       now = still ? 3 : t;
-      var solved = placed() === small.length;
-      // The core eases to a slightly wrong angle and sways there; it only squares up when solved.
-      var target = solved ? 0 : -0.42 + (still ? 0 : Math.sin(now * 0.5) * 0.1);
-      coreTurn += (target - coreTurn) * (still ? 1 : 1 - Math.exp(-dt * 3));
-      if (solved && Math.abs(coreTurn) < 0.002) coreTurn = 0;
+      turnCore(dt);
+      if (held && !held.core) { // how fast it is being moved, for the throw
+        var s = st[held.c.i], d = Math.max(dt, 0.008);
+        held.vx = mix(held.vx, (s.x - held.lx) / d, 0.35);
+        held.vy = mix(held.vy, (s.y - held.ly) / d, 0.35);
+        held.lx = s.x;
+        held.ly = s.y;
+      }
       var c = canvas.getBoundingClientRect(), b = opts.anchor.getBoundingClientRect(), k = Math.min(b.width / 132.2, b.height / 92);
       view = { x: b.left - c.left + b.width / 2 - 6 * k, y: b.top - c.top + b.height / 2, k: k, q: 0 };
       poses = [];
       stage.cubes.forEach(function (q) { poses[q.i] = poseOf(q); });
-      stage.draw(poses, view);
-      if (waiting.length && solved && small.every(function (q) { return st[q.i].mode === "home"; })) waiting.splice(0).forEach(function (f) { f(); });
-      raf = requestAnimationFrame(frame);
+      // While a cube is held, a faint copy shows where it belongs.
+      stage.draw(poses, view, held && !held.core ? { c: held.c, pose: { p: place(held.c), q: core, z: 1, o: 0.28 } } : null);
+      if (waiting.length && small.every(function (q) { return st[q.i].mode === "home"; })) waiting.splice(0).forEach(function (f) { f(); });
+      // Off screen or finished: stop until something wakes it.
+      if ((shown || held || waiting.length) && !resting()) raf = requestAnimationFrame(frame);
     }
     if (still) now = 3; // reduced motion: one settled, scattered pose
 
     /* Dragging: mouse, pen or finger. */
+    var big = stage.cubes.filter(function (c) { return c.core; })[0];
+    /** The small cube under the pointer, or the core, or nothing. */
     function near(x, y, reach, target) {
       if (!view || (target instanceof Element && target.closest("a,button"))) return null;
       var c = canvas.getBoundingClientRect(), best = null, gap = reach;
+      var onCore = Math.hypot(x - c.left - view.x, y - c.top - view.y) < 36 * view.k;
       small.forEach(function (q) {
-        var at = poses[q.i].at, d = Math.hypot(x - c.left - at[0], y - c.top - at[1]) - q.s * view.k * 0.8;
+        var pose = poses[q.i], d = Math.hypot(x - c.left - pose.at[0], y - c.top - pose.at[1]) - q.s * view.k * 0.8;
+        if (onCore && (!pose.ahead || d > 3)) return; // behind the core, or a near miss: they mean the core
         if (d < gap) { best = q; gap = d; }
       });
-      return best;
+      return best || (onCore ? big : null);
     }
     var units = function (e) {
       var c = canvas.getBoundingClientRect(), b = area.getBoundingClientRect();
@@ -250,11 +348,17 @@
       var c = near(e.clientX, e.clientY, e.pointerType === "mouse" ? GRAB.mouse : GRAB.other, e.target);
       if (!c) return;
       e.preventDefault();
-      var m = units(e), at = poses[c.i].at, x = (at[0] - view.x) / view.k, y = (at[1] - view.y) / view.k;
-      st[c.i] = { mode: "held", x: x, y: y, g: poses[c.i].g };
-      held = { c: c, id: e.pointerId, dx: x - m[0], dy: y - m[1] };
+      wake();
       area.style.cursor = "grabbing";
       root.style.userSelect = "none";
+      if (c.core) {
+        held = { core: true, id: e.pointerId, x: e.clientX, y: e.clientY };
+        spin = [0, 0, 0];
+        return;
+      }
+      var m = units(e), pose = poses[c.i], x = (pose.at[0] - view.x) / view.k, y = (pose.at[1] - view.y) / view.k;
+      st[c.i] = { mode: "held", since: now, x: x, y: y, q: pose.q };
+      held = { c: c, id: e.pointerId, dx: x - m[0], dy: y - m[1], lx: x, ly: y, vx: 0, vy: 0 };
       tell();
     }
     function move(e) {
@@ -263,18 +367,30 @@
         return;
       }
       if (e.pointerId !== held.id) return;
+      if (held.core) {
+        pushed[1] += (e.clientX - held.x) / (40 * view.k);
+        pushed[2] += (e.clientY - held.y) / (40 * view.k);
+        held.x = e.clientX;
+        held.y = e.clientY;
+        return;
+      }
       var m = units(e), s = st[held.c.i];
       s.x = m[0] + held.dx;
       s.y = m[1] + held.dy;
     }
     function up(e) {
       if (!held || (e && e.pointerId !== held.id)) return;
-      var c = held.c, s = st[c.i], hx = (c.home[0] - c.home[2]) * COS, hy = (c.home[0] + c.home[2]) / 2 - c.home[1];
+      var h = held;
       held = null;
+      wake();
       area.style.cursor = "";
       root.style.userSelect = "";
-      s.mode = "parked";
-      if (Math.hypot(s.x - hx, s.y - hy) * view.k <= SNAP) { lock(c, 0, 0.35); tell(); }
+      if (h.core) return; // it keeps the speed it was given
+      var s = st[h.c.i], at = flat(place(h.c));
+      if (Math.hypot(s.x - at[0], s.y - at[1]) * view.k <= SNAP) { lock(h.c, 0, 0.35); tell(); return; }
+      if (still) { s.mode = "parked"; return; }
+      var fast = Math.min(1, 380 / (Math.hypot(h.vx, h.vy) || 1));
+      release(h.c, unproject(h.vx * fast, h.vy * fast, 0), 2.6);
     }
     // Stop the page scrolling only when a finger lands on a cube.
     function touch(e) { var t = e.touches[0]; if (held || near(t.clientX, t.clientY, GRAB.other, e.target)) e.preventDefault(); }
@@ -284,32 +400,43 @@
     addEventListener("pointermove", move);
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
+    var seen = new IntersectionObserver(function (list) { shown = list[list.length - 1].isIntersecting; if (shown) wake(); });
+    var sized = new ResizeObserver(wake), theme = new MutationObserver(wake);
+    seen.observe(canvas);
+    sized.observe(canvas);
+    theme.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lite"] });
     raf = requestAnimationFrame(frame);
     tell();
 
     return {
       /** Every loose cube spirals in and locks. Resolves once the logo is whole. */
       solve: function () {
-        small.forEach(function (c) { var m = st[c.i].mode; if (m !== "home" && m !== "lock") lock(c, still ? 0 : c.k * 0.03, 1.1); });
         held = null;
+        small.forEach(function (c) { if (!fixed(c)) lock(c, c.k * 0.03, 1.1); });
         tell();
+        wake();
         return new Promise(function (done) { waiting.push(done); });
       },
       /** The cubes drift back out of the logo. */
       scramble: function () {
-        small.forEach(function (c) { st[c.i] = { mode: "fly", since: still ? now - 9 : now, edge: false }; });
+        small.forEach(function (c) { release(c, [0, 0, 0], 1.8); });
         tell();
+        wake();
       },
-      /** For tests: where each loose cube and its place are, in page pixels. */
+      /** For tests: where each cube and its place are, in page pixels, and how the core is turned. */
       spots: function () {
-        var c = canvas.getBoundingClientRect();
-        return small.map(function (q) { var at = poses[q.i].at; return { i: q.i, x: c.left + at[0], y: c.top + at[1], hx: c.left + view.x + (q.home[0] - q.home[2]) * COS * view.k, hy: c.top + view.y + ((q.home[0] + q.home[2]) / 2 - q.home[1]) * view.k, mode: st[q.i].mode }; });
+        var c = canvas.getBoundingClientRect(), px = function (p) { return [c.left + view.x + p[0] * view.k, c.top + view.y + p[1] * view.k]; };
+        return { core: { x: c.left + view.x, y: c.top + view.y, q: core }, cubes: small.map(function (q) { var a = px(flat(poses[q.i].p)), h = px(flat(place(q))); return { i: q.i, x: a[0], y: a[1], hx: h[0], hy: h[1], mode: st[q.i].mode, ahead: poses[q.i].ahead }; }) };
       },
       destroy: function () {
         dead = true;
         cancelAnimationFrame(raf);
-        up();
+        seen.disconnect();
+        sized.disconnect();
+        theme.disconnect();
+        held = null;
         area.style.cursor = "";
+        root.style.userSelect = "";
         area.removeEventListener("pointerdown", down);
         area.removeEventListener("touchstart", touch);
         removeEventListener("pointermove", move);

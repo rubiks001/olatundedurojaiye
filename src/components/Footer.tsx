@@ -19,12 +19,12 @@ export function Footer({ showSignup = true }: { showSignup?: boolean }) {
           <Lockup className="h-9" />
           <p className="label mt-4 text-accent-text">Rubiks · Hardware · Software · AI</p>
           <p className="mt-3 max-w-xs text-muted">Olatunde David Durojaiye, R&amp;D engineer in Lagos, Nigeria.</p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="mt-3 flex flex-wrap gap-x-5">
             {contacts.map((c) => (
               <li key={c.label}>
                 <a
                   href={c.href}
-                  className="font-medium text-link underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center font-medium text-link underline-offset-4 hover:underline"
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   {...(c.event ? { "data-umami-event": c.event, download: "" } : {})}
                 >
@@ -36,10 +36,10 @@ export function Footer({ showSignup = true }: { showSignup?: boolean }) {
         </div>
         <nav aria-label="Footer">
           <p className="label text-muted">Pages</p>
-          <ul className="mt-4 grid grid-cols-2 gap-y-2.5">
+          <ul className="mt-2 grid grid-cols-2">
             {[...nav, { href: "/contact", label: "Contact" }].map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="text-text hover:text-accent-text">
+                <Link href={n.href} className="inline-flex min-h-11 items-center text-text hover:text-accent-text">
                   {n.label}
                 </Link>
               </li>
@@ -57,7 +57,7 @@ export function Footer({ showSignup = true }: { showSignup?: boolean }) {
       <div className={`${container} flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between`}>
         <p>
           © 2026 Rubiks ·{" "}
-          <Link href="/privacy" className="hover:text-heading">
+          <Link href="/privacy" className="inline-flex min-h-8 items-center hover:text-heading">
             Privacy
           </Link>
         </p>

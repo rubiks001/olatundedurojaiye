@@ -24,6 +24,9 @@ export function IntroLoader() {
 html[data-intro="full"] #rb-loader,html[data-intro="reload"] #rb-loader{display:grid}
 /* The full intro sits on near-plain paper, like the film, so the name stays readable. Reloads keep the faint veil. */
 html[data-intro="full"] #rb-loader{background:rgb(255 255 255 / .93);background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* Weak devices: blurring the whole page again on every frame is the costly part, so a slightly thicker veil replaces it. */
+html[data-lite] #rb-loader{background:rgb(255 255 255 / .75);background:color-mix(in srgb,var(--bg) 75%,transparent);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-lite][data-intro="full"] #rb-loader{background:var(--bg)}
 html[data-intro-out] #rb-loader{opacity:0!important}
 html:has(.rb-broken) #rb-loader{display:none!important}
 #rb-loader canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -34,6 +37,7 @@ html:has(.rb-broken) #rb-loader{display:none!important}
 #rb-loader .rbl-desc{margin:.6rem 0 0;opacity:0;font:500 1rem/1.4 var(--font-sans,system-ui,sans-serif);color:var(--muted)}
 #rb-loader .rbl-skip{position:absolute;right:1.5rem;bottom:1.5rem;pointer-events:auto;background:none;border:0;cursor:pointer;color:var(--muted);font:500 .75rem/1.4 var(--font-mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;padding:.5rem .75rem}
 @media (max-width:639px){#rb-loader .rbl-mark{width:7.5rem;height:5.25rem}#rb-loader .rbl-name{font-size:2.25rem}#rb-loader .rbl-desc{font-size:.75rem}#rb-loader .rbl-text{padding-left:.75rem}}
+@media (max-width:339px){#rb-loader .rbl-mark{width:6rem;height:4.2rem}#rb-loader .rbl-name{font-size:1.9rem}#rb-loader .rbl-desc{font-size:.65rem}}
 html[data-intro="reload"] #rb-loader .rbl-text{display:none}
 
 /* The header logo waits under the loader, holding its first frame. */
