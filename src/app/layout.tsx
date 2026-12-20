@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { OfflineNotice } from "@/components/OfflineNotice";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <ScrollReveal />
+        <OfflineNotice />
         {umami && <Script src="https://cloud.umami.is/script.js" data-website-id={umami} strategy="afterInteractive" />}
       </body>
     </html>

@@ -33,13 +33,13 @@ export const nav = [
   { href: "/about", label: "About" },
 ];
 
-/** Sites that are up, in the order shown. Pictures: public/images/sites/<shot>.webp and <shot>-phone.webp. */
-export const liveSites: { name: string; note: string; by: string; url?: string; shot?: string; cover?: string }[] = [
+/** Sites that are up, in the order shown, then what is coming (`soon` says where). Pictures: public/images/sites/<shot>.webp and <shot>-phone.webp. */
+export const liveSites: { name: string; note: string; by: string; url?: string; shot?: string; cover?: string; soon?: string }[] = [
   { name: "UniSchedule", note: "Lecture and exam timetables for every UNILAG faculty, with the clashes caught.", by: "Team project at CITS", url: "https://www.unilagtimetable.com", shot: "unischedule" },
   { name: "Project Dock", note: "The home for student projects: every draft checked, reviewed, graded and signed in one place.", by: "SevenNode Labs", url: "https://www.projectdock.live", shot: "project-dock" },
   { name: "Project Dock Learn", note: "Bite-sized courses, quizzes and certificates anyone can check.", by: "SevenNode Labs", url: "https://learn.projectdock.live", shot: "project-dock-learn" },
   { name: "Rubiks", note: "This site: cubes you can push, spin and break.", by: "Personal site", url: "https://rubiks.website", shot: "rubiks" },
-  { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence.", by: "By Rubiks", cover: "/brand-work/verifirm/p01.jpg" },
+  { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app does it on your phone.", by: "Android app · By Rubiks", cover: "/brand-work/verifirm/p01.jpg", soon: "Coming soon to Google Play" },
 ];
 
 export const achievementsStrip = [

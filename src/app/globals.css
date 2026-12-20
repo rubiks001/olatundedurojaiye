@@ -236,3 +236,9 @@ p:has(> [data-empty-fill]),
 h2:has(+ [data-fill-block]) {
   display: none;
 }
+
+/* The "No internet" notice coming up from the bottom edge (OfflineNotice.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .notice-in { animation: notice-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@keyframes notice-in { from { opacity: 0; transform: translateY(24px); } }

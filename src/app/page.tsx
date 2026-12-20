@@ -42,7 +42,7 @@ export default function Home() {
               Beautiful chaos, <span className="text-accent-text">engineered.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">
-              I&apos;m Olatunde, but most people call me Rubiks. I turn messy problems into working systems across hardware, software and AI.
+              Hi, I&apos;m David, but most people call me Rubiks. I turn messy problems into working systems across hardware, software and AI.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/work" className={btnPrimary}>

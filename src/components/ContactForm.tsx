@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MotionClip } from "./MotionClip";
 
 const TYPES = ["Job or internship", "Research", "Build project", "Just saying hi"];
 
@@ -8,6 +9,14 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState<React.ReactNode>("");
+
+  const sent = useRef<HTMLDivElement>(null);
+  // The thank-you is much shorter than the form, so bring it into view.
+  useEffect(() => {
+    if (state !== "sent") return;
+    sent.current?.focus({ preventScroll: true });
+    sent.current?.scrollIntoView({ block: "center" });
+  }, [state]);
 
   const emailInstead = (
     <>
@@ -36,6 +45,11 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
       (e.currentTarget.querySelector(`[name="${Object.keys(errs)[0]}"]`) as HTMLElement | null)?.focus();
       return;
     }
+    if (!navigator.onLine) {
+      setState("error");
+      setMsg("You're offline, so this hasn't been sent. Your message is still here: send it again when you're back online.");
+      return;
+    }
     setState("sending");
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -54,9 +68,12 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
 
   if (state === "sent") {
     return (
-      <p role="status" className="rounded-2xl bg-panel p-6 text-lg font-medium text-heading">
-        Thanks, your message is on its way. I&apos;ll reply within {replyTime}.
-      </p>
+      <div ref={sent} tabIndex={-1} className="self-start overflow-hidden rounded-2xl bg-panel text-center outline-none">
+        <MotionClip kind="sent" className="h-64 sm:h-72" />
+        <p role="status" className="px-6 pb-10 text-lg font-medium text-heading">
+          Thanks, your message is on its way. I&apos;ll reply within {replyTime}.
+        </p>
+      </div>
     );
   }
 

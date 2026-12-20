@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SolvePanel } from "./CubeScene";
 import { HeroCubes } from "./HeroCubes";
+import { MotionClip } from "./MotionClip";
 import { ThemeToggle } from "./ThemeToggle";
 
 const card = "relative grid h-64 place-items-center overflow-hidden rounded-2xl border border-line bg-bg sm:h-72";
@@ -145,6 +146,25 @@ function ScrollVersion() {
   );
 }
 
+/** The contact form's thank-you. Mounting it again plays it again. */
+function SentVersion() {
+  const [run, setRun] = useState(0);
+  return (
+    <Item title="Message sent" note="The logo gathers, one cube leaves with your message and a new one takes its place. 3 s." onAction={() => setRun((n) => n + 1)}>
+      <div className={card}><MotionClip key={run} kind="sent" label="Rubiks logo animation: message sent" className="h-full w-full" /></div>
+    </Item>
+  );
+}
+
+function OfflineVersion() {
+  const [back, setBack] = useState(false);
+  return (
+    <Item title="No internet" note="The cubes keep reaching for the big one and can’t connect. Bring the connection back and they lock home." action={back ? "Disconnect" : "Reconnect"} onAction={() => setBack((b) => !b)}>
+      <div className={card}><MotionClip kind="offline" mended={back} label="Rubiks logo animation: no internet" className="h-full w-full" /></div>
+    </Item>
+  );
+}
+
 function Touch({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
   return (
     <li>
@@ -173,6 +193,10 @@ export function RubiksVariants({ cubes, header, fallback }: { cubes: string; hea
         <Film cubes={cubes} title="First load" note="The full animation with the name, once per visit. 6.5 s." className="sm:col-span-2 lg:col-span-1" />
         <Turning cubes={cubes} />
         <HeaderVersion>{header}</HeaderVersion>
+      </ul>
+      <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+        <SentVersion />
+        <OfflineVersion />
       </ul>
       <figure className="mt-10">
         <SolvePanel exhibit />

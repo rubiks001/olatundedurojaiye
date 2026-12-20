@@ -2,11 +2,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motionCubes } from "@/lib/mark";
 
+export type Clip = { play(): void; pause(): void; resume(): void; mend(): void; destroy(): void };
 type Scene = { solve(): Promise<void>; scramble(): void; destroy(): void };
 declare global {
   interface Window {
     RubiksMotion?: {
-      clip(opts: { canvas: HTMLCanvasElement; mark: HTMLElement; name?: HTMLElement; desc?: HTMLElement; full: boolean }): { play(): void; pause(): void; destroy(): void };
+      clip(opts: { canvas: HTMLCanvasElement; mark: HTMLElement; name?: HTMLElement; desc?: HTMLElement; full: boolean; kind?: "sent" | "offline" }): Clip;
       scene(opts: { canvas: HTMLCanvasElement; anchor: HTMLElement; area: HTMLElement; onCount(placed: number, total: number): void }): Scene;
     };
   }

@@ -7,7 +7,7 @@
  * Light on weak devices: html[data-lite] (set before first paint from the device's own hints, or here when
  * frames keep arriving late) means fewer pixels, no blur and half the frames while nothing is being touched.
  *
- *   clip    the loader's animation as an exhibit, on the Rubiks brand page
+ *   clip    an animation inside a page: the loader's two (Rubiks brand page), "sent" (contact form) and "offline"
  *   scene   the 404 / error mark: cubes circle the core and can be dragged, the core can be spun, and it can all be solved
  */
 (function () {
@@ -189,8 +189,47 @@
     return { p: ring(r, c.a + lap(LAP), c.y), q: about(c.axis, lap(LAP) * (c.i % 2 ? 1 : -1)), z: 1, o: o };
   }
 
-  /** One frame of the loader, s seconds in. `full` is the film, otherwise the circling cubes. els = { mark, name, desc }: where the mark ends up, and the text beside it. */
-  function paint(stage, canvas, els, full, s) {
+  /* ---------- Message sent: the logo gathers, one cube shoots off with the message, and a new one takes its place ---------- */
+  var SENT = 3;
+  var flat = function (p) { return [(p[0] - p[2]) * COS, (p[0] + p[2]) / 2 - p[1]]; };
+  /** The cube nearest the top right, which has a clear way out. */
+  function messenger(cubes) {
+    var reach = function (c) { var f = flat(c.home); return f[0] - f[1]; };
+    return cubes.filter(function (c) { return !c.core; }).reduce(function (a, b) { return reach(b) > reach(a) ? b : a; });
+  }
+  function sending(c, s, carrier) {
+    if (reduced()) return { p: c.home, q: NONE, z: 1, o: 1 };
+    var wind = Math.sin(clamp((s - 0.85) / 0.45, 0, 1) * Math.PI) * 0.3; // the core draws back, then lets go
+    var kick = s > 1.2 ? Math.sin((s - 1.2) * 11) * Math.exp(-(s - 1.2) * 4) : 0;
+    if (c.core) return { p: [0, 0, 0], q: about(UP, wind - kick * 0.12), z: mix(0.7, 1, out(s / 0.5)), o: clamp(s / 0.2, 0, 1) };
+    var f = Math.pow(1 - clamp((s - c.k * 0.02) / 0.75, 0, 1), 2.2), o = clamp((s - c.k * 0.02) / 0.25, 0, 1);
+    if (c !== carrier || s < 1.2) {
+      var r = c.r + f * 40 + Math.max(0, kick) * 5;
+      return { p: ring(r, c.a - f * 2.2 - wind * 0.6, c.y + f * 10), q: about(c.axis, f * 3), z: 1, o: o };
+    }
+    var u = (s - 1.2) / 0.75;
+    if (u < 1) {
+      var at = flat(c.home), d = u * u * 300;
+      return { p: unproject(at[0] + d, at[1] - d * 0.55, at[1] * 2 + 3 * c.y + d), q: about(c.axis, u * u * 7), z: 1, o: clamp((1 - u) * 4, 0, 1) };
+    }
+    var g = clamp((s - 2.15) / 0.5, 0, 1); // the new cube pops up in the empty place
+    return { p: c.home, q: about(UP, (1 - out(g)) * 1.5), z: out(g) + Math.sin(g * Math.PI) * 0.18, o: g > 0 ? 1 : 0 };
+  }
+
+  /* ---------- No internet: the small cubes keep reaching for the core and never connect, until the connection is back ---------- */
+  var MEND = 0.9;
+  /** since = seconds since the connection came back, or less than 0 while there is none. */
+  function reaching(c, s, since) {
+    var calm = reduced(), back = since < 0 ? 0 : calm ? 1 : inOut(since / MEND), o = calm ? 1 : clamp(s / 0.3, 0, 1);
+    var q = about(UP, (calm ? -0.2 : Math.sin(s * 0.9) * 0.16) * (1 - back));
+    if (c.core) return { p: [0, 0, 0], q: q, z: 1 + (back < 1 ? 0 : 0.07 * Math.sin(clamp((since - MEND) / 0.3, 0, 1) * Math.PI)), o: o };
+    var t = calm ? 0 : ((s + 2.2 - c.k * 0.05) % 2.8) / 2.8, pull = t < 0.45 ? inOut(t / 0.45) : t < 0.56 ? 1 - 0.18 * Math.abs(Math.sin((t - 0.45) * 57)) : 1 - out((t - 0.56) / 0.44);
+    var far = (4 + (1 - pull) * (15 + noise(c.i) * 9)) * (1 - back), n = Math.hypot(c.home[0], c.home[1], c.home[2]);
+    return { p: turn(c.home.map(function (v) { return v * (1 + far / n); }), q), q: join(q, about(c.axis, (1 - pull) * 0.5 * (1 - back))), z: 1, o: o };
+  }
+
+  /** One frame, s seconds in. `full` is the film; otherwise `pose` places each cube, or they circle. els = { mark, name, desc }: where the mark ends up, and the text beside it. */
+  function paint(stage, canvas, els, full, s, pose) {
     var b = els.mark.getBoundingClientRect(), c = canvas.getBoundingClientRect();
     // 132.2 × 92 is the mark's artboard; the core's centre is at 56.1, 46 in it.
     var k = Math.min(b.width / 132.2, b.height / 92), x = b.left - c.left + b.width / 2 - 10 * k, y = b.top - c.top + b.height / 2;
@@ -202,7 +241,7 @@
       els.name.style.opacity = out((s - 3.95) / 0.45, 2);
       els.desc.style.opacity = out((s - 4.3) / 0.4, 2);
     }
-    var poses = stage.cubes.map(function (c) { return full ? film(c, s) : circling(c, s); });
+    var poses = stage.cubes.map(function (c) { return full ? film(c, s) : (pose || circling)(c, s); });
     stage.draw(poses, { x: x, y: y, k: k, q: full ? filmDepth(s) : 0 });
   }
 
@@ -221,15 +260,20 @@
     requestAnimationFrame(frame);
   }
 
-  /** The loader's animation inside a page, for showing it off. opts: { canvas, mark, name, desc, full }. The film plays once; the circling cubes run until paused. */
+  /**
+   * An animation inside a page. opts: { canvas, mark, name, desc, full, kind }. `full` is the film and kind "sent" is
+   * the message leaving: both play once. Kind "offline" runs until mend(). With neither, the cubes circle until paused.
+   */
   function clip(opts) {
-    var stage = new Stage(opts.canvas), length = opts.full ? 5 : reduced() ? 1 : Infinity, at = -1, start = 0, raf = 0, held = false;
+    var stage = new Stage(opts.canvas), length = opts.full ? 5 : opts.kind === "sent" ? SENT : reduced() ? 1 : Infinity, at = -1, start = 0, raf = 0, held = false;
+    var carrier = messenger(stage.cubes), mended = -1, endless = length;
+    var pose = opts.kind === "sent" ? function (c, s) { return sending(c, s, carrier); } : opts.kind === "offline" ? function (c, s) { return reaching(c, s, mended < 0 ? -1 : s - mended); } : null;
     function frame(ms) {
       raf = 0;
       if (at < 0) return; // not played yet
       if (!start) start = ms - at * 1000;
       at = Math.min(length, (ms - start) / 1000);
-      paint(stage, opts.canvas, opts, opts.full, at);
+      paint(stage, opts.canvas, opts, opts.full, at, pose);
       if (at < length && !held) raf = requestAnimationFrame(frame);
     }
     function redraw() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -237,7 +281,11 @@
     sized.observe(opts.canvas);
     theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     return {
-      play: function () { held = false; at = reduced() ? length : 0; start = 0; redraw(); },
+      play: function () { held = false; mended = -1; length = endless; at = reduced() ? length : 0; start = 0; redraw(); },
+      /** Carries on from where pause() stopped it. */
+      resume: function () { held = false; start = 0; redraw(); },
+      /** "offline" only: the connection is back, so the cubes lock home. */
+      mend: function () { if (mended >= 0) return; mended = Math.max(0, at); if (!reduced()) length = mended + MEND + 0.4; redraw(); },
       pause: function () { held = true; cancelAnimationFrame(raf); raf = 0; },
       destroy: function () { cancelAnimationFrame(raf); raf = 1; sized.disconnect(); theme.disconnect(); },
     };
@@ -247,7 +295,6 @@
   var GRAB = { mouse: 14, other: 26 }, SNAP = 20, HELD = 170, RIGHT = [Math.SQRT1_2, 0, -Math.SQRT1_2];
   // Opposite faces match, so the bare core looks the same after these half turns.
   var SAME = [NONE, [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]];
-  var flat = function (p) { return [(p[0] - p[2]) * COS, (p[0] + p[2]) / 2 - p[1]]; };
 
   /** opts: { canvas, anchor, area, onCount(placed, total) } */
   function scene(opts) {
