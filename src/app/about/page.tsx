@@ -54,7 +54,7 @@ export default function AboutPage() {
             <p>I build across hardware, software and AI: sensors and microcontrollers, full-stack web apps, and computer vision. I care most about research that turns into something people can use.</p>
             <p>Right now I&apos;m a part-time developer at UNILAG&apos;s Centre for Information Technology and Systems (CITS), where I work on UniSchedule as a full-stack, data and QA engineer, and I review AI training work on Mercor. My final-year project uses YOLO to survey lecture-hall seats.</p>
             <p>
-              I also design brands. I&apos;ve built seven identity systems, including this one, from the first idea to the guidelines and files a team ships with.{" "}
+              I also design brands. I&apos;ve built eight identity systems, including this one, from the first idea to the guidelines and files a team ships with.{" "}
               <Link href="/brand" className="font-semibold text-link hover:underline">See the brand work</Link>.
             </p>
             <p>

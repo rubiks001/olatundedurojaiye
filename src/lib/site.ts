@@ -23,11 +23,14 @@ export const home = {
   description: "Olatunde David Durojaiye, known as Rubiks, is an R&D engineer in Lagos building hardware, software, AI and brand identities. See projects and case studies.",
 };
 
+/** The games have their own site; /games here is the overview. */
+export const gamesUrl = "https://games.rubiks.website";
+
 export const nav = [
   { href: "/work", label: "Work" },
   { href: "/brand", label: "Brand" },
   { href: "/products", label: "Products" },
-  { href: "https://games.rubiks.website", label: "Games" },
+  { href: "/games", label: "Games" },
   { href: "/research", label: "Research" },
   { href: "/achievements", label: "Achievements" },
   { href: "/the-solve", label: "The Solve" },
@@ -48,5 +51,5 @@ export const achievementsStrip = [
   "1st place · IEEE IES Hackathon",
   "Treasurer · IEEE PES UNILAG",
   "CITS · UniSchedule",
-  "7 brand identities",
+  "8 brand identities",
 ];

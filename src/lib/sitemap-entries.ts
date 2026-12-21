@@ -10,12 +10,13 @@ import { abs } from "./seo";
 const pages: [path: string, updated: string][] = [
   ["/", "2026-12-21"],
   ["/work", "2026-12-21"],
-  ["/brand", "2026-12-20"],
+  ["/brand", "2026-12-21"],
   ["/products", "2026-12-11"],
+  ["/games", "2026-12-21"],
   ["/research", "2026-12-11"],
   ["/achievements", "2026-12-12"],
   ["/the-solve", "2026-12-12"],
-  ["/about", "2026-12-20"],
+  ["/about", "2026-12-21"],
   ["/contact", "2026-12-11"],
   ["/privacy", "2026-12-12"],
 ];
