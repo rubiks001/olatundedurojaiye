@@ -41,9 +41,9 @@ export function SiteCard({ site: s, headingLevel = 3 }: { site: (typeof liveSite
 /** Every site, on the homepage. The Work page shows the same cards in its own grid. */
 export function LiveSites() {
   return (
-    <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-      {liveSites.map((s, i) => (
-        <li key={s.name} className={i === 0 ? "sm:col-span-2 lg:col-span-3" : i === 1 ? "lg:col-span-3" : "lg:col-span-2"}>
+    <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {liveSites.map((s) => (
+        <li key={s.name}>
           <SiteCard site={s} />
         </li>
       ))}

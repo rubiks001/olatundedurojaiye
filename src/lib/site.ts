@@ -27,6 +27,7 @@ export const nav = [
   { href: "/work", label: "Work" },
   { href: "/brand", label: "Brand" },
   { href: "/products", label: "Products" },
+  { href: "https://games.rubiks.website", label: "Games" },
   { href: "/research", label: "Research" },
   { href: "/achievements", label: "Achievements" },
   { href: "/the-solve", label: "The Solve" },
@@ -40,6 +41,7 @@ export const liveSites: { name: string; note: string; by: string; url?: string; 
   { name: "Project Dock Learn", note: "Bite-sized courses, quizzes and certificates anyone can check.", by: "SevenNode Labs", url: "https://learn.projectdock.live", shot: "project-dock-learn" },
   { name: "Rubiks", note: "This site: cubes you can push, spin and break.", by: "Personal site", url: "https://rubiks.website", shot: "rubiks" },
   { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app is coming soon to Google Play.", by: "Web and Android app · By Rubiks", url: "https://verifirm.rubiks.website", shot: "verifirm" },
+  { name: "Rubiks Games", note: "Free games to play with your people. First up is Olopa, the police catch thief paper game, now online.", by: "Games · By Rubiks", url: "https://games.rubiks.website", shot: "rubiks-games" },
 ];
 
 export const achievementsStrip = [
