@@ -1,11 +1,24 @@
 /**
- * Simple sliding-window limiter: 5 requests per 10 minutes per visitor.
- * In-memory, so it applies per server instance — enough for a personal site.
- * For a hard guarantee across instances, swap in Upstash Redis or Vercel KV.
+ * Two limits per visitor: 5 requests per 10 minutes in memory (per server instance), and Cloudflare's own
+ * 5 per minute, which holds across instances.
  */
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
 const hits = new Map<string, number[]>();
 
-export function rateLimited(key: string, limit = 5, windowMs = 10 * 60 * 1000): boolean {
+type Limiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
+
+export async function rateLimited(key: string): Promise<boolean> {
+  if (busy(key)) return true;
+  try {
+    const { FORM_LIMIT } = getCloudflareContext().env as unknown as { FORM_LIMIT?: Limiter };
+    return FORM_LIMIT ? !(await FORM_LIMIT.limit({ key })).success : false;
+  } catch {
+    return false; // `npm run dev` has no Cloudflare behind it
+  }
+}
+
+function busy(key: string, limit = 5, windowMs = 10 * 60 * 1000): boolean {
   const now = Date.now();
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= limit) {
@@ -19,7 +32,8 @@ export function rateLimited(key: string, limit = 5, windowMs = 10 * 60 * 1000): 
 }
 
 export function clientKey(req: Request): string {
-  return req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  // Cloudflare sets this one itself, so a visitor can't fake it.
+  return req.headers.get("cf-connecting-ip") ?? req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

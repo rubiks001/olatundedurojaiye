@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return NextResponse.json({ status: "bad" }, { status: 400 });
   if (body.website) return NextResponse.json({ status: "pending" }); // honeypot
-  if (rateLimited(`subscribe:${clientKey(req)}`)) return NextResponse.json({ status: "rate" }, { status: 429 });
+  if (await rateLimited(`subscribe:${clientKey(req)}`)) return NextResponse.json({ status: "rate" }, { status: 429 });
 
   const email = String(body.email ?? "").trim().toLowerCase().slice(0, 200);
   if (!EMAIL_RE.test(email)) return NextResponse.json({ status: "bad" }, { status: 400 });

@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   // Honeypot: real people never see or fill this field. Pretend success so bots learn nothing.
   if (body.company) return NextResponse.json({ status: "sent" });
 
-  if (rateLimited(`contact:${clientKey(req)}`)) return NextResponse.json({ status: "rate" }, { status: 429 });
+  if (await rateLimited(`contact:${clientKey(req)}`)) return NextResponse.json({ status: "rate" }, { status: 429 });
 
   const name = String(body.name ?? "").trim().slice(0, 120);
   const email = String(body.email ?? "").trim().slice(0, 200);

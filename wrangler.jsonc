@@ -14,5 +14,6 @@
 			"service": "rubiks-website"
 		}
 	],
+	"ratelimits": [{ "name": "FORM_LIMIT", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }],
 	"observability": { "enabled": true }
 }
