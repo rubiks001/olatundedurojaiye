@@ -148,6 +148,8 @@ export type Brand = {
   pdfNote?: string;
   /** Looping animated SVGs of the logo */
   motion?: { src: string; alt: string; caption: string; wide?: boolean }[];
+  /** Show the animations straight after the title instead of further down. */
+  motionFirst?: boolean;
   updated?: string;
   body: string;
 };

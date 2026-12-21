@@ -52,6 +52,15 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
     creator: personRef,
   };
 
+  const motion = brand.motion && (
+    <section aria-labelledby="motion-loop" className={`${container} pb-14`}>
+      <h2 id="motion-loop" className="label text-accent-text">Motion</h2>
+      <div className="mt-5">
+        <MotionGrid items={brand.motion} />
+      </div>
+    </section>
+  );
+
   return (
     <article>
       <JsonLd graph={[jsonLd, breadcrumbs(["Brand", "/brand"], [brand.name, `/brand/${brand.slug}`])]} />
@@ -90,6 +99,8 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
           </dl>
         </aside>
       </header>
+
+      {brand.motionFirst && motion}
 
       <div className={container}>
         <div className="overflow-hidden rounded-3xl border border-line bg-panel">
@@ -161,14 +172,7 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-      {brand.motion && (
-        <section aria-labelledby="motion-loop" className={`${container} pb-14`}>
-          <h2 id="motion-loop" className="label text-accent-text">Motion</h2>
-          <div className="mt-5">
-            <MotionGrid items={brand.motion} />
-          </div>
-        </section>
-      )}
+      {!brand.motionFirst && motion}
 
       <section aria-labelledby="applications" className={`${container} pb-16`}>
         <h2 id="applications" className="label text-accent-text">The system in use</h2>
