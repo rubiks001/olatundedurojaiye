@@ -41,7 +41,7 @@ export const liveSites: { name: string; note: string; by: string; url?: string; 
   { name: "Project Dock Learn", note: "Bite-sized courses, quizzes and certificates anyone can check.", by: "SevenNode Labs", url: "https://learn.projectdock.live", shot: "project-dock-learn" },
   { name: "Rubiks", note: "This site: cubes you can push, spin and break.", by: "Personal site", url: "https://rubiks.website", shot: "rubiks" },
   { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app is coming soon to Google Play.", by: "Web and Android app · By Rubiks", url: "https://verifirm.rubiks.website", shot: "verifirm" },
-  { name: "Rubiks Games", note: "Free games to play with your people. First up is Olopa, the police catch thief paper game, now online.", by: "Games · By Rubiks", url: "https://games.rubiks.website", shot: "rubiks-games" },
+  { name: "Rubiks Games", note: "Free browser games for you and your friends. Start with Olopa, the police catch thief paper game from school.", by: "Games · By Rubiks", url: "https://games.rubiks.website", shot: "rubiks-games" },
 ];
 
 export const achievementsStrip = [
