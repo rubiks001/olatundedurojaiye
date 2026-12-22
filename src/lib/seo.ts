@@ -5,8 +5,8 @@ export const abs = (path: string) => (path === "/" ? `${site.url}/` : `${site.ur
 
 /** Pages with their own share picture in public/og (1200 × 630). Any other page gets the general one. */
 const pictured = new Set([
-  "home", "work", "brand", "products", "games", "research", "achievements", "the-solve", "about", "contact", "privacy",
-  "work-digital-twin-radar", "work-seatwise", "work-unischedule", "products-sentry", "products-radar", "products-seatwise", "products-transight",
+  "home", "work", "brand", "games", "tools", "research", "achievements", "the-solve", "about", "contact", "privacy",
+  "work-digital-twin-radar", "work-seatwise", "work-unischedule",
   "brand-rubiks", "brand-sevennode-labs", "brand-akoka-life", "brand-project-dock", "brand-verifirm", "brand-olopa", "brand-transight", "brand-success-musiclab", "brand-kanverse",
 ]);
 function shareImage(path: string, title: string) {

@@ -28,24 +28,24 @@ export const gamesUrl = "https://games.rubiks.website";
 
 export const nav = [
   { href: "/work", label: "Work" },
-  { href: "/brand", label: "Brand" },
-  { href: "/products", label: "Products" },
+  { href: "/tools", label: "Tools" },
   { href: "/games", label: "Games" },
+  { href: "/brand", label: "Brand" },
   { href: "/research", label: "Research" },
   { href: "/achievements", label: "Achievements" },
   { href: "/the-solve", label: "The Solve" },
   { href: "/about", label: "About" },
 ];
 
-/** Sites that are up, in the order shown, then what is coming (`soon` says where). Pictures: public/images/sites/<shot>.webp and <shot>-phone.webp. */
-export const liveSites: { name: string; note: string; by: string; url?: string; shot?: string; cover?: string; soon?: string }[] = [
-  { name: "UniSchedule", note: "Lecture and exam timetables for every UNILAG faculty, with the clashes caught.", by: "Team project at CITS", url: "https://www.unilagtimetable.com", shot: "unischedule" },
-  { name: "Project Dock", note: "The home for student projects: every draft checked, reviewed, graded and signed in one place.", by: "SevenNode Labs", url: "https://www.projectdock.live", shot: "project-dock" },
-  { name: "Project Dock Learn", note: "Bite-sized courses, quizzes and certificates anyone can check.", by: "SevenNode Labs", url: "https://learn.projectdock.live", shot: "project-dock-learn" },
-  { name: "Transight", note: "Translates text, documents, speech and manga, free on Windows, Mac, Linux, iPhone, Android and Chrome. An optional AI mode explains what people meant.", by: "Translation app · By Rubiks", url: "https://transight.rubiks.website", shot: "transight" },
+/** Sites that are up, in the order shown, then what is coming (`soon` says where). `page` is the page here about how it was made. Pictures: public/images/sites/<shot>.webp and <shot>-phone.webp. */
+export const liveSites: { name: string; note: string; by: string; url?: string; page?: string; shot?: string; cover?: string; soon?: string }[] = [
+  { name: "UniSchedule", note: "Lecture and exam timetables for every UNILAG faculty, with the clashes caught. I work on the database, imports, exports, speed and the public site.", by: "Team project at CITS", url: "https://www.unilagtimetable.com", page: "/work/unischedule", shot: "unischedule" },
+  { name: "Project Dock", note: "The home for student projects: every draft checked, reviewed, graded and signed in one place. I lead the project and wrote most of the code.", by: "SevenNode Labs", url: "https://www.projectdock.live", page: "/brand/project-dock", shot: "project-dock" },
+  { name: "Project Dock Learn", note: "Bite-sized courses, quizzes and certificates anyone can check. I built the first version and keep adding to it with a teammate.", by: "SevenNode Labs", url: "https://learn.projectdock.live", page: "/brand/project-dock", shot: "project-dock-learn" },
+  { name: "Transight", note: "Translates text, documents, speech and manga, free on Windows, Mac, Linux, iPhone, Android and Chrome. An optional AI mode explains what people meant.", by: "Translation app · By Rubiks", url: "https://transight.rubiks.website", page: "/brand/transight", shot: "transight" },
   { name: "Rubiks", note: "This site: cubes you can push, spin and break.", by: "Personal site", url: "https://rubiks.website", shot: "rubiks" },
-  { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app is coming soon to Google Play.", by: "Web and Android app · By Rubiks", url: "https://verifirm.rubiks.website", shot: "verifirm" },
-  { name: "Rubiks Games", note: "Free browser games for you and your friends. Start with Olopa, the police catch thief paper game from school.", by: "Games · By Rubiks", url: "https://games.rubiks.website", shot: "rubiks-games" },
+  { name: "Verifirm", note: "Checks documents for plagiarism and AI writing, and shows the evidence. The Android app is coming soon to Google Play.", by: "Web and Android app · By Rubiks", url: "https://verifirm.rubiks.website", page: "/brand/verifirm", shot: "verifirm" },
+  { name: "Rubiks Games", note: "Free browser games for you and your friends. Start with Olopa, the police catch thief paper game from school.", by: "Games · By Rubiks", url: "https://games.rubiks.website", page: "/brand/olopa", shot: "rubiks-games" },
 ];
 
 export const achievementsStrip = [

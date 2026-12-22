@@ -16,6 +16,7 @@ import { ArrowLeft, ArrowRight } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
 import { abs, breadcrumbs, pageMeta, personRef, websiteRef } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { liveSites } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -39,6 +40,8 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
   const i = all.findIndex((b) => b.slug === brand.slug);
   const next = all[(i + 1) % all.length];
   const prev = all[(i - 1 + all.length) % all.length];
+
+  const live = brand.url ?? (brand.slug === "rubiks" ? undefined : liveSites.find((s) => s.name === brand.name)?.url);
 
   const jsonLd = {
     "@type": "CreativeWork",
@@ -71,14 +74,15 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
           </Link>
           <p className="label mt-6 flex items-center gap-2 text-accent-text">
             <span className="h-3 w-3 rounded-[3px] ring-1 ring-line" style={{ background: brand.accent }} aria-hidden="true" />
-            Brand identity · {brand.sector}
+            {brand.software ? "Brand and software" : "Brand identity"} · {brand.sector}
           </p>
           <h1 className="mt-4 text-5xl sm:text-7xl">{brand.name}</h1>
           <p className="mt-4 text-2xl font-extrabold tracking-tight text-accent-text sm:text-3xl">“{brand.idea}”</p>
           <p className="mt-5 max-w-2xl text-lg text-muted sm:text-xl">{brand.summary}</p>
+          {live && <a href={live} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-8`}>Open {brand.name} <ArrowRight className="h-5 w-5" /></a>}
           {brand.pdf && (
             <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <a href={brand.pdf} target="_blank" rel="noopener" className={btnPrimary}>Open the guidelines</a>
+              <a href={brand.pdf} target="_blank" rel="noopener" className={live ? btnSecondary : btnPrimary}>Open the guidelines</a>
               <span className="text-sm text-muted">{brand.pdfNote}</span>
             </div>
           )}

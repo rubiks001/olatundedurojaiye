@@ -40,28 +40,6 @@ export type Project = {
   body: string;
 };
 
-export type Product = {
-  slug: string;
-  name: string;
-  category: string;
-  promise: string;
-  status: "Idea" | "In development" | "Working prototype" | "Award-winning prototype" | "Available";
-  icon: "lock" | "radar" | "seat" | "eye";
-  /** Where people can get it, once it is out */
-  url?: string;
-  /** Slug of its page under /brand */
-  brand?: string;
-  caseStudy?: string;
-  order: number;
-  specs: Glance[];
-  image?: string;
-  imageAlt?: string;
-  seoTitle?: string;
-  seoDescription?: string;
-  updated?: string;
-  body: string;
-};
-
 function readDir<T>(dir: string): T[] {
   const full = path.join(ROOT, dir);
   if (!fs.existsSync(full)) return [];
@@ -91,14 +69,6 @@ export function getFeatured(): Project[] {
   return getProjects()
     .filter((p) => p.featured)
     .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
-}
-
-export function getProducts(): Product[] {
-  return readDir<Product>("products").sort((a, b) => a.order - b.order);
-}
-
-export function getProduct(slug: string): Product | undefined {
-  return getProducts().find((p) => p.slug === slug);
 }
 
 export function slugify(text: string): string {
@@ -133,6 +103,10 @@ export type Brand = {
   summary: string;
   context: string;
   role: string;
+  /** Where people can open it, when it isn't one of the live sites in site.ts. */
+  url?: string;
+  /** I built the product too, not only the brand. */
+  software?: boolean;
   year: string;
   order: number;
   featured?: boolean;

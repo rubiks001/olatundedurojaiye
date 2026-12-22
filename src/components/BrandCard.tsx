@@ -23,13 +23,13 @@ export function BrandCard({ brand, headingLevel = 3, priority = false }: { brand
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="label flex items-center gap-2 text-accent-text">
           <span className="h-2.5 w-2.5 rounded-[2px] ring-1 ring-line" style={{ background: brand.accent }} aria-hidden="true" />
-          Brand identity
+          {brand.software ? "Brand and software" : "Brand identity"}
         </p>
         <H className="mt-2 text-2xl">{brand.name}</H>
         <p className="mt-1 font-medium text-heading">“{brand.idea}”</p>
         <p className="mt-2 flex-1 text-muted">{brand.sector}</p>
         <p className="label mt-5 flex items-center gap-2 text-heading">
-          See the identity <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          {brand.software ? "See the work" : "See the identity"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </p>
       </div>
     </Link>

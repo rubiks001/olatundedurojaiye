@@ -25,7 +25,7 @@ export default function BrandPage() {
       <PageHeader
         eyebrow="Brand"
         title="Brand identities I've designed"
-        intro="I design the whole system, not just the logo: the idea, the mark, colour that passes contrast checks, type, voice, and the guidelines and files a team needs to use it."
+        intro="I design the whole system, not just the logo: the idea, the mark, colour that passes contrast checks, type, voice, and the guidelines and files a team needs to use it. For some of these I built the software too, and their pages say what I did."
       >
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           {stats.map((s) => (

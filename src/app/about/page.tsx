@@ -52,9 +52,13 @@ export default function AboutPage() {
             <p>People call me Rubiks because I solve puzzle cubes fast: 2×2 up to 5×5. The name stuck because it is also how I work. I take something scrambled, find the pattern and put it in order.</p>
             <p>There&apos;s a second meaning too. A Rubik&apos;s cube is a beautiful mess, and so is most real engineering. My projects start chaotic and end up working.</p>
             <p>I build across hardware, software and AI: sensors and microcontrollers, full-stack web apps, and computer vision. I care most about research that turns into something people can use.</p>
-            <p>Right now I&apos;m a part-time developer at UNILAG&apos;s Centre for Information Technology and Systems (CITS), where I work on UniSchedule as a full-stack, data and QA engineer, and I review AI training work on Mercor. My final-year project uses YOLO to survey lecture-hall seats.</p>
+            <p>Right now I&apos;m a part-time developer at UNILAG&apos;s Centre for Information Technology and Systems (CITS), where I work on nearly every part of UniSchedule, from the database to the interface, and I review AI training work on Mercor. My final-year project uses YOLO to survey lecture-hall seats.</p>
             <p>
-              I also design brands. I&apos;ve built eight identity systems, including this one, from the first idea to the guidelines and files a team ships with.{" "}
+              I lead Project Dock, a platform for handing in and grading student projects, and wrote most of its code. On my own I&apos;ve built Verifirm, Transight and the game Olopa.{" "}
+              <Link href="/tools" className="font-semibold text-link hover:underline">See the tools</Link>.
+            </p>
+            <p>
+              I also design brands. I&apos;ve designed nine identity systems, including this one, from the first idea to the guidelines and files a team ships with.{" "}
               <Link href="/brand" className="font-semibold text-link hover:underline">See the brand work</Link>.
             </p>
             <p>

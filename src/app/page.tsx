@@ -15,13 +15,6 @@ import { HeroCubes } from "@/components/HeroCubes";
 import { LiveSites } from "@/components/LiveSites";
 import { JsonLd } from "@/components/JsonLd";
 
-const numbers = [
-  { value: "1st", label: "place, IEEE IES Industrial System Recovery Hackathon" },
-  { value: "100", label: "departments loaded into UniSchedule at UNILAG" },
-  { value: String(getBrands().length), label: "brand identity systems, from mark to guidelines" },
-  { value: "2027", label: "B.Sc. Electrical and Electronics Engineering, UNILAG" },
-];
-
 export const metadata: Metadata = pageMeta({ ...home, path: "/" });
 
 export default function Home() {
@@ -67,32 +60,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 Featured work */}
-      <section aria-labelledby="featured" className={`${container} py-16 sm:py-24`}>
+      {/* 02 Software people can use */}
+      <section aria-labelledby="live" className={`${container} py-16 sm:py-24`}>
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <Pieces className="h-6 w-20" />
-            <h2 id="featured" className="mt-3 text-4xl sm:text-5xl">Things I&apos;ve built</h2>
+            <h2 id="live" className="mt-3 text-4xl sm:text-5xl">Software you can use</h2>
           </div>
           <Link href="/work" className="label flex items-center gap-2 text-link hover:underline">
             All projects <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => (
-            <li key={p.slug}>
-              <ProjectCard project={p} home />
-            </li>
-          ))}
-        </ul>
+        <LiveSites />
       </section>
 
-      {/* Live sites */}
-      <section aria-labelledby="live" className="border-t border-line">
+      {/* 03 Hardware and AI */}
+      <section aria-labelledby="featured" className="border-t border-line">
         <div className={`${container} py-16 sm:py-24`}>
-          <p className="label text-accent-text">Live sites</p>
-          <h2 id="live" className="mt-3 text-4xl sm:text-5xl">Up and running</h2>
-          <LiveSites />
+          <p className="label text-accent-text">Hardware and AI</p>
+          <h2 id="featured" className="mt-3 text-4xl sm:text-5xl">Things I&apos;ve built</h2>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p) => (
+              <li key={p.slug}>
+                <ProjectCard project={p} home />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -112,27 +105,13 @@ export default function Home() {
             </Link>
           </div>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {brands.slice(0, 6).map((b) => (
+            {brands.filter((b) => !b.software).slice(0, 3).map((b) => (
               <li key={b.slug}>
                 <BrandCard brand={b} />
               </li>
             ))}
           </ul>
         </div>
-      </section>
-
-      {/* 03 Numbers band on lilac */}
-      <section aria-label="Highlights" className="bg-panel">
-        <dl className={`${container} grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-4`}>
-          {numbers.map((n) => (
-            <div key={n.label} className="border-l-2 border-accent pl-5">
-              <dt className="sr-only">{n.label}</dt>
-              <dd className="text-5xl font-extrabold tracking-tight text-depth">{n.value}</dd>
-              <dd className="mt-2 text-muted">{n.label}</dd>
-            </div>
-          ))}
-        </dl>
-        {/* Quote slot: add one real, approved quote here (Content Document §12). Never write one for someone. */}
       </section>
 
       {/* Closing band */}

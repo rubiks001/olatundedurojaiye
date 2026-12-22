@@ -25,6 +25,16 @@ const nextConfig = (phase: string): NextConfig => ({
   poweredByHeader: false,
   // Images are already small JPEGs; Cloudflare Workers has no built-in Next image optimizer.
   images: { unoptimized: true },
+  // Products moved: apps are under Tools, and the rest are case studies.
+  async redirects() {
+    return [
+      ["/products", "/work"],
+      ["/products/transight", "/tools#transight"],
+      ["/products/radar", "/work/digital-twin-radar"],
+      ["/products/seatwise", "/work/seatwise"],
+      ["/products/sentry", "/work/sentry"],
+    ].map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [
       {

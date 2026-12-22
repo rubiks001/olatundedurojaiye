@@ -4,7 +4,8 @@ idea: Every project, docked.
 sector: EdTech platform · SevenNode Labs
 summary: A national platform where student projects are handed in, checked, graded, signed and kept. The mark joins two Greek letters, rho for Project and delta for Dock, in one shared loop.
 context: A SevenNode Labs product
-role: Logo exploration, identity, guidelines, mockups and stationery
+role: Project lead and lead developer, plus the whole identity
+software: true
 year: November to December 2026
 order: 4
 featured: true
@@ -22,7 +23,7 @@ type:
   - { family: Space Grotesk, use: Headings and the wordmark }
   - { family: Inter, use: Body, forms and tables }
   - { family: JetBrains Mono, use: "Reference numbers, codes, dates" }
-deliverables: [25 pages of logo exploration, 19-page guidelines, Logo suite, Status colour system, Website and email UI, Screen and print mockups, Business card and letterhead, Staff badge, Social posts and email signature, SevenNode Labs sign-off]
+deliverables: [Web platform, 25 pages of logo exploration, 19-page guidelines, Logo suite, Status colour system, Website and email UI, Screen and print mockups, Business card and letterhead, Staff badge, Social posts and email signature, SevenNode Labs sign-off]
 exploration: /brand-work/project-dock/explorations.jpg
 explorationCaption: "16 pages from the logo exploration: symbol, wordmark, monogram, seal, then letterforms built from Π, Δ, Σ and ρ. The last tile, ρ and δ sharing a bowl, led to the final mark."
 motion:
@@ -40,12 +41,25 @@ gallery:
   - { src: /brand-work/project-dock/p14.jpg, alt: "Laptop and phone mockups of the Project Dock platform", caption: "On screen" }
   - { src: /brand-work/project-dock/p15.jpg, alt: "Printed scoresheet, stamped copy and business cards", caption: "In print: scoresheet, stamped copy and business cards" }
   - { src: /brand-work/project-dock/p17.jpg, alt: "Business card, staff badge, letterhead, social posts and email signature", caption: "Stationery, staff badge and social posts" }
-updated: "2026-12-20"
+updated: "2026-12-22"
 ---
 
 ## The brief
 
 One website where student projects are handed in, checked for copied work, reviewed, graded, signed and safely kept, for whole universities, single faculties, supervisors and students on their own. It has to feel trustworthy, academic and Nigerian: confident, not loud.
+
+## What I built
+
+I lead the project and wrote most of its code, working with two other developers. It runs on Next.js, React and PostgreSQL through Prisma.
+
+- **Reviewing.** Supervisors open a PDF or Word file in the browser and pin comments to the page. Every draft is kept as a version, and students reply in the same place.
+- **Copying checks.** Each project is compared with earlier submissions, a reference library and open-access papers online. A paraphrase spotter catches passages that were reworded.
+- **Grading and signing.** Scoresheets go from the supervisor to the head of department and the dean. Signed copies carry a code anyone can check.
+- **Many schools on one platform.** Each school has its own admins, roles, faculties and archive, and nobody sees another school's work.
+- **Accounts and security.** I built two-step sign-in, invitations, sign-in limits and file safety checks, then stress-tested the platform and fixed the race conditions it found.
+- **Speed.** Pages stay ready for longer and each server shares a few database connections, so moving around is quicker.
+
+I also built the first version of [Project Dock Learn](https://learn.projectdock.live), with its courses, quizzes and certificates, and later its class timetable, password reset and onboarding.
 
 ## Finding the mark
 

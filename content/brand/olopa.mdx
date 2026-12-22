@@ -4,7 +4,9 @@ idea: Hold am!
 sector: Paper game for web and phones · Inspired by Police Catch Thief
 summary: The police catch thief paper game, made for phones. The two O’s in the name become the two players, a police siren and a masked thief, so the logo is a chase in progress.
 context: A Rubiks game
-role: Identity, characters, voice, motion and 3D
+role: "Everything: the game, the servers, the phone app and the brand"
+software: true
+url: https://games.rubiks.website/olopa/
 year: December 2026
 order: 6
 cover: /brand-work/olopa/p01.jpg
@@ -20,7 +22,7 @@ type:
   - { family: Lilita One, use: "Headlines, game moments and posters" }
   - { family: Baloo 2, use: "Body text, labels and buttons" }
   - { family: JetBrains Mono, use: "Timers, scores and the Rubiks line" }
-deliverables: [18-page guidelines, Nine logo versions, Two mascots, Animated intro, Motion for every game state, Voice in light Pidgin, "Poster, stickers and app splash", 3D characters]
+deliverables: ["Browser game, phone app in testing", 18-page guidelines, Nine logo versions, Two mascots, Animated intro, Motion for every game state, Voice in light Pidgin, "Poster, stickers and app splash", 3D characters]
 motionFirst: true
 motion:
   - { src: /brand-work/olopa/motion-chase.svg, alt: "The thief runs in, hides among the purple letters, and the police bumps into the L", caption: "The intro: Ole turns purple to hide in the name, and the police hits the wrong letter", wide: true }
@@ -47,12 +49,23 @@ gallery:
   - { src: /brand-work/olopa/p13.jpg, alt: "Nine motion states, from loading to page not found", caption: "A small animation for every moment" }
   - { src: /brand-work/olopa/p14.jpg, alt: "Voice rules and a table of what the game says at each moment", caption: "Voice: a friend on the playground" }
   - { src: /brand-work/olopa/p04.jpg, alt: "What the names Olopa and Ole mean", caption: "The name: police and thief in Yoruba" }
-updated: "2026-12-21"
+updated: "2026-12-22"
 ---
 
 ## The brief
 
 Every Nigerian child knows police catch thief. Olopa brings the classroom version to phones: fold the papers, pick one, and hold your face while the police works out who the thief is. The brand had to bring back that feeling, and stay playful enough for children. The thief is cheeky, not a criminal, and nothing is ever violent.
+
+## What I built
+
+I built the whole game, not just the look.
+
+- **Live rooms.** Up to ten players share a room code, and the server deals the papers, runs the 45-second timer and keeps the score, so nobody can cheat from their phone.
+- **More ways to play.** You can join an open room, pass one phone around, play against bots with no internet, or play over the same Wi-Fi in the phone app I’m testing.
+- **Accounts.** Players can add friends, send invites and climb the rankings.
+- **Safe chat.** Rooms have a chat with a word filter, muting and reporting.
+
+It runs on Cloudflare Workers, with a small server for each room and one database for accounts and rankings. The phone app is made from the same code.
 
 ## The mark
 

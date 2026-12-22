@@ -113,4 +113,3 @@ export const projectIcons = {
   ai: AiIcon,
   research: ResearchIcon,
 };
-export const productIcons = { lock: LockIcon, radar: RadarIcon, seat: SeatIcon, eye: EyeIcon };
