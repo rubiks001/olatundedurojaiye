@@ -8,8 +8,8 @@ import { liveSites } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Tools by Rubiks: Verifirm and Transight",
-  description: "Apps by Rubiks you can use today: Verifirm checks for plagiarism and AI writing, and Transight translates text, screens and manga.",
+  title: "Tools by Rubiks: apps you can use today",
+  description: "A growing set of apps by Rubiks. Verifirm checks for plagiarism and AI writing, and Transight translates text, screens and manga. More are on the way.",
   path: "/tools",
 });
 
@@ -53,7 +53,7 @@ export default function ToolsPage() {
   return (
     <>
       <JsonLd graph={[...tools.map((t) => ({ "@type": "SoftwareApplication", name: t.name, url: t.url, description: t.text, applicationCategory: t.category, operatingSystem: t.system })), breadcrumbs(["Tools", "/tools"])]} />
-      <PageHeader eyebrow="Tools" title="Tools by Rubiks" intro="Apps I built myself that you can use today, for checking your work and understanding other languages." />
+      <PageHeader eyebrow="Tools" title="Tools by Rubiks" intro="Apps I design and build myself, for problems I keep running into. Verifirm and Transight are the first two, and more are on the way." />
 
       <div className={`${container} divide-y divide-line`}>
         {tools.map((t, i) => (
@@ -79,6 +79,11 @@ export default function ToolsPage() {
             </dl>
           </section>
         ))}
+        <section aria-labelledby="next" className="py-12 sm:py-16">
+          <h2 id="next" className="text-3xl sm:text-4xl">More tools are coming</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted">I’ll add each new tool here once it’s ready to use. If there’s a problem you’d like one for, tell me about it.</p>
+          <Link href="/contact" className={`${btnSecondary} mt-8`}>Suggest a tool</Link>
+        </section>
       </div>
     </>
   );
