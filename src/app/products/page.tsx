@@ -9,8 +9,8 @@ import { breadcrumbs, collection, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Products by Rubiks: Sentry, Radar and Seatwise",
-  description: "Three builds that grew into products: an IR gate lock, a live room-mapping radar and AI that surveys lecture-hall seats. Designed and built in Lagos.",
+  title: "Products by Rubiks: Transight, Sentry, Radar, Seatwise",
+  description: "Four products built in Lagos: a translation app that explains what people mean, an IR gate lock, a room-mapping radar and AI that surveys lecture-hall seats.",
   path: "/products",
 });
 
@@ -25,7 +25,7 @@ export default function ProductsPage() {
         intro="Some builds grow into products. Each one keeps its own name and carries “by Rubiks” as a promise: it works, it's documented, and I'll tell you what was hard."
       />
       <section className={`${container} py-12 sm:py-16`}>
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2">
           {products.map((p) => {
             const Icon = productIcons[p.icon];
             return (

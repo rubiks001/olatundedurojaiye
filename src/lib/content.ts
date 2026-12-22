@@ -46,7 +46,11 @@ export type Product = {
   category: string;
   promise: string;
   status: "Idea" | "In development" | "Working prototype" | "Award-winning prototype" | "Available";
-  icon: "lock" | "radar" | "seat";
+  icon: "lock" | "radar" | "seat" | "eye";
+  /** Where people can get it, once it is out */
+  url?: string;
+  /** Slug of its page under /brand */
+  brand?: string;
   caseStudy?: string;
   order: number;
   specs: Glance[];

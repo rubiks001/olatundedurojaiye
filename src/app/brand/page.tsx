@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
   title: "Brand identity and logo design portfolio · Rubiks",
-  description: "Eight brand identities by Rubiks, with logos, colour, type, guidelines and logo animation. Includes Olopa, Akoka Life, Project Dock and Verifirm.",
+  description: "Nine brand identities by Rubiks, with logos, colour, type, guidelines and logo animation. Includes Transight, Olopa, Akoka Life, Project Dock and Verifirm.",
   path: "/brand",
 });
 

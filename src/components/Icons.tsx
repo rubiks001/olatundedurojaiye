@@ -67,6 +67,13 @@ export const SeatIcon = (p: P) => (
     <path d="M7 4h10v8H7zM5 12h14v3H5zM7 15v5M17 15v5" />
   </Svg>
 );
+export const EyeIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 3a9 9 0 1 1 0 18H4.5A1.5 1.5 0 0 1 3 19.5V12a9 9 0 0 1 9-9Z" />
+    <path d="M3 12c4.5-6 13.5-6 18 0-4.5 6-13.5 6-18 0Z" />
+    <circle cx="12" cy="12" r="2" />
+  </Svg>
+);
 export const MailIcon = (p: P) => (
   <Svg {...p}>
     <rect x="3" y="5" width="18" height="14" rx="2.5" />
@@ -106,4 +113,4 @@ export const projectIcons = {
   ai: AiIcon,
   research: ResearchIcon,
 };
-export const productIcons = { lock: LockIcon, radar: RadarIcon, seat: SeatIcon };
+export const productIcons = { lock: LockIcon, radar: RadarIcon, seat: SeatIcon, eye: EyeIcon };

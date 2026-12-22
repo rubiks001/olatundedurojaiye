@@ -66,12 +66,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div>
           <Mdx source={product.body} />
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            {study?.published ? (
+            {product.url ? (
+              <a href={product.url} target="_blank" rel="noopener noreferrer" className={btnPrimary}>Get {product.name}</a>
+            ) : study?.published ? (
               <Link href={`/work/${study.slug}`} className={btnPrimary}>Read the case study</Link>
             ) : (
               <span className="label inline-flex items-center rounded-xl bg-panel px-4 py-3 text-muted">Case study: write-up in January</span>
             )}
-            <Link href="/the-solve" className={btnSecondary}>Follow the build in The Solve</Link>
+            {product.brand ? (
+              <Link href={`/brand/${product.brand}`} className={btnSecondary}>See the brand identity</Link>
+            ) : (
+              <Link href="/the-solve" className={btnSecondary}>Follow the build in The Solve</Link>
+            )}
           </div>
         </div>
         <aside aria-label="Specs" className="self-start rounded-2xl border border-line p-6">
