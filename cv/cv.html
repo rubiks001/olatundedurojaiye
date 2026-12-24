@@ -10,7 +10,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --purple: #7c3aed; --deep: #4c1d95; --ink: #1a1033; --slate: #5b5470; --lilac: #f3effd; --line: #e4dcf8; --blue: #0a5cff; }
   html, body { width: 210mm; height: 297mm; background: #fff; }
-  body { font-family: Inter, sans-serif; color: var(--ink); font-size: 8.3pt; line-height: 1.33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Inter, sans-serif; color: var(--ink); font-size: 8.1pt; line-height: 1.29; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   a { color: inherit; text-decoration: none; }
   .page { display: grid; grid-template-columns: 62mm 1fr; height: 297mm; position: relative; overflow: hidden; }
   .page::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2mm; background: linear-gradient(90deg, var(--purple) 50%, var(--blue) 50%); }
@@ -34,12 +34,12 @@
   .side li .d { display: block; opacity: .75; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .04em; margin-top: .2mm; }
   .sign { margin-top: auto; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; letter-spacing: .25em; font-weight: 700; opacity: .9; }
 
-  .main { padding: 10mm 10mm 9mm 10mm; background: #fff; }
+  .main { padding: 8.5mm 9mm 6mm 10mm; background: #fff; }
   h1 { font-size: 21pt; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
   .summary { color: var(--slate); font-size: 8.8pt; line-height: 1.42; margin-top: 2.4mm; }
-  .main h2 { font-family: "JetBrains Mono", monospace; color: var(--purple); font-size: 7pt; letter-spacing: .22em; font-weight: 700; margin: 4.2mm 0 1.8mm; display: flex; align-items: center; gap: 3mm; }
+  .main h2 { font-family: "JetBrains Mono", monospace; color: var(--purple); font-size: 7pt; letter-spacing: .22em; font-weight: 700; margin: 3.3mm 0 1.4mm; display: flex; align-items: center; gap: 3mm; }
   .main h2::after { content: ""; flex: 1; height: .3mm; background: var(--line); }
-  .item { margin-bottom: 2.1mm; }
+  .item { margin-bottom: 1.6mm; }
   .item > .row + .row { margin-top: .8mm; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
   .role { font-size: 9pt; font-weight: 700; }
@@ -48,10 +48,10 @@
   .tags { display: flex; gap: 1.2mm; margin: 1.2mm 0 1mm; }
   .tags span { background: var(--lilac); color: var(--deep); border-radius: 99px; padding: .35mm 2mm; font-family: "JetBrains Mono", monospace; font-size: 6pt; font-weight: 700; letter-spacing: .06em; }
   .item ul { padding-left: 3.6mm; }
-  .item li { margin: .5mm 0; }
+  .item li { margin: .3mm 0; }
   .item li::marker { color: var(--purple); }
   .also { padding-left: 3.6mm; }
-  .also li { margin: .5mm 0; }
+  .also li { margin: .3mm 0; }
   .also li::marker { color: var(--purple); }
 </style>
 </head>
@@ -76,9 +76,9 @@
     <h4>Hardware</h4>
     <div class="chips"><span>Arduino</span><span>ESP32</span><span>Raspberry Pi</span><span>Sensors &amp; motors</span><span>MATLAB / Simulink</span></div>
     <h4>Software</h4>
-    <div class="chips"><span>Next.js</span><span>React</span><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Docker</span><span>Keycloak / OIDC</span><span>AWS EC2</span></div>
+    <div class="chips"><span>Next.js</span><span>React</span><span>FastAPI</span><span>Flask</span><span>Flutter</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>Docker</span><span>Keycloak / OIDC</span><span>AWS EC2</span></div>
     <h4>AI and data</h4>
-    <div class="chips"><span>YOLO</span><span>TensorFlow</span><span>scikit-learn</span><span>Pandas</span><span>Prompt engineering</span><span>Data cleaning</span></div>
+    <div class="chips"><span>PyTorch</span><span>Transformers</span><span>Model fine-tuning</span><span>Model evaluation</span><span>ONNX</span><span>YOLO</span><span>TensorFlow</span><span>scikit-learn</span><span>Pandas</span><span>Prompt engineering</span><span>Data cleaning</span></div>
     <h4>Languages</h4>
     <div class="chips"><span>Python</span><span>C / C++</span><span>SQL</span><span>JavaScript</span><span>Java</span><span>Go</span></div>
     <h4>Product and brand</h4>
@@ -135,16 +135,20 @@
       </ul>
     </div>
     <div class="item">
+      <div class="row"><p class="role">Verifirm <span>· plagiarism and AI-writing checker, web and Android</span></p><p class="when">DEC 2026</p></div>
+      <ul>
+        <li>Trained its AI-writing detector, Rubrica, in PyTorch: fine-tuned an open-source transformer on student and academic writing and text by about 40 AI models.</li>
+        <li>On an independent 519-text test, the app's detector caught 60% of AI texts, up from 13%, and cut false alarms from 11% to 4.5%. All results are published.</li>
+        <li>Built the web app (Flask) and an Android app (Flutter, ONNX) that runs the AI on the phone.</li>
+      </ul>
+    </div>
+    <div class="item">
       <div class="row"><p class="role">Digital Twin Radar <span>· 1st place, IEEE IES Hackathon</span></p><p class="when">FEB 2026</p></div>
       <ul><li>Real-time room map from one ultrasonic sensor and an Arduino, drawn live in MATLAB.</li></ul>
     </div>
     <div class="item">
       <div class="row"><p class="role">Seatwise <span>· final year project, AI seat surveys</span></p><p class="when">2026 – 27</p></div>
       <ul><li>YOLO model on ESP32-CAM and Raspberry Pi 4 that finds damaged and occupied seats and reports to UniSchedule. No face recognition; images are deleted after processing.</li></ul>
-    </div>
-    <div class="item">
-      <div class="row"><p class="role">Verifirm <span>· plagiarism and AI-writing checker, web and Android</span></p><p class="when">DEC 2026</p></div>
-      <ul><li>Shows which lines match other sources and which read as AI-written. Python, Flask, Flutter and ONNX. The Android app runs the models on the phone; coming soon.</li></ul>
     </div>
     <div class="item">
       <div class="row"><p class="role">Transight <span>· translation app for six platforms</span></p><p class="when">DEC 2026</p></div>

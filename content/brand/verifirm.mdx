@@ -35,7 +35,7 @@ gallery:
   - { src: /brand-work/verifirm/p08.jpg, alt: "Typography page with Inter and JetBrains Mono", caption: "Typography" }
   - { src: /brand-work/verifirm/p09.jpg, alt: "Table of phrases Verifirm uses and phrases it never uses", caption: "Voice: calm and specific" }
   - { src: /brand-work/verifirm/p11.jpg, alt: "Verifirm website header, social posts and app icons", caption: "Website, social posts and app icon" }
-updated: "2026-12-22"
+updated: "2026-12-24"
 ---
 
 ## The brief
@@ -48,9 +48,9 @@ I built Verifirm on my own, from the checker to the report.
 
 - **Finding copied text.** It searches the web, journals, Wikipedia and your past papers, then lines your text up with each source in short runs of words.
 - **Finding reworded text.** One AI model compares sentences by meaning, and a second has to agree before anything is flagged.
-- **Reading AI writing.** It scores how predictable the writing is, section by section, and I test it against sample texts to see how often it's wrong.
+- **Reading AI writing.** Rubrica is Verifirm's own AI check. I started from an open-source detector and trained it further on student essays, academic writing and text by about 40 AI models. In an independent test of 519 English texts, it caught 59.7% of the AI ones and wrongly flagged 4.0% of the human ones. The leading checkers catch more, and [Verifirm publishes every result](https://verifirm.rubiks.website/accuracy).
 - **Reports.** The document is shown page by page with every match numbered, a citation check, help with fixing it and a PDF to download.
-- **The Android app.** It runs the AI models on the phone itself, in their own process, so a long check can carry on in the background.
+- **The Android app.** It runs Rubrica and the other AI models on the phone itself, in their own process, so a long check can carry on in the background.
 
 The web app is Python and Flask, with PyTorch and Transformers for the AI models.
 

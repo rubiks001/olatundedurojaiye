@@ -21,7 +21,7 @@ const tools = [
     id: "verifirm",
     category: "EducationalApplication",
     system: "Web browser",
-    text: "Find copied and AI-written text before you submit. Verifirm shows which lines match other sources, whether you cited them, and which read as AI-written. The final call is yours.",
+    text: "Find copied and AI-written text before you submit. Verifirm shows which lines match other sources, whether you cited them, and which read as AI-written, using Rubrica, its own AI check. The final call is yours.",
     action: "Check a document",
     more: { href: "/brand/verifirm", label: "How I made it" },
     facts: [
