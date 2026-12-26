@@ -12,7 +12,7 @@ import { RubiksVariants } from "@/components/RubiksVariants";
 import { motionCubes } from "@/lib/mark";
 import { Swatch } from "@/components/Swatch";
 import { Value } from "@/components/Fill";
-import { ArrowLeft, ArrowRight } from "@/components/Icons";
+import { ArrowLeft, ArrowRight, DownloadIcon } from "@/components/Icons";
 import { btnPrimary, btnSecondary, container } from "@/components/ui";
 import { abs, breadcrumbs, pageMeta, personRef, websiteRef } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -82,7 +82,8 @@ export default async function BrandCase({ params }: { params: Promise<{ slug: st
           {live && <a href={live} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-8`}>Open {brand.name} <ArrowRight className="h-5 w-5" /></a>}
           {brand.pdf && (
             <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <a href={brand.pdf} target="_blank" rel="noopener" className={live ? btnSecondary : btnPrimary}>Open the guidelines</a>
+              <a href={brand.pdf} download className={live ? btnSecondary : btnPrimary}><DownloadIcon className="h-5 w-5" /> Download the guidelines</a>
+              <a href={brand.pdf} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-text underline underline-offset-4">Read them here</a>
               <span className="text-sm text-muted">{brand.pdfNote}</span>
             </div>
           )}
