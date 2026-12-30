@@ -1,14 +1,23 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { APPS, PROBLEM, TYPES } from "@/lib/contact";
 import { MotionClip } from "./MotionClip";
-
-const TYPES = ["Job or internship", "Research", "Build project", "Just saying hi"];
 
 export function ContactForm({ replyTime, email }: { replyTime: string; email?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [msg, setMsg] = useState<React.ReactNode>("");
+
+  const [type, setType] = useState("");
+  const [app, setApp] = useState("");
+  // "Report a problem" in an app opens /contact?app=transight. The page itself is prerendered, so this is read here.
+  useEffect(() => {
+    const from = new URLSearchParams(window.location.search).get("app") ?? "";
+    if (!Object.hasOwn(APPS, from)) return;
+    setApp(from);
+    setType(PROBLEM);
+  }, []);
 
   const sent = useRef<HTMLDivElement>(null);
   // The thank-you is much shorter than the form, so bring it into view.
@@ -36,7 +45,7 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const data = Object.fromEntries(["name", "email", "type", "message", "company"].map((k) => [k, String(fd.get(k) ?? "").trim()]));
+    const data = Object.fromEntries(["name", "email", "type", "message", "company", "app"].map((k) => [k, String(fd.get(k) ?? "").trim()]));
     const errs: Record<string, string> = {};
     for (const k of ["name", "email", "type", "message"]) if (!data[k]) errs[k] = "Please fill in this field.";
     if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = "That email doesn't look right. Check it and try again.";
@@ -105,8 +114,8 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {TYPES.map((t) => (
             <label key={t} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 border-line px-4 has-[:checked]:border-accent has-[:checked]:bg-panel">
-              <input type="radio" name="type" value={t} className="h-4 w-4 accent-[#7C3AED]" {...a11y("type")} />
-              <span>{t}</span>
+              <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="h-4 w-4 accent-[#7C3AED]" {...a11y("type")} />
+              <span>{t === PROBLEM && app ? `Problem with ${APPS[app]}` : t}</span>
             </label>
           ))}
         </div>
@@ -114,9 +123,10 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
       </fieldset>
       <div>
         <label htmlFor="c-message" className="font-semibold text-heading">Message</label>
-        <textarea id="c-message" name="message" rows={6} placeholder="What are you working on?" className={field} {...a11y("message")} />
+        <textarea id="c-message" name="message" rows={6} placeholder={type !== PROBLEM ? "What are you working on?" : app ? "Which device are you using, and what happened?" : "Which app and device are you using, and what happened?"} className={field} {...a11y("message")} />
         {err("message")}
       </div>
+      <input type="hidden" name="app" value={app} />
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Company <input name="company" tabIndex={-1} autoComplete="off" />

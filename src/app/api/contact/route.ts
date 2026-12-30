@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
+import { APPS, PROBLEM, TYPES } from "@/lib/contact";
 import { clientKey, EMAIL_RE, rateLimited } from "@/lib/rate-limit";
-
-const TYPES = ["Job or internship", "Research", "Build project", "Just saying hi"];
 
 function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -19,6 +18,8 @@ export async function POST(req: Request) {
   const name = String(body.name ?? "").trim().slice(0, 120);
   const email = String(body.email ?? "").trim().slice(0, 200);
   const type = String(body.type ?? "").trim();
+  const app = type === PROBLEM && Object.hasOwn(APPS, String(body.app)) ? APPS[String(body.app)] : "";
+  const about = app ? `${type}: ${app}` : type;
   const message = String(body.message ?? "").trim().slice(0, 5000);
   if (!name || !message || !EMAIL_RE.test(email) || !TYPES.includes(type)) {
     return NextResponse.json({ status: "bad" }, { status: 400 });
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
   const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
   if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[contact] Resend not configured; message not sent:", { name, email, type, message });
+      console.info("[contact] Resend not configured; message not sent:", { name, email, about, message });
       return NextResponse.json({ status: "sent", dev: true });
     }
     return NextResponse.json({ status: "server" }, { status: 500 });
@@ -40,9 +41,9 @@ export async function POST(req: Request) {
       from: CONTACT_FROM_EMAIL,
       to: [CONTACT_TO_EMAIL],
       reply_to: email,
-      subject: `[Rubiks site] ${type} — ${name}`,
-      text: `${type}\nFrom: ${name} <${email}>\n\n${message}`,
-      html: `<p><strong>${esc(type)}</strong></p><p>From: ${esc(name)} &lt;${esc(email)}&gt;</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
+      subject: `[Rubiks site] ${about} — ${name}`,
+      text: `${about}\nFrom: ${name} <${email}>\n\n${message}`,
+      html: `<p><strong>${esc(about)}</strong></p><p>From: ${esc(name)} &lt;${esc(email)}&gt;</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
     }),
   });
 
