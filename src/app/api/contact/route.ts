@@ -18,9 +18,9 @@ export async function POST(req: Request) {
   const name = String(body.name ?? "").trim().slice(0, 120);
   const email = String(body.email ?? "").trim().slice(0, 200);
   const type = String(body.type ?? "").trim();
-  const app = type === PROBLEM && Object.hasOwn(APPS, String(body.app)) ? APPS[String(body.app)] : "";
+  const app = type === PROBLEM && Object.hasOwn(APPS, String(body.app)) ? APPS[String(body.app)].name : "";
   const version = app && VERSION_RE.test(String(body.version)) ? ` ${body.version}` : "";
-  const about = app ? `${type}: ${app}${version}` : type;
+  const about = app ? `Problem with ${app}${version}` : type;
   // Problems start with the app's name, so that a mail filter can sort them.
   const subject = app ? `[${app}${version}] Problem from ${name}` : `[Rubiks site] ${about} — ${name}`;
   const message = String(body.message ?? "").trim().slice(0, 5000);

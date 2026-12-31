@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { APPS, PROBLEM, TYPES, VERSION_RE } from "@/lib/contact";
@@ -12,15 +13,16 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
   const [type, setType] = useState("");
   const [app, setApp] = useState("");
   const [version, setVersion] = useState("");
-  // "Report a problem" in an app opens /contact?app=transight. The page itself is prerendered, so this is read here.
+  // "Report a problem" in an app opens /contact?app=transight, and in the footer /contact?app. The page itself is prerendered, so this is read here.
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const from = query.get("app") ?? "";
     const v = query.get("v") ?? "";
+    if (!query.has("app")) return;
+    setType(PROBLEM);
     if (!Object.hasOwn(APPS, from)) return;
     setApp(from);
     if (VERSION_RE.test(v)) setVersion(v);
-    setType(PROBLEM);
   }, []);
 
   const sent = useRef<HTMLDivElement>(null);
@@ -52,10 +54,11 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
     const data = Object.fromEntries(["name", "email", "type", "message", "company", "app", "version"].map((k) => [k, String(fd.get(k) ?? "").trim()]));
     const errs: Record<string, string> = {};
     for (const k of ["name", "email", "type", "message"]) if (!data[k]) errs[k] = "Please fill in this field.";
+    if (data.type === PROBLEM && !data.app) errs.app = "Please pick one.";
     if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = "That email doesn't look right. Check it and try again.";
     setErrors(errs);
     if (Object.keys(errs).length) {
-      (e.currentTarget.querySelector(`[name="${Object.keys(errs)[0]}"]`) as HTMLElement | null)?.focus();
+      (e.currentTarget.querySelector(Object.keys(errs).map((k) => `[name="${k}"]`).join()) as HTMLElement | null)?.focus();
       return;
     }
     if (!navigator.onLine) {
@@ -119,18 +122,46 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
           {TYPES.map((t) => (
             <label key={t} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 border-line px-4 has-[:checked]:border-accent has-[:checked]:bg-panel">
               <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="h-4 w-4 accent-[#7C3AED]" {...a11y("type")} />
-              <span>{t === PROBLEM && app ? `Problem with ${APPS[app]}${version ? ` ${version}` : ""}` : t}</span>
+              <span>{t}</span>
             </label>
           ))}
         </div>
         {err("type")}
       </fieldset>
+      {type === PROBLEM && (
+        <fieldset>
+          <legend className="font-semibold text-heading">What is it about?</legend>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {Object.entries(APPS).map(([key, { name, note }]) => (
+              <label key={key} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border-2 border-line px-4 py-2 has-[:checked]:border-accent has-[:checked]:bg-panel">
+                <input
+                  type="radio"
+                  name="app"
+                  value={key}
+                  checked={app === key}
+                  onChange={() => {
+                    setApp(key);
+                    setVersion("");
+                  }}
+                  className="h-4 w-4 shrink-0 accent-[#7C3AED]"
+                  {...a11y("app")}
+                />
+                <Image src={`/images/apps/${key}.webp`} alt="" width={40} height={40} unoptimized className="h-10 w-10 shrink-0 rounded-lg" />
+                <span className="leading-tight">
+                  <span className="block font-medium text-heading">{name}</span>
+                  <span className="text-sm text-muted">{app === key && version ? `Version ${version}` : note}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+          {err("app")}
+        </fieldset>
+      )}
       <div>
-        <label htmlFor="c-message" className="font-semibold text-heading">Message</label>
-        <textarea id="c-message" name="message" rows={6} placeholder={type !== PROBLEM ? "What are you working on?" : app ? "Which device are you using, and what happened?" : "Which app and device are you using, and what happened?"} className={field} {...a11y("message")} />
+        <label htmlFor="c-message" className="font-semibold text-heading">{type === PROBLEM ? "What happened?" : "Message"}</label>
+        <textarea id="c-message" name="message" rows={6} placeholder={type === PROBLEM ? "What did you do, what went wrong, and which device are you using?" : "What are you working on?"} className={field} {...a11y("message")} />
         {err("message")}
       </div>
-      <input type="hidden" name="app" value={app} />
       <input type="hidden" name="version" value={version} />
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>

@@ -27,7 +27,7 @@ export default function ContactPage() {
         title="Let's build something."
         intro={<>Tell me about the role, the research or the problem. I reply within {site.replyTime}.</>}
       />
-      <section className={`${container} grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.5fr_1fr]`}>
+      <section id="form" className={`${container} grid scroll-mt-16 gap-12 py-14 sm:py-20 lg:grid-cols-[1.5fr_1fr]`}>
         <ContactForm replyTime={site.replyTime} email={site.email.startsWith("[") ? undefined : site.email} />
         <aside className="self-start rounded-2xl bg-panel p-6">
           <p className="label text-accent-text">Elsewhere</p>

@@ -44,6 +44,12 @@ export function Footer({ showSignup = true }: { showSignup?: boolean }) {
                 </Link>
               </li>
             ))}
+            {/* Not a Link: the form reads the address when the page loads */}
+            <li>
+              <a href="/contact?app#form" className="inline-flex min-h-11 items-center text-text hover:text-accent-text">
+                Report a problem
+              </a>
+            </li>
           </ul>
         </nav>
         {showSignup && (
