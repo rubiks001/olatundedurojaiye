@@ -33,6 +33,8 @@ const nextConfig = (phase: string): NextConfig => ({
       ["/products/radar", "/work/digital-twin-radar"],
       ["/products/seatwise", "/work/seatwise"],
       ["/products/sentry", "/work/sentry"],
+      // Guidelines that got a newer version
+      ["/brand-work/runiyomi/runiyomi-brand-guidelines-v1.0.pdf", "/brand-work/runiyomi/runiyomi-brand-guidelines-v1.1.pdf"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {
