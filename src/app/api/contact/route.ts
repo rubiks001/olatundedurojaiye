@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { APPS, PROBLEM, TYPES } from "@/lib/contact";
+import { APPS, PROBLEM, TYPES, VERSION_RE } from "@/lib/contact";
 import { clientKey, EMAIL_RE, rateLimited } from "@/lib/rate-limit";
 
 function esc(s: string) {
@@ -19,7 +19,10 @@ export async function POST(req: Request) {
   const email = String(body.email ?? "").trim().slice(0, 200);
   const type = String(body.type ?? "").trim();
   const app = type === PROBLEM && Object.hasOwn(APPS, String(body.app)) ? APPS[String(body.app)] : "";
-  const about = app ? `${type}: ${app}` : type;
+  const version = app && VERSION_RE.test(String(body.version)) ? ` ${body.version}` : "";
+  const about = app ? `${type}: ${app}${version}` : type;
+  // Problems start with the app's name, so that a mail filter can sort them.
+  const subject = app ? `[${app}${version}] Problem from ${name}` : `[Rubiks site] ${about} — ${name}`;
   const message = String(body.message ?? "").trim().slice(0, 5000);
   if (!name || !message || !EMAIL_RE.test(email) || !TYPES.includes(type)) {
     return NextResponse.json({ status: "bad" }, { status: 400 });
@@ -41,7 +44,7 @@ export async function POST(req: Request) {
       from: CONTACT_FROM_EMAIL,
       to: [CONTACT_TO_EMAIL],
       reply_to: email,
-      subject: `[Rubiks site] ${about} — ${name}`,
+      subject,
       text: `${about}\nFrom: ${name} <${email}>\n\n${message}`,
       html: `<p><strong>${esc(about)}</strong></p><p>From: ${esc(name)} &lt;${esc(email)}&gt;</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
     }),

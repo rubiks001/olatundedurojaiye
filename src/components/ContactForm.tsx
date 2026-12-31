@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { APPS, PROBLEM, TYPES } from "@/lib/contact";
+import { APPS, PROBLEM, TYPES, VERSION_RE } from "@/lib/contact";
 import { MotionClip } from "./MotionClip";
 
 export function ContactForm({ replyTime, email }: { replyTime: string; email?: string }) {
@@ -11,11 +11,15 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
 
   const [type, setType] = useState("");
   const [app, setApp] = useState("");
+  const [version, setVersion] = useState("");
   // "Report a problem" in an app opens /contact?app=transight. The page itself is prerendered, so this is read here.
   useEffect(() => {
-    const from = new URLSearchParams(window.location.search).get("app") ?? "";
+    const query = new URLSearchParams(window.location.search);
+    const from = query.get("app") ?? "";
+    const v = query.get("v") ?? "";
     if (!Object.hasOwn(APPS, from)) return;
     setApp(from);
+    if (VERSION_RE.test(v)) setVersion(v);
     setType(PROBLEM);
   }, []);
 
@@ -45,7 +49,7 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const data = Object.fromEntries(["name", "email", "type", "message", "company", "app"].map((k) => [k, String(fd.get(k) ?? "").trim()]));
+    const data = Object.fromEntries(["name", "email", "type", "message", "company", "app", "version"].map((k) => [k, String(fd.get(k) ?? "").trim()]));
     const errs: Record<string, string> = {};
     for (const k of ["name", "email", "type", "message"]) if (!data[k]) errs[k] = "Please fill in this field.";
     if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = "That email doesn't look right. Check it and try again.";
@@ -115,7 +119,7 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
           {TYPES.map((t) => (
             <label key={t} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 border-line px-4 has-[:checked]:border-accent has-[:checked]:bg-panel">
               <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="h-4 w-4 accent-[#7C3AED]" {...a11y("type")} />
-              <span>{t === PROBLEM && app ? `Problem with ${APPS[app]}` : t}</span>
+              <span>{t === PROBLEM && app ? `Problem with ${APPS[app]}${version ? ` ${version}` : ""}` : t}</span>
             </label>
           ))}
         </div>
@@ -127,6 +131,7 @@ export function ContactForm({ replyTime, email }: { replyTime: string; email?: s
         {err("message")}
       </div>
       <input type="hidden" name="app" value={app} />
+      <input type="hidden" name="version" value={version} />
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Company <input name="company" tabIndex={-1} autoComplete="off" />
