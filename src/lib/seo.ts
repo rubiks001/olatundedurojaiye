@@ -7,7 +7,7 @@ export const abs = (path: string) => (path === "/" ? `${site.url}/` : `${site.ur
 const pictured = new Set([
   "home", "work", "brand", "games", "tools", "research", "achievements", "the-solve", "about", "contact", "privacy",
   "work-digital-twin-radar", "work-seatwise", "work-unischedule",
-  "brand-rubiks", "brand-sevennode-labs", "brand-akoka-life", "brand-project-dock", "brand-verifirm", "brand-olopa", "brand-transight", "brand-success-musiclab", "brand-kanverse",
+  "brand-rubiks", "brand-sevennode-labs", "brand-akoka-life", "brand-project-dock", "brand-verifirm", "brand-olopa", "brand-transight", "brand-runiyomi", "brand-success-musiclab", "brand-kanverse",
 ]);
 function shareImage(path: string, title: string) {
   const key = path.slice(1).replaceAll("/", "-") || "home";

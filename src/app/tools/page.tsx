@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
   title: "Tools by Rubiks: apps you can use today",
-  description: "A growing set of apps by Rubiks. Verifirm checks for plagiarism and AI writing, and Transight translates text, screens and manga. More are on the way.",
+  description: "A growing set of apps by Rubiks. Verifirm checks for plagiarism and AI writing, Transight translates text and screens, and Runiyomi reads manga.",
   path: "/tools",
 });
 
@@ -46,6 +46,21 @@ const tools = [
       { label: "Privacy", value: "Free mode translates on your own device" },
     ],
   },
+  {
+    ...site("Runiyomi"),
+    id: "runiyomi",
+    category: "EntertainmentApplication",
+    system: "Android 8.0 or later",
+    text: "A manga reader for Android, built on Mihon and Tachiyomi. Read and edit your own files, add the extensions you choose, watch videos as episodes, and pick from seven layouts. It’s an early test version.",
+    action: "Get Runiyomi",
+    more: { href: "/brand/runiyomi", label: "How I made it" },
+    facts: [
+      { label: "Get it for", value: "Android 8 and up" },
+      { label: "Reads", value: "CBZ, ZIP, CBR, 7Z, EPUB, images and videos" },
+      { label: "Price", value: "Free and open source, with no ads" },
+      { label: "Comes with", value: "No manga or extensions. You add your own" },
+    ],
+  },
 ];
 
 /** Apps people can use now. Each has its own site, so the buttons go there. */
@@ -53,7 +68,7 @@ export default function ToolsPage() {
   return (
     <>
       <JsonLd graph={[...tools.map((t) => ({ "@type": "SoftwareApplication", name: t.name, url: t.url, description: t.text, applicationCategory: t.category, operatingSystem: t.system })), breadcrumbs(["Tools", "/tools"])]} />
-      <PageHeader eyebrow="Tools" title="Tools by Rubiks" intro="Apps I design and build myself, for problems I keep running into. Verifirm and Transight are the first two, and more are on the way." />
+      <PageHeader eyebrow="Tools" title="Tools by Rubiks" intro="Apps I design and build myself, for problems I keep running into. Verifirm, Transight and Runiyomi are the first three, and more are on the way." />
 
       <div className={`${container} divide-y divide-line`}>
         {tools.map((t, i) => (

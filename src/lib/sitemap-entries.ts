@@ -8,15 +8,15 @@ import { abs } from "./seo";
  * `updated:` in their own content file.
  */
 const pages: [path: string, updated: string][] = [
-  ["/", "2026-12-22"],
+  ["/", "2026-12-31"],
   ["/work", "2026-12-22"],
-  ["/brand", "2026-12-22"],
+  ["/brand", "2026-12-31"],
   ["/games", "2026-12-21"],
-  ["/tools", "2026-12-22"],
+  ["/tools", "2026-12-31"],
   ["/research", "2026-12-11"],
   ["/achievements", "2026-12-22"],
   ["/the-solve", "2026-12-12"],
-  ["/about", "2026-12-22"],
+  ["/about", "2026-12-31"],
   ["/contact", "2026-12-11"],
   ["/privacy", "2026-12-12"],
 ];
