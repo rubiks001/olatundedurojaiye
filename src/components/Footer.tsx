@@ -62,7 +62,7 @@ export function Footer({ showSignup = true }: { showSignup?: boolean }) {
       </div>
       <div className={`${container} flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between`}>
         <p>
-          © 2026 Rubiks ·{" "}
+          © 2027 Rubiks ·{" "}
           <Link href="/privacy" className="inline-flex min-h-8 items-center hover:text-heading">
             Privacy
           </Link>

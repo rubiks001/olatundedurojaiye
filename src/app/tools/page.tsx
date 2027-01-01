@@ -51,7 +51,7 @@ const tools = [
     id: "runiyomi",
     category: "EntertainmentApplication",
     system: "Android 8.0 or later",
-    text: "A manga reader for Android, built on Mihon and Tachiyomi. Read and edit your own files, add the extensions you choose, watch videos as episodes, and pick from seven layouts. It’s an early test version.",
+    text: "A manga reader for Android, built on Mihon and Tachiyomi. Read and edit your own files, add the extensions you choose, watch videos as episodes, and pick from eight layouts. It’s an early test version.",
     action: "Get Runiyomi",
     more: { href: "/brand/runiyomi", label: "How I made it" },
     facts: [
