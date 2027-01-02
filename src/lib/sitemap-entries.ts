@@ -15,10 +15,10 @@ const pages: [path: string, updated: string][] = [
   ["/tools", "2026-12-31"],
   ["/research", "2026-12-11"],
   ["/achievements", "2026-12-22"],
-  ["/the-solve", "2026-12-12"],
+  ["/the-solve", "2027-01-02"],
   ["/about", "2026-12-31"],
   ["/contact", "2026-12-11"],
-  ["/privacy", "2026-12-12"],
+  ["/privacy", "2027-01-02"],
 ];
 
 export function sitemapEntries(): MetadataRoute.Sitemap {

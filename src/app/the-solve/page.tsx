@@ -39,12 +39,12 @@ export default function TheSolvePage() {
         <div>
           <p className="label text-accent-text">Sample issue</p>
           <h2 className="mt-3 text-4xl">What an issue looks like</h2>
-          <p className="mt-4 text-muted">Issue 01 lands on 30 December, the day this site launches.</p>
+          <p className="mt-4 text-muted">Issue 01 is on its way. Subscribe and it comes to your inbox.</p>
         </div>
         <div className="overflow-hidden rounded-2xl border border-line">
           <div className="flex items-center justify-between bg-solve px-6 py-4 text-white">
             <span className="text-xl font-extrabold tracking-tight">The Solve</span>
-            <span className="label text-white/85">Issue 01 · Dec 2026</span>
+            <span className="label text-white/85">Issue 01 · Sample</span>
           </div>
           <div className="p-6 sm:p-8">
             <p className="label text-muted">Subject</p>
@@ -70,7 +70,7 @@ export default function TheSolvePage() {
 
       <section className={`${container} border-t border-line py-14`}>
         <h2 className="text-3xl">Past issues</h2>
-        <p className="mt-3 text-muted">The archive starts with issue 01 on 30 December 2026.</p>
+        <p className="mt-3 text-muted">The archive starts with issue 01.</p>
       </section>
     </>
   );

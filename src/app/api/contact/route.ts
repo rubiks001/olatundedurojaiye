@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 import { APPS, PROBLEM, TYPES, VERSION_RE } from "@/lib/contact";
+import { messageMail, quotaLeft, send } from "@/lib/mail";
 import { clientKey, EMAIL_RE, rateLimited } from "@/lib/rate-limit";
-
-function esc(s: string) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-}
+import { site } from "@/lib/site";
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
@@ -28,31 +26,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ status: "bad" }, { status: 400 });
   }
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[contact] Resend not configured; message not sent:", { name, email, about, message });
-      return NextResponse.json({ status: "sent", dev: true });
-    }
-    return NextResponse.json({ status: "server" }, { status: 500 });
+  const key = process.env.RESEND_API_KEY;
+  if (!key) {
+    if (process.env.NODE_ENV === "production") return NextResponse.json({ status: "server" }, { status: 500 });
+    console.info("[contact] Resend not configured; message not sent:", { name, email, about, message });
+    return NextResponse.json({ status: "sent", dev: true });
   }
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: CONTACT_FROM_EMAIL,
-      to: [CONTACT_TO_EMAIL],
-      reply_to: email,
-      subject,
-      text: `${about}\nFrom: ${name} <${email}>\n\n${message}`,
-      html: `<p><strong>${esc(about)}</strong></p><p>From: ${esc(name)} &lt;${esc(email)}&gt;</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
-    }),
-  });
-
-  if (!res.ok) {
-    console.error("[contact] Resend error", res.status, await res.text().catch(() => ""));
-    return NextResponse.json({ status: "server" }, { status: 502 });
-  }
-  return NextResponse.json({ status: "sent" });
+  const ok = (await quotaLeft(key)) && (await send(key, site.email, messageMail({ about, name, email, message, subject }), email));
+  return ok ? NextResponse.json({ status: "sent" }) : NextResponse.json({ status: "server" }, { status: 502 });
 }

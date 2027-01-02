@@ -2,17 +2,17 @@
 import Link from "next/link";
 import { useState } from "react";
 
-type State = "idle" | "sending" | "pending" | "taken" | "error";
+type State = "idle" | "sending" | "pending" | "error";
 const messages: Record<string, string> = {
   pending: "Almost done. Check your inbox and click the link to confirm.",
-  taken: "You're already subscribed. Check your inbox for the latest issue.",
   error: "Something went wrong on my side. Please try again in a minute.",
   bad: "That email doesn't look right. Check it and try again.",
   consent: "Please tick the box so I can send you The Solve.",
   rate: "You've sent a few requests. Please wait a minute.",
+  full: "A lot of people signed up today. Please try again tomorrow.",
 };
 
-/** Double opt-in sign-up. Name and email only; consent box never pre-ticked. */
+/** Sign-up for The Solve: an email address, confirmed by mail; consent box never pre-ticked. */
 export function NewsletterForm({ onPurple = false, id = "solve" }: { onPurple?: boolean; id?: string }) {
   const [state, setState] = useState<State>("idle");
   const [msg, setMsg] = useState("");
@@ -32,7 +32,7 @@ export function NewsletterForm({ onPurple = false, id = "solve" }: { onPurple?: 
       });
       const data = await res.json().catch(() => ({}));
       const s = (data.status as string) ?? (res.ok ? "pending" : "error");
-      setState(s === "taken" ? "taken" : res.ok ? "pending" : "error");
+      setState(res.ok ? "pending" : "error");
       setMsg(messages[s] ?? messages.error);
     } catch {
       setState("error");
@@ -40,7 +40,7 @@ export function NewsletterForm({ onPurple = false, id = "solve" }: { onPurple?: 
     }
   }
 
-  const done = state === "pending" || state === "taken";
+  const done = state === "pending";
   const tone = onPurple
     ? { input: "bg-white text-[#1A1033] placeholder:text-[#5B5470] border-white", small: "text-white/85", btn: "bg-white text-[#4C1D95] hover:bg-[#F3EFFD]", link: "text-white underline" }
     : { input: "bg-bg text-text placeholder:text-muted border-line", small: "text-muted", btn: "bg-accent text-white hover:bg-deep", link: "text-link underline" };

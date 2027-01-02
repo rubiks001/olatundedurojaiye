@@ -4,7 +4,7 @@ Live at **https://rubiks.website** (`www.rubiks.website` redirects there). Also 
 
 Built from the *Rubiks Portfolio Website PRD v1.1*, *Website Content v1.1*, *Brand Guidelines v1.2* and the *Rubiks Asset Kit*.
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · MDX content · Resend (contact) · Kit (The Solve) · Umami (cookie-free analytics).
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · MDX content · Resend (contact form and The Solve) · Umami (cookie-free analytics).
 
 ## Run it
 
@@ -27,8 +27,8 @@ Products live in `content/products/`. Site-wide contacts are in `src/lib/site.ts
 - `npm run check:content` lists every `[ADD: …]` / `[CHECK: …]` fill-in still on the site (they show highlighted in yellow). Launch when it prints none.
 - Get written OK from CITS before publishing UniSchedule. If you don't get it, set `published: false` in `content/work/unischedule.mdx`.
 - About photo: save it as `public/images/olatunde-portrait.jpg`, then set `HAS_PORTRAIT = true` in `src/app/about/page.tsx`.
-- Kit: turn on double opt-in ("incentive email") for the form, and set its confirmation redirect to `https://rubiks.website/the-solve/confirmed`.
-- Resend: verify `rubiks.website`, then set `CONTACT_FROM_EMAIL` to an address on it (e.g. `site@rubiks.website`). The domain currently has SPF `-all` and DMARC `p=reject` (no mail allowed), so update both to include Resend when you verify.
+- The Solve: a sign-up gets a mail with a link, and joins the list "The Solve" in Resend only after pressing the button there (`src/lib/mail.ts`). Send an issue in Resend as a broadcast to that list, with the unsubscribe link in it.
+- Resend: `rubiks.website` is verified, and mail goes out as `rubiks@rubiks.website`. All products share one account (100 mails a day), so this site stops at 40 a day.
 - Set the env vars in Cloudflare (see Deploy below). Never commit `.env.local`.
 - The downloadable CV is built from `cv/cv.html`: edit it, then run `npm run cv` (uses Chrome) to regenerate `public/cv/rubiks-cv-olatunde-durojaiye.pdf`. No phone number on it; it's public.
 
@@ -62,7 +62,7 @@ npm run deploy    # build and deploy (needs `npx wrangler login` first)
 
 Workers Builds is connected to this repo (Worker `rubiks-website`): a push to `main` deploys to production, and other branches get a preview version (preview command `npx opennextjs-cloudflare upload`). Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`.
 
-Variables: the `NEXT_PUBLIC_*` ones are baked in at build time, so set them as **build variables**. `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `KIT_API_KEY` and `KIT_FORM_ID` are read at runtime, so set them as Worker **variables/secrets**.
+Variables: the `NEXT_PUBLIC_*` ones are baked in at build time, so set them as **build variables**. `RESEND_API_KEY` (full access) is read at runtime, so set it as a Worker **secret**: `npx wrangler secret put RESEND_API_KEY`.
 
 Nothing that renders at request time can read files with `fs` (Workers have no filesystem); embed them at build time instead, like `scripts/gen-mark.mjs` does for the logo.
 

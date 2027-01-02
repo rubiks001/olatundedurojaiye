@@ -17,5 +17,5 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-// robots.txt and the sitemaps stay open, so every crawler can read the rules.
-export const config = { matcher: ["/((?!_next/|robots.txt|sitemap).*)"] };
+// robots.txt and the sitemaps stay open, so every crawler can read the rules. So does the logo in my mails: some mail apps look like scrapers.
+export const config = { matcher: ["/((?!_next/|robots.txt|sitemap|brand/rubiks-app-icon-512.png).*)"] };
