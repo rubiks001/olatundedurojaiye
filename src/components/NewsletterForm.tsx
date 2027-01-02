@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type State = "idle" | "sending" | "pending" | "error";
 const messages: Record<string, string> = {
-  pending: "Almost done. Check your inbox and click the link to confirm.",
+  pending: "Almost done. Check your inbox and click the link to confirm. Not there? Check your spam folder.",
   error: "Something went wrong on my side. Please try again in a minute.",
   bad: "That email doesn't look right. Check it and try again.",
   consent: "Please tick the box so I can send you The Solve.",
