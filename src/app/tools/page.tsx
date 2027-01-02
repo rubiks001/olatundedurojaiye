@@ -36,7 +36,7 @@ const tools = [
     id: "transight",
     category: "UtilitiesApplication",
     system: "Windows, macOS, Linux, iOS, Android, Chrome",
-    text: "Translate text, documents, speech, manga and anything on your screen. Turn on AI mode and it also explains the tone, the slang and what people meant.",
+    text: "Translate text, documents, speech, manga and anything on your screen. Turn on AI mode and it also explains the tone, the slang and what people meant. A small add-on brings it into Runiyomi, my manga reader.",
     action: "Get Transight",
     more: { href: "/brand/transight", label: "How I made it" },
     facts: [
@@ -51,14 +51,14 @@ const tools = [
     id: "runiyomi",
     category: "EntertainmentApplication",
     system: "Android 8.0 or later",
-    text: "A manga reader for Android, built on Mihon and Tachiyomi. Read and edit your own files, add the extensions you choose, watch videos as episodes, pick from eight layouts, and sign in if you want the same library on all your phones. It speaks 11 languages. It’s an early test version.",
+    text: "A manga reader for Android, built on Mihon and Tachiyomi. Translate the pages as you read, edit your own files, add the extensions you choose, watch videos as episodes, pick from eleven layouts, and sign in if you want the same library on all your phones. It speaks 11 languages.",
     action: "Get Runiyomi",
     more: { href: "/brand/runiyomi", label: "How I made it" },
     facts: [
       { label: "Get it for", value: "Android 8 and up" },
       { label: "Reads", value: "CBZ, ZIP, CBR, 7Z, EPUB, images and videos" },
       { label: "Price", value: "Free and open source, with no ads" },
-      { label: "Comes with", value: "No manga or extensions. You add your own" },
+      { label: "Comes with", value: "Manga its authors publish there. Extensions are yours to add" },
     ],
   },
 ];
